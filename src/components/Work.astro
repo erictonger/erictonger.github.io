@@ -1,0 +1,22 @@
+---
+import { site } from '../data/site';
+import Heading from './Heading.astro';
+import Emphasis from './Emphasis.astro';
+---
+<section id="work">
+  <Heading id="work"/>
+  {site.work.map(job =>
+    <article class="job">
+      <div class="position">
+        <div class="period">{job.period}</div>
+        <h3>{job.company}</h3>
+        <p>{job.role}</p>
+        <small>{job.focus}</small>
+      </div>
+      <ul class="highlights">
+        {job.highlights.map(([name,text]) =>
+          <li><b>{name}</b>：<Emphasis text={text}/></li>)}
+      </ul>
+    </article>
+  )}
+</section>

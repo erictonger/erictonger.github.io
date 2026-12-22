@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { publishedPosts } from '../../data/posts';
+const posts = await publishedPosts();
+const tags = [...new Set(posts.flatMap(post => post.data.tags))];
+---
+<Layout title={'技术文章 · '+site.name}>
+  <div class="wrap archive">
+    <a class="link" href="/#projects">← 返回首页</a>
+    <h1>技术文章</h1>
+    <label><Icon name="search"/><input type="search" aria-label="搜索文章" placeholder="搜索标题、摘要或标签" /></label>
+    <div class="filters" role="group" aria-label="按标签筛选">
+      {['全部',...tags].map((tag,i) => <button aria-pressed={i===0 ? 'true':'false'}>{tag}</button>)}
+    </div>
+    <PostList posts={posts} heading="h2"/>
+    <p hidden role="status">没有匹配的文章，请更换关键词或标签。</p>
+  </div>
+</Layout>
+<script>
+  const input = document.querySelector('input')!;
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const articles = document.querySelectorAll<HTMLElement>('[data-tags]');
+  let tag = '';
+  function filter() {
+    let count = 0;
+    articles.forEach(post => {
+      post.hidden = !post.textContent.toLowerCase().includes(input.value.trim().toLowerCase())
+        || (!!tag && !post.dataset.tags!.split(' ').includes(tag));
+      if (!post.hidden) count++;
+    });
+    document.querySelector<HTMLElement>('[role=status]')!.hidden = count !== 0;
+  }
+  input.oninput = filter;
+  filters.forEach((button,i) => {
+    button.onclick = () => {
+      filters.forEach(b => b.setAttribute('aria-pressed',String(b===button)));
+      tag = i ? button.textContent : '';
+      filter();
+    };
+  });
+</script>
+<style>
+  .archive { max-width:860px; margin-top:60px }
+  h1 { margin:30px 0 }
+  label { display:flex; align-items:center; gap:10px; border:1px solid var(--border); background:var(--panel); padding:12px 16px; border-radius:10px }
+  label:focus-within { outline:2px solid var(--accent) }
+  input { color:var(--text); font:inherit; border:0; background:none; width:100%; min-width:0; outline:0 }
+  input::placeholder { color:var(--muted) }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 }
+  button { font-size:14px; padding:6px 12px; border-radius:6px }
+  [aria-pressed=true] { background:var(--wash); color:var(--accent) }
+</style>

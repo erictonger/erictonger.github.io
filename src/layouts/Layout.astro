@@ -1,0 +1,116 @@
+---
+import { site } from '../data/site';
+import { Image } from 'astro:assets';
+import avatar from '../assets/hero/avatar.webp';
+import Icon from '../components/Icon.astro';
+import '../styles/base.css';
+
+interface Props { title?: string; description?: string; article?: Date }
+const { title = site.title, description = site.description, article } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+const home = Astro.url.pathname === '/';
+const author = {
+  '@type': 'Person', name: site.name, jobTitle: site.role, url: Astro.site,
+  sameAs: site.contact.links.map(([,url]) => url),
+};
+const schema = article ? {
+  '@type': 'BlogPosting', headline: title, url: canonical, description, image,
+  datePublished: article.toISOString(), author,
+} : home ? author : { '@type': 'WebSite', name: site.name, url: Astro.site, author };
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" set:html={JSON.stringify({'@context': 'https://schema.org', ...schema}).replaceAll('<','\\u003c')} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">跳到正文</a>
+    <header>
+      <div class="bar">
+        <a class="brand" href={home ? '#top' : '/'} aria-label={site.name+' 首页'}>
+          <span class="avatar" aria-hidden="true">
+            <Image src={avatar} width={160} format="webp" alt={site.name} loading="eager"/>
+          </span>
+          {site.name}
+        </a>
+        <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><Icon name="menu"/><Icon name="close"/></button>
+        <nav id="nav" aria-label="主导航">
+          {site.navigation.map(({id,label}) =>
+            <a data-id={id} href={'/#'+id}>{label}</a>)}
+        </nav>
+        <button id="theme" aria-label="切换浅色或深色模式"><Icon name="sun"/><Icon name="moon"/></button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <a href="/rss.xml">RSS</a>
+        <a href="#top">回到顶部 <Icon name="up"/></a>
+      </div>
+    </footer>
+    <script>
+      const bar = document.querySelector<HTMLElement>('.bar')!;
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      bar.addEventListener('pointermove', event => {
+        if (reduceMotion.matches || event.pointerType !== 'mouse') return;
+        const rect = bar.getBoundingClientRect();
+        bar.style.setProperty('--glint', (event.clientX - rect.left) / rect.width * 100 + '%');
+      });
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+      const nav = document.querySelector('#nav')!;
+      const closeMenu = () => menu.setAttribute('aria-expanded','false');
+      menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          menu.focus();
+        }
+      });
+      document.addEventListener('click', e => { if (!menu.contains(e.target as Node)) closeMenu(); });
+      document.addEventListener('focusin', e => {
+        if (!nav.contains(e.target as Node) && e.target !== menu) closeMenu();
+      });
+      document.querySelector<HTMLButtonElement>('#theme')!.onclick = () => {
+        const root = document.documentElement;
+        const next = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme',next); } catch {}
+      };
+      const links = [...nav.querySelectorAll('a')];
+      const targets = links.map(a => location.pathname === '/' ? document.getElementById(a.dataset.id!) : null);
+      if (targets.some(Boolean)) {
+        const update = () => {
+          const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+          const active = bottom ? targets.length - 1 : targets.findLastIndex(el => !!el && el.getBoundingClientRect().top < 150);
+          links.forEach((a,i) => i === active ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+        };
+        update();
+        window.addEventListener('scroll',update,{passive:true});
+      }
+    </script>
+  </body>
+</html>

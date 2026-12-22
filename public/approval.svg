@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" fill="none">
+  <defs>
+    <g id="doc" stroke="#84bdff" stroke-width="1.6" fill="#102b46">
+      <rect x="-21" y="-25" width="42" height="50" rx="5"/>
+      <path d="M-11-12h21m-21 10h21m-21 10h12"/>
+    </g>
+    <g id="check" stroke="#5affdf" stroke-width="2" fill="#10474b"><circle r="13"/><path d="m-6 0 4 4 8-9"/></g>
+  </defs>
+  <path d="M85 48h68q14 0 14 14v18q0 14 14 14h204q14 0 14 14v18q0 14 14 14h53M85 140h68q14 0 14-14v-18q0-14 14-14" stroke="#67c3f3" stroke-dasharray="5 5" stroke-width="2"/>
+  <path d="M346 94h106" stroke="#5affdf" stroke-width="2"/>
+  <use href="#doc" x="85" y="48"/><use href="#doc" x="85" y="140"/>
+  <rect x="216" y="58" width="128" height="72" rx="12" fill="#11324e" stroke="#578cc2" stroke-width="1.5"/>
+  <path d="M241 81h10v26h-10zm22 0h10v26h-10zm22 0h10v26h-10zm22 0h10v26h-10z" stroke="#69cfee" stroke-width="2" fill="#224f78"/>
+  <use href="#check" x="167" y="94"/><use href="#check" x="399" y="94"/>
+  <use href="#doc" x="475" y="94"/><use href="#check" x="493" y="116"/>
+  <g font-family="monospace" font-size="15" fill="#beddf7" text-anchor="middle">
+    <text x="85" y="198">Events</text><text x="280" y="198">RabbitMQ</text><text x="475" y="198">Worker</text>
+  </g>
+</svg>

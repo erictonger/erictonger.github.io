@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">审批事件从飞书到网络操作的完整链路</title>
+  <desc id="desc">飞书开放平台推送审批事件，运维平台后端的监听服务去重后经 Celery 与 RabbitMQ 交给 Worker，Worker 执行网络操作并写入 PostgreSQL。</desc>
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill:#172c3d; }
+      .src-title { font-size:22px; font-weight:800; text-anchor:middle; fill:#27568a; }
+      .chip-txt { font-size:15.5px; font-weight:600; text-anchor:middle; fill:#33506b; }
+      .panel-title { font-size:22px; font-weight:800; fill:#21434c; }
+      .stage-t { font-size:19px; font-weight:800; text-anchor:middle; }
+      .stage-s { font-size:13.5px; text-anchor:middle; fill:#4d606c; }
+      .anno { font-size:14px; text-anchor:middle; fill:#5a6b78; }
+      .note-t { font-size:16.5px; font-weight:700; text-anchor:middle; }
+      .link { fill:none; stroke:#344c60; stroke-width:2.2; marker-end:url(#ar4); }
+    </style>
+  </defs>
+
+  <rect width="1280" height="560" fill="#ffffff"/>
+
+  <!-- 左侧：飞书开放平台 -->
+  <rect x="40" y="118" width="230" height="92" rx="16" fill="#eef4fb" stroke="#5b86bd" stroke-width="2"/>
+  <path transform="translate(-36,2)" d="M92 168 a20 20 0 0 1 6 -39 a26 26 0 0 1 48 8 a17 17 0 0 1 -4 33 Z" fill="#ffffff" stroke="#5b86bd" stroke-width="1.8"/>
+  <text x="134" y="158" font-size="21" font-weight="800" fill="#27568a">飞书开放平台</text>
+  <text x="134" y="186" font-size="14" fill="#4a6f99">审批状态事件回调</text>
+
+  <!-- 事件类型 chips -->
+  <g>
+    <rect x="40" y="228" width="230" height="42" rx="21" fill="#f4f8fd" stroke="#b9cde4"/>
+    <text x="155" y="255" class="chip-txt">入网审批申请</text>
+    <rect x="40" y="278" width="230" height="42" rx="21" fill="#f4f8fd" stroke="#b9cde4"/>
+    <text x="155" y="305" class="chip-txt">IP 与 MAC 绑定</text>
+    <rect x="40" y="328" width="230" height="42" rx="21" fill="#f4f8fd" stroke="#b9cde4"/>
+    <text x="155" y="355" class="chip-txt">无线 MAC 白名单</text>
+    <rect x="40" y="378" width="230" height="42" rx="21" fill="#f4f8fd" stroke="#b9cde4"/>
+    <text x="155" y="405" class="chip-txt">其他审批事件</text>
+  </g>
+
+  <!-- 后端面板 -->
+  <rect x="300" y="96" width="690" height="360" rx="18" fill="#f1f8f6" stroke="#8fc3b8" stroke-width="2"/>
+  <text x="326" y="134" class="panel-title">运维平台后端</text>
+  <line x1="326" y1="150" x2="964" y2="150" stroke="#c6ded8" stroke-width="1.4"/>
+
+  <!-- S1 监听服务 -->
+  <rect x="326" y="196" width="158" height="140" rx="14" fill="#e3f0ef" stroke="#307580" stroke-width="2"/>
+  <text x="405" y="240" class="stage-t" fill="#1f5d66">事件监听</text>
+  <text x="405" y="266" class="stage-t" fill="#1f5d66">服务</text>
+  <text x="405" y="298" class="stage-s">Redis 分布式锁</text>
+  <text x="405" y="318" class="stage-s">入队前过滤重复</text>
+
+  <!-- S2 Celery -->
+  <rect x="506" y="196" width="128" height="140" rx="14" fill="#e9f5ec" stroke="#3aa07a" stroke-width="2"/>
+  <text x="570" y="250" class="stage-t" fill="#1f7a57">Celery</text>
+  <text x="570" y="278" class="stage-t" fill="#1f7a57">任务</text>
+  <text x="570" y="310" class="stage-s">创建并投递</text>
+
+  <!-- S3 RabbitMQ -->
+  <rect x="656" y="196" width="128" height="140" rx="14" fill="#fdeedc" stroke="#d08a3c" stroke-width="2"/>
+  <text x="720" y="250" class="stage-t" fill="#9a5d17">RabbitMQ</text>
+  <text x="720" y="278" class="stage-t" fill="#9a5d17">消息队列</text>
+  <text x="720" y="310" class="stage-s">削峰与分发</text>
+
+  <!-- S4 Worker -->
+  <rect x="806" y="196" width="158" height="140" rx="14" fill="#eef1f3" stroke="#7d8f9b" stroke-width="2"/>
+  <text x="885" y="238" class="stage-t" fill="#3d525f">Worker 集群</text>
+  <g>
+    <rect x="830" y="252" width="30" height="30" rx="5" fill="#ffffff" stroke="#7d8f9b"/>
+    <rect x="870" y="252" width="30" height="30" rx="5" fill="#ffffff" stroke="#7d8f9b"/>
+    <rect x="910" y="252" width="30" height="30" rx="5" fill="#ffffff" stroke="#7d8f9b"/>
+    <text x="845" y="273" font-size="15" font-weight="800" text-anchor="middle" fill="#3d525f">C</text>
+    <text x="885" y="273" font-size="15" font-weight="800" text-anchor="middle" fill="#3d525f">C</text>
+    <text x="925" y="273" font-size="15" font-weight="800" text-anchor="middle" fill="#3d525f">C</text>
+  </g>
+  <text x="885" y="312" class="stage-s">执行网络操作</text>
+  <text x="885" y="330" class="stage-s">校验业务记录</text>
+
+  <!-- 箭头 -->
+  <path d="M270 266 H322" class="link"/>
+  <path d="M484 266 H502" class="link"/>
+  <path d="M634 266 H652" class="link"/>
+  <path d="M784 266 H802" class="link"/>
+  <path d="M964 266 H1024" class="link"/>
+
+  <text x="645" y="392" class="anno">监听端与消费端各做一次去重，队列吸收突发流量，任务之间相互独立</text>
+  <text x="645" y="420" class="anno">外部网络系统调用结果与处理状态写入数据库，通知机器人回传进度</text>
+
+  <!-- PostgreSQL -->
+  <g>
+    <path d="M1030 232 V330 a100 26 0 0 0 200 0 V232" fill="#e8eefc" stroke="#4a6fb0" stroke-width="2"/>
+    <ellipse cx="1130" cy="232" rx="100" ry="26" fill="#f4f7ff" stroke="#4a6fb0" stroke-width="2"/>
+    <text x="1130" y="239" font-size="19" font-weight="800" text-anchor="middle" fill="#2f4f8f">PostgreSQL</text>
+    <text x="1130" y="292" font-size="15" text-anchor="middle" fill="#3d5a96">状态变更 / 结果存储</text>
+  </g>
+
+  <!-- 底部三个要点 -->
+  <g>
+    <rect x="40" y="486" width="380" height="52" rx="26" fill="#eaf4f3" stroke="#9cc7bd"/>
+    <text x="230" y="519" class="note-t" fill="#25646d">① 监听端：入队前过滤重复事件</text>
+    <rect x="450" y="486" width="380" height="52" rx="26" fill="#eaf4f3" stroke="#9cc7bd"/>
+    <text x="640" y="519" class="note-t" fill="#25646d">② 消费端：执行前校验完成记录</text>
+    <rect x="860" y="486" width="380" height="52" rx="26" fill="#eaf4f3" stroke="#9cc7bd"/>
+    <text x="1050" y="519" class="note-t" fill="#25646d">③ 队列缓冲高峰，失败可重试</text>
+  </g>
+</svg>

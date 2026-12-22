@@ -1,0 +1,5 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+---
+{text.split(/\*\*(.+?)\*\*/g).map((part,i) => i % 2 ? <strong>{part}</strong> : part)}

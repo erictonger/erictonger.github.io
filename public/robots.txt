@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://erictonger.github.io/sitemap-index.xml

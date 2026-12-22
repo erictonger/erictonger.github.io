@@ -1,0 +1,61 @@
+---
+import { render } from 'astro:content';
+import { site } from '../../data/site';
+import { postDate, publishedPosts } from '../../data/posts';
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/article.css';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post,i) => ({
+    params:{slug:post.id}, props:{ post, next:posts.length > 1 ? posts[(i+1)%posts.length] : null },
+  }));
+}
+const {post,next} = Astro.props;
+const { Content, headings } = await render(post);
+const { title, date, description, summary, tags } = post.data;
+---
+<Layout title={title+' · '+site.name} description={description} article={date}>
+  <div class="wrap reading">
+    <article>
+      <a class="link" href="/posts/">← 全部文章</a>
+      <h1>{title}</h1>
+      <div class="meta"><time datetime={date.toISOString()}>{postDate(date)}</time> · {site.name}</div>
+      <ul class="tags">{tags.map((tag:string) => <li>{tag}</li>)}</ul>
+      <p class="lead">{summary}</p>
+      {headings.length > 0 && <details class="contents compact">
+        <summary>文章目录</summary>
+        {headings.map(h => <a class:list={{nested:h.depth > 2}} href={'#'+h.slug}>{h.text}</a>)}
+      </details>}
+      <div class="prose"><Content/></div>
+      {next && <a class="next" href={'/posts/'+next.id+'/'}>继续阅读 · {next.data.title} →</a>}
+    </article>
+    {headings.length > 0 && <aside class="contents" aria-label="文章目录">
+      <b>文章目录</b>
+      {headings.map(h => <a class:list={{nested:h.depth > 2}} href={'#'+h.slug}>{h.text}</a>)}
+    </aside>}
+  </div>
+</Layout>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('aside.contents a')];
+  const titles = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  let previous = -1;
+  function highlight() {
+    const n = titles.findLastIndex(t => !!t && t.getBoundingClientRect().top < 140);
+    if (n === previous) return;
+    links[previous]?.removeAttribute('aria-current');
+    const link = links[n];
+    if (link) {
+      link.setAttribute('aria-current','location');
+      const panel = link.parentElement!;
+      if (link.offsetTop < panel.scrollTop || link.offsetTop + link.offsetHeight > panel.scrollTop + panel.clientHeight)
+        panel.scrollTop = link.offsetTop - panel.clientHeight / 3;
+    }
+    previous = n;
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+  document.querySelectorAll<HTMLElement>('.prose table, .prose pre').forEach(el => {
+    if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+  });
+</script>

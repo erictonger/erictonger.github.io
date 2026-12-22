@@ -1,0 +1,66 @@
+---
+import { site } from '../data/site';
+import Emphasis from './Emphasis.astro';
+import Heading from './Heading.astro';
+---
+<section id="experience" class="split">
+  <div class="rail">
+    <Heading id="experience"/>
+    <div class="language" role="group" aria-label="切换经历语言">
+      <button aria-pressed="true" lang="zh" data-lang="zh">中文</button>
+      <button aria-pressed="false" lang="en" data-lang="en">English</button>
+    </div>
+    {Object.entries(site.languages).map(([lang, data]) =>
+      <div data-timeline={lang} lang={lang} hidden={lang !== 'zh'}>
+        <p>{data.description}</p>
+        <div class="years">
+          {data.projects.map(project => <a href={'#'+project.id}>{project.period}</a>)}
+        </div>
+      </div>
+    )}
+  </div>
+  <div class="timeline">
+    {site.languages.zh.projects.map(({id,stack}) =>
+      <article id={id} tabindex="-1">
+        {Object.entries(site.languages).map(([lang, data]) => {
+          const project = data.projects.find(p => p.id === id)!;
+          return <div data-timeline={lang} lang={lang} hidden={lang !== 'zh'}>
+            <div class="meta"><span class="period">{project.period}</span>
+              {project.role && <span>{project.role}</span>}
+            </div>
+            <h3>{project.title}</h3>
+            <p><Emphasis text={project.summary}/></p>
+            {stack && <ul class="tags" lang="en">{stack.map(tech => <li>{tech}</li>)}</ul>}
+            <details>
+              <summary>{lang === 'zh' ? '核心工作与成果' : 'Implementation & results'}</summary>
+              <ul class="highlights">
+                {project.highlights.map(([label,text]) =>
+                  <li><b>{label}</b>{lang === 'zh' ? '：' : '. '}<Emphasis text={text}/></li>)}
+              </ul>
+            </details>
+          </div>
+        })}
+      </article>
+    )}
+  </div>
+</section>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-lang]');
+  for (const button of buttons) {
+    button.onclick = () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+      document.querySelectorAll<HTMLElement>('[data-timeline]').forEach(el => {
+        el.hidden = el.dataset.timeline !== button.dataset.lang;
+      });
+      markPeriod();
+    };
+  }
+  const entries = [...document.querySelectorAll<HTMLElement>('.timeline article')];
+  const links = document.querySelectorAll<HTMLAnchorElement>('.years a');
+  function markPeriod() {
+    const current = entries.findLast(item => item.getBoundingClientRect().top < window.innerHeight*.42) ?? entries[0];
+    links.forEach(a => a.hash === '#'+current.id ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+  }
+  markPeriod();
+  window.addEventListener('scroll',markPeriod,{passive:true});
+</script>

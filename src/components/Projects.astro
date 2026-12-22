@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+import { publishedPosts } from '../data/posts';
+import Icon from './Icon.astro';
+import Heading from './Heading.astro';
+const posts = await publishedPosts();
+const featured = site.projects.flatMap(project => {
+  const post = posts.find(p => p.id === project.post);
+  return post ? [{ ...project, ...post.data }] : [];
+});
+---
+<section id="projects">
+  <div id="blog">
+    <Heading id="projects"><a class="link" href="/posts/">全部文章 <Icon name="right"/></a></Heading>
+  </div>
+  <div class="cards">
+    {featured.map((project,i) =>
+      <article class:list={['project',{featured: i===0}]}>
+        <div class="cover"><img src={project.cover} loading="lazy" width="720" height="400" alt={project.alt}/></div>
+        <div class="details">
+          <div class="eyebrow">{project.category}</div>
+          <h3><a href={'/posts/'+project.post+'/'}>{project.title}</a></h3>
+          <p>{project.summary}</p>
+          <strong>{project.outcome}</strong>
+          <div class="card-end">
+            <ul class="tags">{project.tags.map(tag => <li>{tag}</li>)}</ul>
+            <span class="link">阅读技术博客 <Icon name="right"/></span>
+          </div>
+        </div>
+      </article>
+    )}
+  </div>
+</section>

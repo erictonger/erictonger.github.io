@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 728" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">站点主机组的创建、改名与退役清理</title>
+  <desc id="desc">在用站点缺少映射时创建主机组并写回 ID，有映射时比较组名。退役站点有映射且距上次更新超过 90 天时，按依赖顺序清理。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="728" fill="#fff"/>
+  <g class="links">
+    <path d="M380 65V95"/>
+    <path d="M251 145H191V220"/>
+    <path d="M509 145H569V220"/>
+    <path d="M325 270H355V420H191V434"/>
+    <path d="M191 318V340"/>
+    <path d="M569 318V340"/>
+    <path d="M435 270H400V407H569V424"/>
+    <path d="M191 532V566"/>
+    <path d="M50 484H22V683H101"/>
+    <path d="M410 484H376V683H393"/>
+    <path d="M569 542V566"/>
+  </g>
+  <g><rect x="244" y="15" width="272" height="50" rx="2"/><text x="380" y="46">逐个读取站点</text></g>
+  <g class="test"><path d="M380 97l129 48 -129 48 -129 -48Z"/><text x="380" y="151">站点已退役？</text></g>
+  <g class="test"><path d="M191 222l134 48 -134 48 -134 -48Z"/><text x="191" y="276">已有组 ID？</text></g>
+  <g class="test"><path d="M569 222l134 48 -134 48 -134 -48Z"/><text x="569" y="276">已有组 ID？</text></g>
+  <g class="test"><path d="M191 436l141 48 -141 48 -141 -48Z"/><text x="191" y="490">组名一致？</text></g>
+  <g class="end"><rect x="55" y="342" width="272" height="50" rx="2"/><text x="191" y="373">创建主机组并回写 ID</text></g>
+  <g class="skip"><rect x="469" y="342" width="200" height="50" rx="25"/><text x="569" y="373">无需处理</text></g>
+  <g class="test"><path d="M569 426l159 58 -159 58 -159 -58Z"/><text x="569" y="478">距上次更新</text><text x="569" y="502">超过 90 天？</text></g>
+  <g class="end"><rect x="83.5" y="568" width="215" height="50" rx="2"/><text x="191" y="599">更新主机组名称</text></g>
+  <g class="skip"><rect x="103" y="658" width="176" height="50" rx="25"/><text x="191" y="689">保留原组名</text></g>
+  <g class="end"><rect x="395" y="648" width="348" height="70" rx="2"/><text x="569" y="677">依次删除维护窗口、主机、</text><text x="569" y="701">线路监控对象和主机组</text></g>
+  <g class="skip"><rect x="479" y="568" width="180" height="50" rx="25"/><text x="569" y="599">暂时保留</text></g>
+  <text x="212" y="187" class="label">否</text>
+  <text x="590" y="187" class="label">是</text>
+  <text x="335" y="320" class="label">是</text>
+  <text x="212" y="336" class="label">否</text>
+  <text x="590" y="336" class="label">否</text>
+  <text x="422" y="320" class="label">是</text>
+  <text x="211" y="555" class="label">否</text>
+  <text x="43" y="550" class="label">是</text>
+  <text x="397" y="567" class="label">是</text>
+  <text x="590" y="561" class="label">否</text>
+</svg>

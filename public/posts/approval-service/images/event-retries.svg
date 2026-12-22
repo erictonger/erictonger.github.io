@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">审批事件推送周期与重试规则</title>
+  <desc id="desc">应用需在 3 秒内返回 HTTP 200，否则按 15 秒、5 分钟、1 小时、6 小时间隔最多重试 4 次，窗口约 7.5 小时；并说明幂等键版本与事件顺序。</desc>
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill:#172c3d; }
+      .title { font-size:29px; font-weight:700; text-anchor:middle; }
+      .sub { font-size:16.5px; fill:#5a6b78; text-anchor:middle; }
+      .card-title { font-size:18px; font-weight:700; }
+      .card-body { font-size:15.5px; fill:#415663; }
+      .big { font-size:34px; font-weight:800; fill:#25646d; }
+      .node-label { font-size:17px; font-weight:700; text-anchor:middle; }
+      .cum { font-size:14.5px; fill:#5a6b78; text-anchor:middle; }
+      .interval { font-size:15px; font-weight:700; fill:#8a5a1e; text-anchor:middle; }
+      .band { font-size:18px; font-weight:700; fill:#325367; }
+      .bullet { font-size:16px; fill:#33495a; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight:700; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="600" y="46" class="title">审批事件推送周期与重试规则</text>
+  <text x="600" y="76" class="sub">依据飞书开放平台「审批事件」公开文档整理，用于判断重复回调的时间范围</text>
+
+  <!-- 顶部两个关键要求 -->
+  <rect x="60" y="102" width="530" height="104" rx="14" fill="#eaf4f3" stroke="#9cc7bd" stroke-width="1.6"/>
+  <text x="88" y="162" class="big">3 秒</text>
+  <text x="200" y="137" class="card-title">必须快速响应</text>
+  <text x="200" y="166" class="card-body">收到 HTTP POST 后需在 3 秒内</text>
+  <text x="200" y="190" class="card-body">返回 200，否则判定本次推送失败</text>
+
+  <rect x="610" y="102" width="530" height="104" rx="14" fill="#fdf3e7" stroke="#e3c49a" stroke-width="1.6"/>
+  <text x="638" y="162" class="big" fill="#b0741f">4 次</text>
+  <text x="748" y="137" class="card-title">失败后阶梯重试</text>
+  <text x="748" y="166" class="card-body">按 15s、5m、1h、6h 的间隔重推，</text>
+  <text x="748" y="190" class="card-body">最多重试 4 次</text>
+
+  <!-- 时间线 -->
+  <text x="60" y="232" class="band">推送时间线（间隔非等比，仅示意先后）</text>
+  <line x1="120" y1="292" x2="1080" y2="292" stroke="#b7c6cf" stroke-width="2.5"/>
+
+  <!-- 间隔标签 -->
+  <g>
+    <rect x="200" y="250" width="80" height="28" rx="14" fill="#fbeed7"/><text x="240" y="269" class="interval">15 秒</text>
+    <rect x="430" y="250" width="80" height="28" rx="14" fill="#fbeed7"/><text x="470" y="269" class="interval">5 分钟</text>
+    <rect x="660" y="250" width="80" height="28" rx="14" fill="#fbeed7"/><text x="700" y="269" class="interval">1 小时</text>
+    <rect x="890" y="250" width="80" height="28" rx="14" fill="#fbeed7"/><text x="930" y="269" class="interval">6 小时</text>
+  </g>
+
+  <!-- 节点 -->
+  <g>
+    <circle cx="120" cy="292" r="13" fill="#2f9d74" stroke="#fff" stroke-width="3"/>
+    <text x="120" y="332" class="node-label">首次推送</text>
+    <text x="120" y="354" class="cum">T+0</text>
+  </g>
+  <g>
+    <circle cx="360" cy="292" r="13" fill="#307580" stroke="#fff" stroke-width="3"/>
+    <text x="360" y="332" class="node-label">第 1 次重试</text>
+    <text x="360" y="354" class="cum">约 15 秒后</text>
+  </g>
+  <g>
+    <circle cx="600" cy="292" r="13" fill="#307580" stroke="#fff" stroke-width="3"/>
+    <text x="600" y="332" class="node-label">第 2 次重试</text>
+    <text x="600" y="354" class="cum">约 5 分 15 秒后</text>
+  </g>
+  <g>
+    <circle cx="840" cy="292" r="13" fill="#307580" stroke="#fff" stroke-width="3"/>
+    <text x="840" y="332" class="node-label">第 3 次重试</text>
+    <text x="840" y="354" class="cum">约 1 小时 5 分后</text>
+  </g>
+  <g>
+    <circle cx="1080" cy="292" r="13" fill="#b0741f" stroke="#fff" stroke-width="3"/>
+    <text x="1080" y="332" class="node-label">第 4 次重试</text>
+    <text x="1080" y="354" class="cum">约 7 小时后</text>
+  </g>
+
+  <!-- 窗口括号 -->
+  <path d="M120 384 V394 H1080 V384" fill="none" stroke="#307580" stroke-width="2"/>
+  <rect x="470" y="386" width="260" height="30" rx="15" fill="#eaf4f3"/>
+  <text x="600" y="407" font-size="16" font-weight="700" text-anchor="middle" fill="#25646d">整体重试时间窗口约 7.5 小时</text>
+
+  <!-- 底部两张说明卡 -->
+  <rect x="60" y="440" width="530" height="160" rx="14" fill="#f7fafc" stroke="#c3d0d8" stroke-width="1.6"/>
+  <text x="84" y="474" class="card-title">用什么字段判断事件唯一</text>
+  <text x="84" y="506" class="bullet">· 1.0 版本：使用事件结构中的 <tspan class="mono" fill="#25646d">uuid</tspan></text>
+  <text x="84" y="536" class="bullet">· 2.0 版本：使用事件结构中的 <tspan class="mono" fill="#25646d">event_id</tspan></text>
+  <text x="84" y="566" class="bullet">· 两次回调相隔数小时，仍要识别为同一操作</text>
+  <text x="84" y="590" class="bullet" fill="#5a6b78" font-size="14.5">（示意文案，字段以飞书官方文档为准）</text>
+
+  <rect x="610" y="440" width="530" height="160" rx="14" fill="#f7fafc" stroke="#c3d0d8" stroke-width="1.6"/>
+  <text x="634" y="474" class="card-title">事件存在严格先后顺序</text>
+  <text x="634" y="510" class="bullet">创建实例 → 审批任务 A/B → 完成实例</text>
+  <text x="634" y="542" class="bullet">· 前序事件在回调中被阻塞，后续事件不会推送</text>
+  <text x="634" y="572" class="bullet">· 排查时需结合事件顺序与实例状态，而非只看单条</text>
+</svg>

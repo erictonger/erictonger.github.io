@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 740 460" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#13395e"/><stop offset=".55" stop-color="#155386"/><stop offset="1" stop-color="#2565ad"/>
+    </linearGradient>
+    <linearGradient id="front">
+      <stop stop-color="#15497a"/><stop offset=".13" stop-color="#0a2c51"/><stop offset=".92" stop-color="#081a36"/><stop offset="1" stop-color="#154879"/>
+    </linearGradient>
+    <linearGradient id="back">
+      <stop stop-color="#103465"/><stop offset=".14" stop-color="#0c2447"/><stop offset=".88" stop-color="#131e47"/><stop offset="1" stop-color="#224681"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#50fcff"/><stop offset=".35" stop-color="#40cfff"/><stop offset=".69" stop-color="#388bff"/><stop offset="1" stop-color="#768bff"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#1efff4" stop-opacity=".8"/><stop offset="1" stop-color="#0065ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="bloom" x="-80%" width="260%" y="-80%" height="260%">
+      <feGaussianBlur stdDeviation="2.5" result="light"/>
+      <feMerge><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="plane" d="M-143-5-10-73q10-5 20 0L143-5q10 5 0 10L10 73q-10 5-20 0L-143 5q-10-5 0-10Z"/>
+    <path id="rim" d="M-148 0q0 3 5 5L-10 73q10 5 20 0L143 5q5-2 5-5"/>
+    <g id="unit" stroke-linejoin="round">
+      <use xlink:href="#plane" fill="url(#glass)"/>
+      <path d="M-148 0v34q0 3 5 6l133 68q5 2.5 10 2.5V75Z" fill="url(#front)" stroke="#328cbe"/>
+      <path d="M148 0v34q0 3-5 6L10 108q-5 2.5-10 2.5V75Z" fill="url(#back)" stroke="#2562a8"/>
+      <use xlink:href="#rim" stroke="url(#edge)" stroke-width="2"/>
+      <use xlink:href="#rim" y="28" stroke="#376fa8" opacity=".52"/>
+      <use xlink:href="#rim" y="35" stroke="url(#edge)" opacity=".75"/>
+      <g transform="matrix(1 .51 0 1 -135 17)">
+        <rect width="92" height="14" rx="3" fill="#061328" stroke="#245177"/>
+        <path d="M6 7h80" stroke="#183e65" stroke-width="8" stroke-dasharray="2 3"/>
+        <path d="M7 7h34" stroke="#5aeaff" stroke-width="6" stroke-dasharray="2 3" filter="url(#bloom)"/>
+        <circle cx="104" cy="7" r="2.5" fill="#63ffef" filter="url(#bloom)"/>
+        <circle cx="114" cy="7" r="2.5" fill="#56aaff"/>
+      </g>
+      <g transform="matrix(1 -.51 0 1 16 78)">
+        <rect width="110" height="13" rx="2.5" fill="#08152f" stroke="#254b7f"/>
+        <path d="M6 6.5h99" stroke="#1c4777" stroke-width="9" stroke-dasharray="5 3"/>
+        <path d="M6 6.5h99" stroke="#4c8cda" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <path d="M6 6.5h23m24 0h12m18 0h16" stroke="#8bbcff" stroke-width="2" stroke-dasharray="5 3"/>
+      </g>
+      <use xlink:href="#rim" y="39" stroke="#078dff" stroke-width="7" filter="url(#blur)"/>
+      <use xlink:href="#rim" y="38" stroke="url(#edge)" stroke-width="2.5"/>
+    </g>
+    <g id="point">
+      <circle r="15" fill="url(#light)" opacity=".7"/>
+      <circle r="3" fill="#b3fffe" stroke="#36dafa"/>
+    </g>
+    <g id="node" stroke-linejoin="round">
+      <ellipse rx="70" ry="37" fill="url(#light)" opacity=".55" cy="7"/>
+      <use xlink:href="#plane" transform="scale(.34)" fill="#092a48" stroke="#3f8ad5" stroke-width="2"/>
+      <use xlink:href="#plane" transform="scale(.27)" fill="#215797" stroke="#60d6ff" stroke-width="2"/>
+      <path d="M-23-26v27L0 13v-27Z" fill="#115781" stroke="#30ceff"/>
+      <path d="M23-26v27L0 13v-27Z" fill="#123965" stroke="#5188ed"/>
+      <path d="M0-38l23 12L0-14l-23-12Z" fill="#287baa" stroke="#76efff"/>
+      <path d="M0-32l12 6L0-20l-12-6Z" fill="#68fffe" filter="url(#bloom)"/>
+      <path d="M-18-14l11 6m-11 0 11 6" stroke="#60e4ff" stroke-width="1.8"/>
+    </g>
+    <g id="wires" stroke-linejoin="round">
+      <path d="M370 292 212 213H114L28 170m336 137L197 224H95L7 180M370 280 220 205H126L66 175M370 289l174-87h74l91-47M370 302l175-88h85l90-45M370 313l173-86h103l57-28"/>
+      <path d="M370 295 200 380H98l-57 29m334-109-184 92h-81l-66 33m318-136-156 78H88M370 291l143 72h85l81 41m-309-99 143 72h79l89 45m-302-141 144 72h95l75 37"/>
+      <path d="M369 301 175 204V114l-77-38M372 302l210-105v-78l73-36M150 208l-74 37v41l65 33h67l100-50m294-51 72 36v36l-64 32h-88l-90-45"/>
+      <path d="m316 332-81 41v39l-64 32m268-118 66 33v39l54 27M370 345v67l-61 30m83-94v59l59 30"/>
+    </g>
+  </defs>
+  <g stroke="#3479c3" opacity=".48" stroke-width="1">
+    <use xlink:href="#wires"/>
+    <path d="M117 104 250 37l102 51 103-51 161 81m-495 20L40 97m503-13 74-37M73 345l-44-22 50-25m527-42 117 60-79 40" stroke-dasharray="4 7"/>
+  </g>
+  <g stroke="url(#edge)" stroke-width="1.7" stroke-linejoin="round" filter="url(#bloom)">
+    <path d="M61 186 114 213h98l158 79 174-90h74l56-29M88 367h118l156-78m8 2 143 72h85l54 27"/>
+    <path d="M175 139v65l118 59m289-125v59l-115 57M235 391v-18l81-41m189 61v-34l-66-33"/>
+  </g>
+  <g stroke="#2183d2" opacity=".6">
+    <path d="M370 88V32m-76 71V56m148 49V47M216 268V114m307 152V95M335 368v53m78-39v35" stroke-dasharray="3 5"/>
+    <use xlink:href="#plane" transform="translate(370 298) scale(1.5)"/>
+    <use xlink:href="#plane" transform="translate(370 298) scale(1.32)"/>
+  </g>
+  <use xlink:href="#node" transform="translate(175 139) scale(.8)"/>
+  <use xlink:href="#node" transform="translate(582 138) scale(.83)"/>
+  <use xlink:href="#node" transform="translate(107 367) scale(.7)"/>
+  <use xlink:href="#node" transform="translate(615 372) scale(.72)"/>
+  <g transform="translate(370 294)">
+    <ellipse rx="226" ry="114" fill="url(#light)" opacity=".85"/>
+    <use xlink:href="#plane" transform="scale(1.18)" fill="#0d3156" stroke="url(#edge)" stroke-width="1.5"/>
+    <use xlink:href="#rim" transform="translate(0 7) scale(1.18)" stroke="url(#edge)" stroke-width="2"/>
+    <use xlink:href="#plane" transform="scale(1.09)" fill="none" stroke="#138fff" stroke-width="2" filter="url(#bloom)"/>
+  </g>
+  <use xlink:href="#unit" x="370" y="241"/>
+  <use xlink:href="#unit" x="370" y="186"/>
+  <use xlink:href="#unit" x="370" y="131"/>
+  <g transform="translate(370 131)">
+    <use xlink:href="#plane" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+    <use xlink:href="#plane" transform="scale(.91)" stroke="#60dbff" opacity=".5"/>
+    <use xlink:href="#plane" transform="scale(.64)" fill="#0e325c" stroke="#42eeff" stroke-width="2"/>
+    <use xlink:href="#plane" transform="scale(.59)" fill="url(#light)" opacity=".7"/>
+    <g stroke="#7ce7ff" stroke-linecap="round" stroke-dasharray="2 5" stroke-width="2">
+      <path d="m-107 0 105-54M107 0 2-54M107 0 2 54m-109-54L-2 54"/>
+    </g>
+    <g transform="scale(1 .52) rotate(45)" stroke="#c4ffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)">
+      <rect x="-12" y="-49" width="24" height="22" rx="4"/>
+      <path d="M0-27V0m-35 19V0h70v19M0 0v19"/>
+      <rect x="-46" y="19" width="22" height="22" rx="4"/>
+      <rect x="-11" y="19" width="22" height="22" rx="4"/>
+      <rect x="24" y="19" width="22" height="22" rx="4"/>
+    </g>
+  </g>
+  <use xlink:href="#point" x="61" y="186"/><use xlink:href="#point" x="212" y="213"/>
+  <use xlink:href="#point" x="544" y="202"/><use xlink:href="#point" x="674" y="173"/>
+  <use xlink:href="#point" x="206" y="367"/><use xlink:href="#point" x="513" y="363"/>
+  <use xlink:href="#point" x="76" y="286"/><use xlink:href="#point" x="674" y="290"/>
+  <use xlink:href="#point" x="235" y="391"/><use xlink:href="#point" x="505" y="393"/>
+  <g fill="#5ba6ec">
+    <circle cx="216" cy="114" r="2"/><circle cx="523" cy="95" r="2"/><circle cx="370" cy="32" r="2"/>
+    <circle cx="370" cy="412" r="2"/><circle cx="294" cy="56" r="2"/><circle cx="442" cy="47" r="2"/>
+    <circle cx="126" cy="205" r="2"/><circle cx="646" cy="227" r="2"/><circle cx="582" cy="197" r="2"/>
+  </g>
+</svg>

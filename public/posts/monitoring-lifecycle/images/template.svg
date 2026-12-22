@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">模板查找与缺失补建</title>
+  <desc id="desc">按业务归属、平台和设备角色查找模板，命中后复用。未命中时创建模板，通知管理员并更新映射。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="414" fill="#fff"/>
+  <g class="links">
+    <path d="M380 68V108"/>
+    <path d="M220 158H197"/>
+    <path d="M380 206V245"/>
+    <path d="M380 297V317H192V335"/>
+    <path d="M380 317H568V335"/>
+  </g>
+  <g><rect x="170" y="18" width="420" height="50" rx="2"/><text x="380" y="49">读取业务归属、设备平台和角色</text></g>
+  <g class="test"><path d="M380 110l160 48 -160 48 -160 -48Z"/><text x="380" y="164">已有匹配模板？</text></g>
+  <g class="skip"><rect x="29" y="133" width="166" height="50" rx="25"/><text x="112" y="164">复用模板</text></g>
+  <g><rect x="264" y="247" width="232" height="50" rx="2"/><text x="380" y="278">创建监控模板</text></g>
+  <g class="end"><rect x="41" y="337" width="302" height="50" rx="2"/><text x="192" y="368">更新模板映射</text></g>
+  <g class="end"><rect x="417" y="337" width="302" height="50" rx="2"/><text x="568" y="368">通知管理员完善采集项</text></g>
+  <circle cx="380" cy="317" r="3.5" fill="#344c60"/>
+  <text x="206" y="141" class="label">是</text>
+  <text x="402" y="231" class="label">否</text>
+</svg>

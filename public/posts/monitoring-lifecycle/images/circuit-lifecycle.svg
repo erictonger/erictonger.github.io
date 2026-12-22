@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 910" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">线路两端的地址校验、监控启停与回收</title>
+  <desc id="desc">跳过已退役站点，逐条检查线路。正常线路按状态设置启停并校验端点地址，退网线路依据端点映射、禁用状态和更新时间处理。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="910" fill="#fff"/>
+  <g class="links">
+    <path d="M380 65V94"/>
+    <path d="M514 144H546"/>
+    <path d="M380 192V225"/>
+    <path d="M380 277V303"/>
+    <path d="M248 353H185V426"/>
+    <path d="M512 353H571V413"/>
+    <path d="M185 498V550"/>
+    <path d="M185 648V705"/>
+    <path d="M42 600H19V851H74"/>
+    <path d="M434 463H389V621H571V637"/>
+    <path d="M571 511V535"/>
+    <path d="M571 735V814"/>
+    <path d="M434 687H368V752"/>
+  </g>
+  <g><rect x="246" y="15" width="268" height="50" rx="2"/><text x="380" y="46">逐个读取站点</text></g>
+  <g class="test"><path d="M380 96l134 48 -134 48 -134 -48Z"/><text x="380" y="150">站点已退役？</text></g>
+  <g class="skip"><rect x="548" y="119" width="188" height="50" rx="25"/><text x="642" y="150">跳过该站点</text></g>
+  <g><rect x="225" y="227" width="310" height="50" rx="2"/><text x="380" y="258">逐条读取站点下的线路</text></g>
+  <g class="test"><path d="M380 305l132 48 -132 48 -132 -48Z"/><text x="380" y="359">线路已退网？</text></g>
+  <g><rect x="41" y="428" width="288" height="70" rx="2"/><text x="185" y="457">规划中 → 禁用</text><text x="185" y="481">投入使用 → 启用</text></g>
+  <g class="test"><path d="M571 415l137 48 -137 48 -137 -48Z"/><text x="571" y="469">端点有映射？</text></g>
+  <g class="test"><path d="M185 552l143 48 -143 48 -143 -48Z"/><text x="185" y="606">A / Z 端 IP 有效？</text></g>
+  <g class="end"><rect x="38" y="707" width="294" height="70" rx="2"/><text x="185" y="736">配置探测主机、标签与宏</text><text x="185" y="760">关联模板，选择 Proxy</text></g>
+  <g class="skip"><rect x="76" y="826" width="218" height="50" rx="25"/><text x="185" y="857">跳过该端点</text></g>
+  <g class="test"><path d="M571 639l137 48 -137 48 -137 -48Z"/><text x="571" y="693">主机已禁用？</text></g>
+  <g class="skip"><rect x="482" y="537" width="178" height="50" rx="25"/><text x="571" y="568">无需处理</text></g>
+  <g class="end"><rect x="413" y="816" width="316" height="70" rx="2"/><text x="571" y="845">上次更新距今超过 90 天</text><text x="571" y="869">则删除，否则保留</text></g>
+  <g class="end"><rect x="347" y="754" width="188" height="50" rx="2"/><text x="441" y="785">禁用该端点</text></g>
+  <text x="531" y="130" class="label">是</text>
+  <text x="401" y="214" class="label">否</text>
+  <text x="207" y="396" class="label">否</text>
+  <text x="593" y="396" class="label">是</text>
+  <text x="206" y="684" class="label">是</text>
+  <text x="44" y="671" class="label">否</text>
+  <text x="411" y="515" class="label">是</text>
+  <text x="592" y="530" class="label">否</text>
+  <text x="592" y="788" class="label">是</text>
+  <text x="390" y="725" class="label">否</text>
+</svg>

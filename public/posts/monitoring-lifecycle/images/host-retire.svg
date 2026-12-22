@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 571" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">退网设备的禁用与回收</title>
+  <desc id="desc">无映射的设备跳过。主机尚未禁用时区分网关和普通设备，已禁用才检查上次更新时间是否距今超过 90 天。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="571" fill="#fff"/>
+  <g class="links">
+    <path d="M200 67V98"/>
+    <path d="M333 148H472"/>
+    <path d="M200 196V234"/>
+    <path d="M333 284H437"/>
+    <path d="M200 332V363"/>
+    <path d="M573 332V377"/>
+    <path d="M707 284H735V513H705"/>
+    <path d="M35 423H19V487H111V506"/>
+    <path d="M365 423H393V487H320V506"/>
+  </g>
+  <g><rect x="66" y="17" width="268" height="50" rx="2"/><text x="200" y="48">设备状态为 Offline</text></g>
+  <g class="test"><path d="M200 100l133 48 -133 48 -133 -48Z"/><text x="200" y="154">已有主机 ID？</text></g>
+  <g class="skip"><rect x="474" y="123" width="198" height="50" rx="25"/><text x="573" y="154">无需处理</text></g>
+  <g class="test"><path d="M200 236l133 48 -133 48 -133 -48Z"/><text x="200" y="290">主机已禁用？</text></g>
+  <g class="test"><path d="M573 236l134 48 -134 48 -134 -48Z"/><text x="573" y="290">网关设备？</text></g>
+  <g class="test"><path d="M200 365l165 58 -165 58 -165 -58Z"/><text x="200" y="417">距上次更新</text><text x="200" y="441">超过 90 天？</text></g>
+  <g class="end"><rect x="443" y="379" width="260" height="50" rx="2"/><text x="573" y="410">禁用网关及关联 VIP</text></g>
+  <g class="end"><rect x="443" y="488" width="260" height="50" rx="2"/><text x="573" y="519">仅禁用当前主机</text></g>
+  <g class="end"><rect x="19" y="508" width="184" height="50" rx="2"/><text x="111" y="539">删除主机</text></g>
+  <g class="skip"><rect x="238" y="508" width="164" height="50" rx="25"/><text x="320" y="539">暂时保留</text></g>
+  <text x="404" y="136" class="label">否</text>
+  <text x="220" y="221" class="label">是</text>
+  <text x="386" y="272" class="label">否</text>
+  <text x="220" y="353" class="label">是</text>
+  <text x="594" y="360" class="label">是</text>
+  <text x="714" y="377" class="label">否</text>
+  <text x="61" y="474" class="label">是</text>
+  <text x="358" y="473" class="label">否</text>
+</svg>

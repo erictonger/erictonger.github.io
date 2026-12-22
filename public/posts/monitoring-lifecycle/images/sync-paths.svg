@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 630" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">定时任务的调用关系与 Hooks 入口</title>
+  <desc id="desc">定时任务先同步 CMDB 资产，再同步 Zabbix 配置。Hooks 由 CMDB 写入触发，直接处理受影响的对象。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="630" fill="#fff"/>
+  <g class="links">
+    <path d="M188 94H282"/>
+    <path d="M476 94H556"/>
+    <path d="M380 119V173"/>
+    <path d="M380 145H103V173"/>
+    <path d="M103 245V291"/>
+    <path d="M103 363V409"/>
+    <path d="M380 145H234V446H190"/>
+    <path d="M650 119V173"/>
+    <path d="M650 145H516V328H478"/>
+    <path d="M650 245V291"/>
+    <path d="M650 363V409"/>
+    <path d="M188 586H282"/>
+    <path d="M476 586H556"/>
+  </g>
+  <path d="M16 43H744" stroke="#bccbd4"/><text x="16" y="28" class="band">定时任务</text>
+  <g><rect x="18" y="69" width="170" height="50" rx="2"/><text x="103" y="100">定时入口</text></g>
+  <g><rect x="284" y="69" width="192" height="50" rx="2"/><text x="380" y="100">资产同步</text></g>
+  <g><rect x="558" y="69" width="184" height="50" rx="2"/><text x="650" y="100">监控同步</text></g>
+  <g><rect x="18" y="175" width="170" height="70" rx="2"/><text x="103" y="204">站点</text><text x="103" y="228">站点同步</text></g>
+  <g><rect x="18" y="293" width="170" height="70" rx="2"/><text x="103" y="322">设备</text><text x="103" y="346">设备入库</text></g>
+  <g><rect x="18" y="411" width="170" height="70" rx="2"/><text x="103" y="440">线路</text><text x="103" y="464">线路同步</text></g>
+  <g><rect x="284" y="175" width="192" height="70" rx="2"/><text x="380" y="204">虚拟机</text><text x="380" y="228">虚拟机同步</text></g>
+  <circle cx="380" cy="145" r="3.5" fill="#344c60"/>
+  <circle cx="234" cy="145" r="3.5" fill="#344c60"/>
+  <g><rect x="284" y="293" width="192" height="70" rx="2"/><text x="380" y="322">主机组</text><text x="380" y="346">主机组同步</text></g>
+  <g><rect x="558" y="175" width="184" height="70" rx="2"/><text x="650" y="204">模板</text><text x="650" y="228">模板同步</text></g>
+  <g><rect x="558" y="293" width="184" height="70" rx="2"/><text x="650" y="322">主机</text><text x="650" y="346">主机配置同步</text></g>
+  <g><rect x="558" y="411" width="184" height="70" rx="2"/><text x="650" y="440">线路</text><text x="650" y="464">线路探测同步</text></g>
+  <circle cx="650" cy="145" r="3.5" fill="#344c60"/>
+  <path d="M16 543H744" stroke="#bccbd4"/><text x="16" y="528" class="band">变更触发</text>
+  <g><rect x="18" y="561" width="170" height="50" rx="2"/><text x="103" y="592">CMDB 写入</text></g>
+  <g><rect x="284" y="561" width="192" height="50" rx="2"/><text x="380" y="592">Hooks 后台任务</text></g>
+  <g class="end"><rect x="558" y="561" width="184" height="50" rx="2"/><text x="650" y="592">Zabbix API</text></g>
+  <text x="236" y="575" class="label">变更字段</text>
+  <text x="516" y="575" class="label">按对象</text>
+</svg>

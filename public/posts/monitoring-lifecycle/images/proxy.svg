@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 518" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">设备与线路的采集代理选择</title>
+  <desc id="desc">设备按类型、业务归属和区域匹配采集代理。线路按站点类型区分普通站点和数据中心或接入节点，再按区域选取代理。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="518" fill="#fff"/>
+  <g class="links">
+    <path d="M200 103H240"/>
+    <path d="M488 103H521"/>
+    <path d="M365 151V193"/>
+    <path d="M200 370H236"/>
+    <path d="M492 370H521"/>
+    <path d="M365 428V454"/>
+  </g>
+  <path d="M16 41H744" stroke="#bccbd4"/><text x="16" y="26" class="band">设备主机</text>
+  <g><rect x="16" y="78" width="184" height="50" rx="2"/><text x="108" y="109">读取类型与归属</text></g>
+  <g class="test"><path d="M365 55l123 48 -123 48 -123 -48Z"/><text x="365" y="109">有专用规则？</text></g>
+  <g class="end"><rect x="523" y="68" width="218" height="70" rx="2"/><text x="632" y="97">按专用策略分配</text><text x="632" y="121">固定或轮询</text></g>
+  <g class="end"><rect x="215" y="195" width="300" height="50" rx="2"/><text x="365" y="226">按区域选择代理或轮询</text></g>
+  <path d="M16 304H744" stroke="#bccbd4"/><text x="16" y="289" class="band">线路探测主机</text>
+  <g><rect x="16" y="345" width="184" height="50" rx="2"/><text x="108" y="376">读取站点类型</text></g>
+  <g class="test"><path d="M365 312l127 58 -127 58 -127 -58Z"/><text x="365" y="364">数据中心</text><text x="365" y="388">或接入节点？</text></g>
+  <g class="end"><rect x="523" y="335" width="218" height="70" rx="2"/><text x="632" y="364">按区域匹配</text><text x="632" y="388">专用采集节点</text></g>
+  <g class="end"><rect x="215" y="456" width="300" height="50" rx="2"/><text x="365" y="487">使用站点所在区域的代理</text></g>
+  <text x="504" y="84" class="label">是</text>
+  <text x="387" y="178" class="label">否</text>
+  <text x="506" y="352" class="label">是</text>
+  <text x="387" y="447" class="label">否</text>
+</svg>

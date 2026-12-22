@@ -1,0 +1,105 @@
+# Eric Tong 的个人站点
+
+[访问首页](https://erictonger.github.io/) · [技术文章](https://erictonger.github.io/posts/) · [发布记录](https://github.com/erictonger/erictonger.github.io/actions) · [AI 接手指南](AI.md) · [项目变更记录](CHANGELOG.md)
+
+这是用 Astro 静态生成的个人作品集和技术博客。日常更新主要编辑 [首页数据](src/data/home.yaml) 和 [Markdown 文章](src/content/posts)。
+
+**默认分支和生产发布分支均为 `main`。** 推送到该分支会触发 GitHub Actions，检查通过后自动部署到 [GitHub Pages](https://erictonger.github.io/)。仅在本地保存或提交不会更新线上站点。提交信息使用英文，保持简洁、只描述改动本身。
+
+## 本地运行
+
+在仓库根目录使用 [Node.js 24](.nvmrc) 和 npm。首次安装或锁文件发生变化时运行 `npm ci`。
+
+```sh
+node --version
+npm ci
+npm run dev
+```
+
+开发服务器支持热更新，默认地址为 <http://localhost:4321/>。端口已占用时查看终端输出，或运行 `npm run dev -- --port 4322`。
+
+发布前按以下顺序检查。测试读取 `dist/`，因此每次改动后要先重新构建。
+
+```sh
+npm run check && npm run build && npm test
+npm run preview
+```
+
+`npm run preview` 展示最近构建的静态页面。继续编辑时使用 `npm run dev`。
+
+## 更新首页
+
+在 [src/data/home.yaml](src/data/home.yaml) 修改相应字段即可。结构由 [src/data/site.ts](src/data/site.ts) 校验。
+
+| 要更新的内容 | 字段 | 注意事项 |
+| --- | --- | --- |
+| 姓名、定位、页面标题和描述 | `name`、`role`、`title`、`description` | 标题和描述也用于分享预览 |
+| 首屏和导航 | `hero`、`navigation` | 修改文案时保留现有锚点 ID |
+| 工作经历 | `work` | 每段经历包含公司、职位、方向、时间和职责。用 `**数字**` 突出关键成果 |
+| 精选项目 | `projects` | `post` 对应文章目录名，第一项主推。标题、简介和标签来自已发布的 Markdown |
+| 关于、能力和认证 | `about`、`certifications` | 认证图片放在 [public/certifications](public/certifications) |
+| 双语项目经历 | `languages.zh.projects`、`languages.en.projects` | 两种语言使用一致的 ID 和顺序 |
+| 联系方式 | `contact.links` | 只填写确认可公开的链接 |
+
+首页按工作经历、精选项目、项目经历、关于我的顺序展示。联系入口放在关于我末尾。文章归档由精选项目旁的「全部文章」进入。项目技术栈只需在中文条目的 `stack` 中维护，中英文共用。
+
+## 更换首页照片
+
+首页大图 [portrait.webp](src/assets/hero/portrait.webp) 与顶栏图标 [avatar.webp](src/assets/hero/avatar.webp) 独立维护。渐隐效果由 [首页样式](src/styles/home.css) 控制，换照片时保留清晰原图即可。
+
+1. 把新照片放进仓库根目录的 `photos/`。这个目录已被 Git 忽略，原片请另行备份。推荐竖图，人物居中，头顶和两侧留出裁切空间。
+2. 在项目根目录执行以下命令，把文件名换成实际文件名。支持 JPEG、PNG、WebP，macOS 还支持 HEIC。若本机找不到 npm，参见 [本机 Node 环境](AI.md#原开发机的可选资源)。
+
+   ```sh
+   npm run hero:photo -- "photos/IMG_1403.HEIC"
+   npm run dev -- --port 4322
+   ```
+
+3. 打开 <http://localhost:4322/>，检查电脑和手机的取景。修改 [home.yaml](src/data/home.yaml) 的 `hero.photo.alt` 描述新照片。按需调整 `desktopY` 和 `mobileY`（0 至 100，越大越靠下）。宽屏请确认人物手部位于底部渐隐区域上方。
+4. [转换脚本](scripts/hero-photo.mjs) 会覆盖固定路径的 WebP 并去掉原图元数据。整张 WebP 在公开仓库可见，发布前请检查画面内容。按下方流程检查并推送 `src/assets/hero/portrait.webp` 和修改过的配置即可。CI 无需原片。
+
+仅更换顶栏图标时，运行以下命令，检查圆形取景后提交 `src/assets/hero/avatar.webp`。
+
+```sh
+npm run hero:photo -- --avatar "photos/IMG_3310.JPG"
+```
+
+## 发布一篇项目文章
+
+1. 在 `src/content/posts/<slug>/index.md` 创建文章。建议用小写英文和连字符命名目录，目录名决定公开地址 `/posts/<slug>/`。参考 [监控生命周期管理](src/content/posts/monitoring-lifecycle/index.md) 或 [审批服务架构](src/content/posts/approval-service/index.md)。
+2. 复制已有文章的 YAML 文件头，填写 `title`、`description`、`summary`、`date` 和 `tags`。日期写明时区，页面按上海时区显示。未完成时加 `draft: true`。**未来日期不会阻止发布。**
+3. 页面会根据文章标题生成唯一的 H1。正文从 `## 1. 背景` 开始，子标题用 `### 1.1 …`。章节编号手工维护，目录自动生成。修改标题时检查正文中的锚点链接。
+4. 将可公开的原图放入 `public/posts/<slug>/images/`。参考现有文章的 `figure` 写法，用 `images/文件名` 引用本地原图，填写替代文字及实际宽高。不要保留飞书临时链接。
+5. 发布前移除 `draft: true` 或改为 `false`，再构建并检查文章详情、图片和 [文章列表](https://erictonger.github.io/posts/)。文章会自动加入标签、搜索和 [RSS](https://erictonger.github.io/rss.xml)。
+
+> 仓库是公开的。即使文章为草稿，已推送的源文件仍能从 GitHub 读取，`public/` 下的文件也会直接上线。含原始截图、临时凭证或内部资料的文档请留在本地 `import/` 或其他非公开位置。
+
+## 分支与自动发布
+
+GitHub 的 **Default branch** 决定仓库首页展示的代码、克隆后默认检出的分支和新建 PR 时默认合入的目标。[发布工作流](.github/workflows/deploy-site.yaml) 单独决定哪些操作会部署。以后若改分支名，还应核对工作流和 `github-pages` 环境的分支规则。
+
+`github-pages` 环境仅允许 `main` 部署。在 Actions 中查看 **Publish Astro to GitHub Pages** 的 `deploy` 任务来确认发布结果。**Dependency Graph** 记录软件包依赖，出现在列表中不代表网站已发布。
+
+| 操作 | 结果 |
+| --- | --- |
+| 推送到 `main`，含合并 PR 或仅修改文档 | 自动安装依赖、检查类型、构建、测试，成功后上传并部署 `dist/` |
+| 向 `main` 提交或更新 PR | 运行检查，不发布 |
+| 手动运行工作流 | 仅选择 `main` 时允许部署 |
+
+以只修改首页数据为例，先确认当前分支及待提交文件，再推送。
+
+```sh
+git status -sb
+git diff -- src/data/home.yaml
+npm run check && npm run build && npm test
+git add -- src/data/home.yaml
+git diff --cached
+git commit -m "Update home profile content"
+git push origin main
+```
+
+在 [Actions](https://github.com/erictonger/erictonger.github.io/actions/workflows/deploy-site.yaml) 找到同一提交，确认 `build` 和 `deploy` 都成功，再打开公网地址检查。检查失败时不会上传本次构建。需要重新发布当前版本时，选择 **Publish Astro to GitHub Pages → Run workflow → main**。
+
+## 素材来源
+
+分享封面中的地球图以 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 公共领域地理数据绘制，连线为示意。

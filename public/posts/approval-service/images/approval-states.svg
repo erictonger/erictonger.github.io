@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">或签节点的多条审批任务状态变更</title>
+  <desc id="desc">或签节点中一名审批人通过后，其任务变为 APPROVED，其余任务变为 DONE，下一节点任务变为 PENDING；并列出其他审批任务状态。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill:#172c3d; }
+      .title { font-size:29px; font-weight:700; text-anchor:middle; }
+      .sub { font-size:16.5px; fill:#5a6b78; text-anchor:middle; }
+      .band { font-size:19px; font-weight:700; fill:#325367; }
+      .node-title { font-size:19px; font-weight:700; text-anchor:middle; fill:#21434c; }
+      .row-name { font-size:18px; font-weight:600; }
+      .chip { font-size:16px; font-weight:700; text-anchor:middle; }
+      .state-code { font-size:18px; font-weight:800; letter-spacing:.3px; }
+      .state-desc { font-size:14.5px; fill:#5a6b78; }
+      .note { font-size:17px; font-weight:600; fill:#25646d; text-anchor:middle; }
+      .link { fill:none; stroke:#344c60; stroke-width:2; marker-end:url(#arrow); }
+      .link-dim { fill:none; stroke:#93a5b1; stroke-width:1.8; stroke-dasharray:6 5; marker-end:url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="780" fill="#ffffff"/>
+  <text x="600" y="46" class="title">审批任务状态变更：一个或签节点产生多条通知</text>
+  <text x="600" y="76" class="sub">监听服务可能先后收到一条 APPROVED 与多条 DONE，只有通过事件应触发后续操作</text>
+
+  <!-- 左侧：或签节点 -->
+  <rect x="60" y="104" width="360" height="300" rx="16" fill="#f5f9fb" stroke="#435a6b" stroke-width="1.8"/>
+  <path d="M76 104 H404 A16 16 0 0 1 420 120 V158 H60 V120 A16 16 0 0 1 76 104 Z" fill="#e3f0ef"/>
+  <text x="240" y="138" class="node-title">或签（OR）审批节点</text>
+
+  <g>
+    <rect x="88" y="178" width="304" height="62" rx="10" fill="#ffffff" stroke="#c3d0d8" stroke-width="1.5"/>
+    <circle cx="120" cy="209" r="15" fill="#dce9ee"/>
+    <text x="120" y="215" font-size="15" font-weight="700" text-anchor="middle" fill="#3a5563">A</text>
+    <text x="148" y="215" class="row-name">审批人 A</text>
+    <rect x="286" y="192" width="86" height="34" rx="17" fill="#e3f5ec" stroke="#3aa07a"/>
+    <text x="329" y="215" class="chip" fill="#1f7a57">通过</text>
+  </g>
+  <g>
+    <rect x="88" y="252" width="304" height="62" rx="10" fill="#ffffff" stroke="#c3d0d8" stroke-width="1.5"/>
+    <circle cx="120" cy="283" r="15" fill="#e7ecef"/>
+    <text x="120" y="289" font-size="15" font-weight="700" text-anchor="middle" fill="#5d707c">B</text>
+    <text x="148" y="289" class="row-name">审批人 B</text>
+    <rect x="270" y="266" width="102" height="34" rx="17" fill="#eef1f3" stroke="#9aaab5"/>
+    <text x="321" y="289" class="chip" fill="#5d707c">待办结束</text>
+  </g>
+  <g>
+    <rect x="88" y="326" width="304" height="62" rx="10" fill="#ffffff" stroke="#c3d0d8" stroke-width="1.5"/>
+    <circle cx="120" cy="357" r="15" fill="#e7ecef"/>
+    <text x="120" y="363" font-size="15" font-weight="700" text-anchor="middle" fill="#5d707c">C</text>
+    <text x="148" y="363" class="row-name">审批人 C</text>
+    <rect x="270" y="340" width="102" height="34" rx="17" fill="#eef1f3" stroke="#9aaab5"/>
+    <text x="321" y="363" class="chip" fill="#5d707c">待办结束</text>
+  </g>
+
+  <!-- 中间连线 -->
+  <path d="M392 209 H560" class="link"/>
+  <path d="M392 283 H560" class="link-dim"/>
+  <path d="M392 357 H560" class="link-dim"/>
+
+  <!-- 右侧：事件结果 -->
+  <g>
+    <rect x="566" y="178" width="300" height="62" rx="10" fill="#e7f6ef" stroke="#2f9d74" stroke-width="1.8"/>
+    <text x="588" y="205" class="state-code" fill="#1c7a56">APPROVED</text>
+    <text x="588" y="227" font-size="14.5" fill="#2f7a5c">该任务通过，触发后续操作</text>
+  </g>
+  <g>
+    <rect x="566" y="252" width="300" height="62" rx="10" fill="#f2f4f6" stroke="#9aaab5" stroke-width="1.6"/>
+    <text x="588" y="279" class="state-code" fill="#546875">DONE</text>
+    <text x="588" y="301" font-size="14.5" fill="#667986">其他任务结束，不再触发</text>
+  </g>
+  <g>
+    <rect x="566" y="326" width="300" height="62" rx="10" fill="#f2f4f6" stroke="#9aaab5" stroke-width="1.6"/>
+    <text x="588" y="353" class="state-code" fill="#546875">DONE</text>
+    <text x="588" y="375" font-size="14.5" fill="#667986">其他任务结束，不再触发</text>
+  </g>
+
+  <!-- 下一节点 -->
+  <path d="M866 209 H918" class="link"/>
+  <rect x="924" y="170" width="216" height="120" rx="14" fill="#e9f1fb" stroke="#4a7fb8" stroke-width="1.8"/>
+  <text x="1032" y="205" font-size="18" font-weight="700" text-anchor="middle" fill="#27568a">下一审批节点</text>
+  <rect x="952" y="220" width="160" height="40" rx="20" fill="#ffffff" stroke="#4a7fb8" stroke-width="1.6"/>
+  <text x="1032" y="246" class="chip" fill="#27568a">PENDING</text>
+  <text x="1032" y="278" font-size="13.5" text-anchor="middle" fill="#5a7ba0">等待下一节点处理</text>
+
+  <rect x="566" y="414" width="574" height="40" rx="20" fill="#eaf4f3" stroke="#9cc7bd"/>
+  <text x="853" y="440" class="note">只处理 APPROVED，忽略同一节点的 DONE，避免重复执行</text>
+
+  <!-- 底部：其他状态 -->
+  <text x="60" y="500" class="band">其他审批任务状态（飞书开放平台公开规则）</text>
+  <path d="M60 512 H1140" stroke="#d3dee4" stroke-width="1.4"/>
+
+  <g>
+    <rect x="60" y="528" width="264" height="96" rx="12" fill="#f6f9fc" stroke="#c3d0d8"/>
+    <text x="80" y="562" class="state-code" fill="#27568a">PENDING</text>
+    <text x="80" y="592" class="state-desc">创建、转交或退回后待处理</text>
+  </g>
+  <g>
+    <rect x="336" y="528" width="264" height="96" rx="12" fill="#f1faf5" stroke="#9fd4bd"/>
+    <text x="356" y="562" class="state-code" fill="#1c7a56">APPROVED</text>
+    <text x="356" y="592" class="state-desc">任一审批人同意</text>
+  </g>
+  <g>
+    <rect x="612" y="528" width="264" height="96" rx="12" fill="#fdf3f1" stroke="#e0b3a8"/>
+    <text x="632" y="562" class="state-code" fill="#b2462f">REJECTED</text>
+    <text x="632" y="592" class="state-desc">任一审批人拒绝</text>
+  </g>
+  <g>
+    <rect x="888" y="528" width="252" height="96" rx="12" fill="#f4f6f8" stroke="#c3d0d8"/>
+    <text x="908" y="562" class="state-code" fill="#546875">DONE</text>
+    <text x="908" y="592" class="state-desc">节点其他任务结束</text>
+  </g>
+
+  <g>
+    <rect x="60" y="640" width="264" height="96" rx="12" fill="#f6f9fc" stroke="#c3d0d8"/>
+    <text x="80" y="674" class="state-code" fill="#6a4fb0">TRANSFERRED</text>
+    <text x="80" y="704" class="state-desc">任务被转交给他人</text>
+  </g>
+  <g>
+    <rect x="336" y="640" width="264" height="96" rx="12" fill="#f6f9fc" stroke="#c3d0d8"/>
+    <text x="356" y="674" class="state-code" fill="#8a5a1e">ROLLBACK</text>
+    <text x="356" y="704" class="state-desc">审批被退回到发起方</text>
+  </g>
+  <g>
+    <rect x="612" y="640" width="264" height="96" rx="12" fill="#f6f9fc" stroke="#c3d0d8"/>
+    <text x="632" y="674" class="state-code" fill="#8a5a1e">OVERTIME_CLOSE</text>
+    <text x="632" y="704" class="state-desc">超时未处理被关闭</text>
+  </g>
+  <g>
+    <rect x="888" y="640" width="252" height="96" rx="12" fill="#f6f9fc" stroke="#c3d0d8"/>
+    <text x="908" y="674" class="state-code" fill="#2f6f8f">OVERTIME_RECOVER</text>
+    <text x="908" y="704" class="state-desc">关闭后被手动恢复</text>
+  </g>
+</svg>

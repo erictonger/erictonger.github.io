@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 710" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">新主机的模板匹配、网关 VIP 检查与 ID 回写</title>
+  <desc id="desc">没有匹配模板时创建模板并通知管理员。网关检查 VIP，普通设备绑定采集配置。创建后回写主机 ID。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="710" fill="#fff"/>
+  <g class="links">
+    <path d="M210 68V101"/>
+    <path d="M347.5 151H431"/>
+    <path d="M210 199V257"/>
+    <path d="M579 186V230H212"/>
+    <path d="M343 307H434"/>
+    <path d="M210 355V423"/>
+    <path d="M579 355V433"/>
+    <path d="M722 307H742V576H725"/>
+    <path d="M210 495V549"/>
+    <path d="M210 601V640"/>
+    <path d="M579 485V516H410V667H377"/>
+  </g>
+  <g><rect x="57" y="18" width="306" height="50" rx="2"/><text x="210" y="49">读取设备归属、角色与平台</text></g>
+  <g class="test"><path d="M210 103l137.5 48 -137.5 48 -137.5 -48Z"/><text x="210" y="157">匹配到模板？</text></g>
+  <g><rect x="433" y="116" width="292" height="70" rx="2"/><text x="579" y="145">创建模板并通知管理员</text><text x="579" y="169">更新模板映射（7.2）</text></g>
+  <g class="test"><path d="M210 259l133 48 -133 48 -133 -48Z"/><text x="210" y="313">网关设备？</text></g>
+  <circle cx="210" cy="230" r="3.5" fill="#344c60"/>
+  <g class="test"><path d="M579 259l143 48 -143 48 -143 -48Z"/><text x="579" y="313">已有网关 VIP？</text></g>
+  <g><rect x="45" y="425" width="330" height="70" rx="2"/><text x="210" y="454">创建主机，设置标签和宏</text><text x="210" y="478">关联主机组、模板及接口</text></g>
+  <g><rect x="435" y="435" width="288" height="50" rx="2"/><text x="579" y="466">创建网关主机和 VIP</text></g>
+  <g><rect x="435" y="551" width="288" height="50" rx="2"/><text x="579" y="582">按更新时间判断是否更新</text></g>
+  <g><rect x="45" y="551" width="330" height="50" rx="2"/><text x="210" y="582">选择采集代理（7.6）</text></g>
+  <g class="end"><rect x="45" y="642" width="330" height="50" rx="2"/><text x="210" y="673">将主机 ID 写回资产记录</text></g>
+  <text x="390" y="139" class="label">否</text>
+  <text x="231" y="216" class="label">是</text>
+  <text x="390" y="295" class="label">是</text>
+  <text x="231" y="395" class="label">否</text>
+  <text x="600" y="400" class="label">否</text>
+  <text x="721" y="399" class="label">是</text>
+</svg>

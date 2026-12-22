@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 810" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">主机同步时的状态判断与增量更新</title>
+  <desc id="desc">跳过已退役站点。退网设备转入回收流程，其他设备按状态设置启停目标，再根据主机映射和更新时间创建或更新。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="810" fill="#fff"/>
+  <g class="links">
+    <path d="M225 65V94"/>
+    <path d="M355 144H480"/>
+    <path d="M225 192V228"/>
+    <path d="M225 300V337"/>
+    <path d="M360 387H459"/>
+    <path d="M225 435V478"/>
+    <path d="M225 550V587"/>
+    <path d="M225 685V738"/>
+    <path d="M359 637H433"/>
+    <path d="M570 589V542"/>
+    <path d="M570 685V728"/>
+  </g>
+  <g><rect x="75" y="15" width="300" height="50" rx="2"/><text x="225" y="46">逐个读取站点</text></g>
+  <g class="test"><path d="M225 96l130 48 -130 48 -130 -48Z"/><text x="225" y="150">站点已退役？</text></g>
+  <g class="skip"><rect x="482" y="119" width="220" height="50" rx="25"/><text x="592" y="150">跳过该站点</text></g>
+  <g><rect x="70" y="230" width="310" height="70" rx="2"/><text x="225" y="259">按站点查询设备</text><text x="225" y="283">按主机名去重，逐台处理</text></g>
+  <g class="test"><path d="M225 339l135 48 -135 48 -135 -48Z"/><text x="225" y="393">设备已退网？</text></g>
+  <g><rect x="461" y="362" width="262" height="50" rx="2"/><text x="592" y="393">执行退网流程（6.3）</text></g>
+  <g><rect x="62" y="480" width="326" height="70" rx="2"/><text x="225" y="509">规划中 → 禁用</text><text x="225" y="533">预上线、在用 → 启用</text></g>
+  <g class="test"><path d="M225 589l134 48 -134 48 -134 -48Z"/><text x="225" y="643">已有主机 ID？</text></g>
+  <g class="end"><rect x="95" y="740" width="260" height="50" rx="2"/><text x="225" y="771">创建主机（6.2）</text></g>
+  <g class="test"><path d="M570 589l135 48 -135 48 -135 -48Z"/><text x="570" y="643">更新时间一致？</text></g>
+  <g class="skip"><rect x="470" y="490" width="200" height="50" rx="25"/><text x="570" y="521">跳过更新</text></g>
+  <g class="end"><rect x="412" y="730" width="316" height="70" rx="2"/><text x="570" y="759">更新配置和启停状态</text><text x="570" y="783">保留原模板</text></g>
+  <text x="417" y="132" class="label">是</text>
+  <text x="245" y="215" class="label">否</text>
+  <text x="410" y="375" class="label">是</text>
+  <text x="245" y="461" class="label">否</text>
+  <text x="245" y="718" class="label">否</text>
+  <text x="396" y="625" class="label">是</text>
+  <text x="590" y="571" class="label">是</text>
+  <text x="593" y="711" class="label">否</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 573" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">公网地址后到时的线路补建</title>
+  <desc id="desc">线路创建时缺少公网 IP 就暂缓。地址绑定后，IP Hook 仅对有效公网地址反查线路。找到关联端点并确认映射为空后补建。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="573" fill="#fff"/>
+  <g class="links">
+    <path d="M186 68V106"/>
+    <path d="M574 68V106"/>
+    <path d="M186 204V245"/>
+    <path d="M574 204V249"/>
+    <path d="M425 156H383V197"/>
+    <path d="M426 299H383V251"/>
+    <path d="M39 156H16V410H225"/>
+    <path d="M574 347V410H535"/>
+    <path d="M380 458V476H186V494"/>
+    <path d="M380 476H574V494"/>
+  </g>
+  <g><rect x="48" y="18" width="276" height="50" rx="2"/><text x="186" y="49">创建公网线路</text></g>
+  <g><rect x="436" y="18" width="276" height="50" rx="2"/><text x="574" y="49">新增 IP 并绑定接口</text></g>
+  <g class="test"><path d="M186 108l147 48 -147 48 -147 -48Z"/><text x="186" y="162">已有公网 IP？</text></g>
+  <g class="test"><path d="M574 108l149 48 -149 48 -149 -48Z"/><text x="574" y="162">是公网地址？</text></g>
+  <g class="skip"><rect x="61" y="247" width="250" height="50" rx="25"/><text x="186" y="278">暂缓，等待地址绑定</text></g>
+  <g class="test"><path d="M574 251l148 48 -148 48 -148 -48Z"/><text x="574" y="305">接口关联线路？</text></g>
+  <g class="skip"><rect x="320" y="199" width="126" height="50" rx="25"/><text x="383" y="230">跳过</text></g>
+  <g class="test"><path d="M380 362l153 48 -153 48 -153 -48Z"/><text x="380" y="416">端点有映射？</text></g>
+  <g class="skip"><rect x="34" y="496" width="304" height="50" rx="25"/><text x="186" y="527">沿用原探测对象</text></g>
+  <g class="end"><rect x="420" y="496" width="308" height="50" rx="2"/><text x="574" y="527">创建探测对象并回写 ID</text></g>
+  <circle cx="380" cy="476" r="3.5" fill="#344c60"/>
+  <text x="207" y="232" class="label">否</text>
+  <text x="595" y="233" class="label">是</text>
+  <text x="401" y="145" class="label">否</text>
+  <text x="402" y="323" class="label">否</text>
+  <text x="38" y="351" class="label">是</text>
+  <text x="598" y="387" class="label">是</text>
+  <text x="268" y="463" class="label">是</text>
+  <text x="492" y="463" class="label">否</text>
+</svg>

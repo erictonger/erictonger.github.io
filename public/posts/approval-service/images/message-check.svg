@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">消费者根据 message id 查询 Redis 处理记录</title>
+  <desc id="desc">消息队列向消费者投递消息并等待 ack 确认；消费者检查 Redis 中是否存在该 message id，据此决定是否消费。</desc>
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill:#172c3d; }
+      .box-label { font-size:27px; font-weight:800; text-anchor:middle; }
+      .edge-label { font-size:19px; font-weight:700; text-anchor:middle; fill:#33495a; }
+      .side { font-size:18px; font-weight:700; fill:#33495a; }
+      .note { font-size:21px; font-weight:700; fill:#5c5320; }
+      .link { fill:none; stroke:#344c60; stroke-width:2.4; marker-end:url(#ar3); }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <!-- 消息队列 -->
+  <rect x="64" y="150" width="212" height="128" rx="12" fill="#fbdcdc" stroke="#d48686" stroke-width="2"/>
+  <text x="170" y="224" class="box-label" fill="#8c3b3b">消息队列</text>
+
+  <!-- 消费者 -->
+  <circle cx="560" cy="214" r="86" fill="#fde7c8" stroke="#dd9f52" stroke-width="2.2"/>
+  <text x="560" y="224" class="box-label" fill="#8a5a1e">消费者</text>
+
+  <!-- 队列 <-> 消费者 -->
+  <path d="M282 186 H466" class="link"/>
+  <text x="374" y="172" class="edge-label">投递消息</text>
+  <path d="M466 244 H282" class="link"/>
+  <text x="374" y="272" class="edge-label">ack 确认消费</text>
+
+  <!-- Redis 云 -->
+  <g>
+    <path d="M500 452
+             a46 46 0 0 1 14 -90
+             a58 58 0 0 1 108 12
+             a42 42 0 0 1 40 78
+             a34 34 0 0 1 -18 62
+             H520 a40 40 0 0 1 -20 -62 Z"
+          fill="#cdeedc" stroke="#57a87f" stroke-width="2.2"/>
+    <text x="586" y="438" class="box-label" fill="#1f6b49">Redis</text>
+  </g>
+
+  <!-- 消费者 -> Redis -->
+  <path d="M560 302 V372" class="link"/>
+  <text x="540" y="322" class="side" text-anchor="end">检查 Redis 是否存在</text>
+  <text x="540" y="348" class="side" text-anchor="end">这个 message id</text>
+
+  <!-- 黄色说明便签 -->
+  <path d="M64 356 H420 L448 384 V486 a10 10 0 0 1 -10 10 H64 a10 10 0 0 1 -10 -10 V366 a10 10 0 0 1 10 -10 Z"
+        fill="#fdf3b8" stroke="#e0cf6e" stroke-width="1.8"/>
+  <path d="M420 356 V384 H448" fill="#f0e29a" stroke="#e0cf6e" stroke-width="1.8"/>
+  <text x="86" y="404" class="note">根据 Redis 中是否存在</text>
+  <text x="86" y="438" class="note">该 message id 的结果，</text>
+  <text x="86" y="472" class="note">再决定是否消费这条消息。</text>
+</svg>

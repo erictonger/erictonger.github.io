@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">区域 SNMP 变更的生效范围</title>
+  <desc id="desc">查找直属及子区域站点，逐级检查站点和设备的独立 SNMP 配置，仅同步继承了变更值的设备。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#344c60"/>
+    </marker>
+    <style>
+      svg {background:white}
+      text {font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#172c3d}
+      g rect, .test path {fill:#fff; stroke:#435a6b; stroke-width:1.6}
+      .test path {fill:#f2f9fa; stroke:#307580}
+      .end rect {fill:#eaf4f3; stroke:#307580}
+      .skip rect {fill:#f7f8fa; stroke:#899ba8}
+      .skip text {fill:#485c6a}
+      .label {font-size:17px; fill:#25646d}
+      .band {font-size:18px; font-weight:650; text-anchor:start; fill:#325367}
+      .links path {fill:none; stroke:#344c60; stroke-width:1.8; marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="760" height="532" fill="#fff"/>
+  <g class="links">
+    <path d="M218 70V117"/>
+    <path d="M218 169V203"/>
+    <path d="M393 253H464"/>
+    <path d="M218 301V332"/>
+    <path d="M393 382H464"/>
+    <path d="M218 430V463"/>
+  </g>
+  <g><rect x="50" y="20" width="336" height="50" rx="2"/><text x="218" y="51">区域 SNMP 凭据变更</text></g>
+  <g><rect x="50" y="119" width="336" height="50" rx="2"/><text x="218" y="150">获取直属站点和子区域站点</text></g>
+  <g class="test"><path d="M218 205l175 48 -175 48 -175 -48Z"/><text x="218" y="259">站点自配 SNMP？</text></g>
+  <g class="skip"><rect x="466" y="228" width="250" height="50" rx="25"/><text x="591" y="259">保留站点配置</text></g>
+  <g class="test"><path d="M218 334l175 48 -175 48 -175 -48Z"/><text x="218" y="388">设备自配 SNMP？</text></g>
+  <g class="skip"><rect x="466" y="357" width="250" height="50" rx="25"/><text x="591" y="388">保留设备配置</text></g>
+  <g class="end"><rect x="50" y="465" width="336" height="50" rx="2"/><text x="218" y="496">更新该设备的 SNMP 参数</text></g>
+  <text x="430" y="240" class="label">是</text>
+  <text x="239" y="322" class="label">否</text>
+  <text x="430" y="369" class="label">是</text>
+  <text x="239" y="452" class="label">否</text>
+</svg>

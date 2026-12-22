@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" fill="none">
+  <defs>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#39ebca" stop-opacity=".42"/><stop offset="1" stop-color="#39ebca" stop-opacity=".01"/>
+    </linearGradient>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#113c4d"/><stop offset=".55" stop-color="#0b273b"/><stop offset="1" stop-color="#133345"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2=".35">
+      <stop stop-color="#47abaf"/><stop offset="1" stop-color="#24445d"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 28V0h28" stroke="#3f879a" opacity=".32"/>
+    </pattern>
+    <path id="trace" d="m0 78 15-4 7 5 18-16 12 6 11-12 15 8 14-31 11 16 10-9 10 10 13-3 14 11 9-4 11 9 11-15 10 4 11-7 9 8 16-23 13-12 10 10 20-15 9 28 14-10 11 10 8-4 17 20 12-13 14 10 12-14 9 2 10-14 15 8 17-27 7 11 11-7 9 20 8-4 12 14 11-16 13 6 12-9 18 14 14-8 13 9"/>
+  </defs>
+  <rect width="720" height="450" fill="url(#bg)"/><rect width="720" height="450" fill="url(#grid)"/>
+  <rect x="73" y="48" width="574" height="354" rx="15" fill="#09192b" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M73 100h574" stroke="#254057"/>
+  <g fill="#53778e"><circle cx="100" cy="74" r="5"/><circle cx="118" cy="74" r="5"/><circle cx="136" cy="74" r="5"/></g>
+  <g font-family="monospace" font-size="15" fill="#b9cfdf">
+    <text x="360" y="80" text-anchor="middle" letter-spacing="1">MONITORING LIFECYCLE</text>
+    <circle cx="617" cy="74" r="5" fill="#59eed0"/>
+    <g fill="#112a41" stroke="#2c5065"><rect x="106" y="129" width="129" height="66" rx="9"/><rect x="485" y="129" width="129" height="66" rx="9"/></g>
+    <rect x="295" y="129" width="130" height="66" rx="9" fill="#0c333e" stroke="#4cdcc9"/>
+    <g fill="none" stroke="#58e4d0" stroke-width="2" stroke-linejoin="round">
+      <ellipse cx="137" cy="153" rx="12" ry="5"/><path d="M125 153v18a12 5 0 0 0 24 0v-18m-24 9a12 5 0 0 0 24 0"/>
+      <path d="m330 153-9 9 9 9m10-18 9 9-9 9m-3-21-5 24"/>
+      <path d="M246 162h37l-6-6m6 6-6 6m159-6h37l-6-6m6 6-6 6"/>
+      <path d="M503 163h7l5-10 7 19 4-9h5"/>
+    </g>
+    <g font-size="18" fill="#ecf6ff"><text x="161" y="168">CMDB</text><text x="357" y="168">Hooks</text><text x="539" y="168">Zabbix</text></g>
+    <text x="106" y="240">State sync</text><text x="614" y="240" fill="#5cebd4" text-anchor="end">&lt; 5 s</text>
+    <g transform="translate(106 257)">
+      <path d="M0 0h508M0 32h508M0 64h508M0 96h508" stroke="#1c3c52" stroke-dasharray="5 4"/>
+      <g transform="scale(.94 1)"><path d="m0 78 15-4 7 5 18-16 12 6 11-12 15 8 14-31 11 16 10-9 10 10 13-3 14 11 9-4 11 9 11-15 10 4 11-7 9 8 16-23 13-12 10 10 20-15 9 28 14-10 11 10 8-4 17 20 12-13 14 10 12-14 9 2 10-14 15 8 17-27 7 11 11-7 9 20 8-4 12 14 11-16 13 6 12-9 18 14 14-8 13 9V96H0Z" fill="url(#area)"/><use href="#trace" stroke="#4ae2c4" stroke-width="3" stroke-linejoin="round"/></g>
+    </g>
+  </g>
+</svg>
