@@ -6,3 +6,4 @@
 /photos/
 /.env*
 *.log
+/push.md

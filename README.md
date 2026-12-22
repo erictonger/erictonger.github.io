@@ -4,7 +4,7 @@
 
 这是用 Astro 静态生成的个人作品集和技术博客。日常更新主要编辑 [首页数据](src/data/home.yaml) 和 [Markdown 文章](src/content/posts)。
 
-**默认分支和生产发布分支均为 `main`。** 推送到该分支会触发 GitHub Actions，检查通过后自动部署到 [GitHub Pages](https://erictonger.github.io/)。仅在本地保存或提交不会更新线上站点。提交信息使用英文，保持简洁、只描述改动本身。
+**默认分支和生产发布分支均为 `main`，日常开发在 `eric-astro-blog` 分支进行。** 改动经 PR 检查通过后 squash 合并到 `main`，合并触发 GitHub Actions 自动部署到 [GitHub Pages](https://erictonger.github.io/)。仅在本地保存或提交不会更新线上站点。提交信息使用英文，保持简洁、只描述改动本身。详见 [分支与自动发布](#分支与自动发布)。
 
 ## 本地运行
 
@@ -76,29 +76,35 @@ npm run hero:photo -- --avatar "photos/IMG_3310.JPG"
 
 ## 分支与自动发布
 
-GitHub 的 **Default branch** 决定仓库首页展示的代码、克隆后默认检出的分支和新建 PR 时默认合入的目标。[发布工作流](.github/workflows/deploy-site.yaml) 单独决定哪些操作会部署。以后若改分支名，还应核对工作流和 `github-pages` 环境的分支规则。
+仓库采用轻量 GitHub Flow：
+
+- `main` 是默认分支和唯一生产分支，已开启分支保护：**必须通过 Pull Request 合并，且 PR 上的 `build` 检查（类型检查、构建、测试）通过**。仓库 owner 在紧急情况下可绕过保护，但事后要补验证。
+- 日常开发在 `eric-astro-blog` 分支进行：本地改动并验证后推送，再开 `eric-astro-blog → main` 的 PR。
+- 合并时选择 **Squash and merge**，PR 标题用英文、只描述改动本身，保证 `main` 历史每条记录干净。
+- PR 上的工作流只运行 `build`（不部署）；合并进 `main` 后才运行 `build + deploy` 并发布到 [GitHub Pages](https://erictonger.github.io/)。
 
 `github-pages` 环境仅允许 `main` 部署。在 Actions 中查看 **Publish Astro to GitHub Pages** 的 `deploy` 任务来确认发布结果。**Dependency Graph** 记录软件包依赖，出现在列表中不代表网站已发布。
 
 | 操作 | 结果 |
 | --- | --- |
-| 推送到 `main`，含合并 PR 或仅修改文档 | 自动安装依赖、检查类型、构建、测试，成功后上传并部署 `dist/` |
-| 向 `main` 提交或更新 PR | 运行检查，不发布 |
+| 推送 `eric-astro-blog` 并开 PR 到 `main` | 运行 `build` 检查，不发布；变绿后才可合并 |
+| Squash 合并 PR 到 `main` | 自动安装依赖、检查类型、构建、测试，成功后上传并部署 `dist/` |
 | 手动运行工作流 | 仅选择 `main` 时允许部署 |
 
-以只修改首页数据为例，先确认当前分支及待提交文件，再推送。
+以只修改首页数据为例，在开发分支上完成本地验证后推送并开 PR。
 
 ```sh
-git status -sb
-git diff -- src/data/home.yaml
+git checkout eric-astro-blog
+git fetch origin && git rebase origin/main
 npm run check && npm run build && npm test
 git add -- src/data/home.yaml
-git diff --cached
 git commit -m "Update home profile content"
-git push origin main
+git push origin eric-astro-blog
 ```
 
-在 [Actions](https://github.com/erictonger/erictonger.github.io/actions/workflows/deploy-site.yaml) 找到同一提交，确认 `build` 和 `deploy` 都成功，再打开公网地址检查。检查失败时不会上传本次构建。需要重新发布当前版本时，选择 **Publish Astro to GitHub Pages → Run workflow → main**。
+然后在 GitHub 上创建 `eric-astro-blog → main` 的 PR，等 `build` 变绿后 **Squash and merge**。在 [Actions](https://github.com/erictonger/erictonger.github.io/actions/workflows/deploy-site.yaml) 找到合并提交，确认 `build` 和 `deploy` 都成功，再打开公网地址检查。检查失败时不会上传本次构建。需要重新发布当前版本时，选择 **Publish Astro to GitHub Pages → Run workflow → main**。
+
+> 合并后 squash 提交的 SHA 与开发分支不同。下次开发前先 `git fetch origin`，把 `main` 快进到最新，再将 `eric-astro-blog` 对齐到 `origin/main`。本机另有不入库的 `push.md` 记录完整日常闭环，仅供本地查看。
 
 ## 素材来源
 

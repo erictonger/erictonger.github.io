@@ -4,7 +4,7 @@
 
 ## 接手前先做三件事
 
-1. 先确认用户要修改、预览还是上线。**向 `main` 推送会更新公网网站，包括只修改 Markdown 的提交。** 本地工作与公开发布是两个步骤。
+1. 先确认用户要修改、预览还是上线。**只有合并进 `main` 才会更新公网网站，包括只修改 Markdown 的合并。** 本地工作与公开发布是两个步骤。日常改动在 `eric-astro-blog` 分支进行，经 PR 合并到 `main`，不要直接推送 `main`。
 2. 在仓库根目录检查分支、未提交修改和近期提交。保留用户已有改动，按任务选择要暂存的文件。不要用强制推送、硬重置或清理未跟踪文件来解决分支差异。
 3. 阅读任务对应的源数据。个人履历、角色、时间、成果数字和联系方式以用户明确提供的材料为准。信息缺失时保守表述或隐藏相应内容。当前只使用已确认的 GitHub 和 CSDN 联系入口。
 
@@ -81,9 +81,18 @@ npm run check && npm run build && npm test
 - 改动页面时，在 375、768、1440 像素宽度下检查溢出、菜单、按钮和焦点。按任务验证双语经历、主题切换、搜索、文章目录、表格和图片。涉及性能的改动使用构建预览做移动端 Lighthouse 检查，性能、可访问性、SEO 目标均为 90 分以上。
 - 修改文章后检查 `/posts/`、详情页及 `/rss.xml`。检查草稿是否误出现在列表或精选链接中。图像原件即使无人引用也可能随 `public/` 发布。
 
+## 分支与发布流程
+
+- `main` 是默认分支和生产分支，已开启分支保护：必须通过 Pull Request 合并，且 PR 上的 `build` 检查（`check + build + test`）通过才能合并。管理员（仓库 owner）在紧急情况下可绕过保护，但事后必须补验证。不要为了省事关闭保护或放开必需检查。
+- `eric-astro-blog` 是日常开发分支，跟踪 `origin/eric-astro-blog`。本地在该分支改动、验证、提交、推送，然后开 `eric-astro-blog → main` 的 PR。
+- 合并方式固定为 **Squash and merge**，PR 标题用英文、只描述改动本身。这样 `main` 每条记录对应一个完整改动且保持英文干净；分支上的零散提交不进入 `main`。
+- PR 触发的工作流只运行 `build`（不部署）；合并到 `main` 后的 push 才运行 `build + deploy`。
+- squash 合并后开发分支与 `main` 的 SHA 不同但内容一致。下次开发前先 `git fetch origin`，把 `main` 快进到最新，再将 `eric-astro-blog` 对齐到 `origin/main`（确认改动已合并后可安全重置并 `--force-with-lease` 推送），避免旧差异累积。
+- 用户本地另有不入库的 `push.md`，是给用户看的同流程备忘；不要提交或推送该文件。
+
 ## 发布、排障和回退
 
-1. 在获得发布授权后，核对 `git status -sb` 和 `git diff --cached`，只提交本次任务涉及的文件。推送目标为 `origin/main`。其他分支上的提交不会自动同步到生产分支。提交信息一律用英文，只客观描述改动本身，不记录内部处理过程或数据来源细节。
+1. 在获得发布授权后，确认当前在 `eric-astro-blog`，核对 `git status -sb` 和 `git diff --cached`，只提交本次任务涉及的文件。提交信息一律用英文，只客观描述改动本身，不记录内部处理过程或数据来源细节。推送 `origin/eric-astro-blog` 后创建 PR，等 `build` 变绿再 squash 合并到 `main`。未经用户明确要求，不代替用户合并或推送生产。
 2. 在 [Actions](https://github.com/erictonger/erictonger.github.io/actions/workflows/deploy-site.yaml) 按提交号找对应运行。只有 `build` 和 `deploy` 都成功且公网内容正确，才报告上线成功。连续推送时以最新提交的运行结果为准。
 3. 若只构建未部署，先核对事件类型和分支，再检查 Settings → Pages 的来源为 GitHub Actions，以及 Settings → Environments → github-pages 仅允许 `main`，不允许标签。不要为解决单分支问题放开全部分支。
 4. 若构建失败，从首个失败步骤排查。若部署成功但页面看似未变，检查部署提交、浏览器缓存与公网返回内容。核对 [首页](https://erictonger.github.io/)、[监控案例](https://erictonger.github.io/posts/monitoring-lifecycle/) 和 [审批案例](https://erictonger.github.io/posts/approval-service/)。
