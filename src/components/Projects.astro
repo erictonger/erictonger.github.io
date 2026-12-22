@@ -2,32 +2,29 @@
 import { site } from '../data/site';
 import { publishedPosts } from '../data/posts';
 import Icon from './Icon.astro';
-import Heading from './Heading.astro';
-const posts = await publishedPosts();
-const featured = site.projects.flatMap(project => {
-  const post = posts.find(p => p.id === project.post);
-  return post ? [{ ...project, ...post.data }] : [];
+
+interface Props {
+  posts: Awaited<ReturnType<typeof publishedPosts>>;
+  slugs: string[];
+}
+const { posts, slugs } = Astro.props;
+const featured = slugs.flatMap(slug => {
+  const post = posts.find(p => p.id === slug);
+  const meta = site.projects.find(project => project.post === slug);
+  return post ? [{ slug, meta, ...post.data }] : [];
 });
 ---
-<section id="projects">
-  <div id="blog">
-    <Heading id="projects"><a class="link" href="/posts/">全部文章 <Icon name="right"/></a></Heading>
-  </div>
-  <div class="cards">
-    {featured.map((project,i) =>
-      <article class:list={['project',{featured: i===0}]}>
-        <div class="cover"><img src={project.cover} loading="lazy" width="720" height="400" alt={project.alt}/></div>
+  <ul class="cards">
+    {featured.map(project =>
+      <li class="project">
+        {project.meta && <div class="cover"><img src={project.meta.cover} loading="lazy" width="720" height="400" alt={project.meta.alt}/></div>}
         <div class="details">
-          <div class="eyebrow">{project.category}</div>
-          <h3><a href={'/posts/'+project.post+'/'}>{project.title}</a></h3>
+          {project.meta && <div class="eyebrow">{project.meta.category}</div>}
+          <p class="post-title"><a href={'/posts/'+project.slug+'/'}>{project.title}</a></p>
           <p>{project.summary}</p>
-          <strong>{project.outcome}</strong>
-          <div class="card-end">
-            <ul class="tags">{project.tags.map(tag => <li>{tag}</li>)}</ul>
-            <span class="link">阅读技术博客 <Icon name="right"/></span>
-          </div>
+          {project.meta && <strong>{project.meta.outcome}</strong>}
+          <span class="link" aria-hidden="true">阅读全文 <Icon name="right"/></span>
         </div>
-      </article>
+      </li>
     )}
-  </div>
-</section>
+  </ul>

@@ -58,38 +58,62 @@ main:focus { outline:none }
 .skip { position:fixed; z-index:40; top:-100px; left:10px; background:var(--panel); padding:10px }
 .skip:focus { top:10px }
 .wrap { width:min(1140px,90%); margin-inline:auto }
-header { position:sticky; top:0; z-index:20; padding-top:var(--bar-gap); width:min(760px,92%); margin:auto; pointer-events:none }
-.bar,.brand,nav,#theme,.actions,.actions a,.heading,.heading h2,.link,footer .wrap,footer a { display:flex; align-items:center }
-.bar {
-  --edge:light-dark(#ffffffce,#e0f9ff60);
-  --shine:light-dark(#ffffff60,#def9ff26);
-  --depth:light-dark(#172c3521,#00081266);
-  pointer-events:auto; position:relative; gap:14px; height:var(--bar-height);
-  padding:0 14px 0 9px; border-radius:999px; border:1px solid var(--edge);
+header { position:sticky; top:0; z-index:20; padding-top:var(--bar-gap); width:min(864px,92%); margin:auto; pointer-events:none }
+.bar,.brand,#nav,#theme,.actions,.actions a,.heading,.heading h2,.link,footer .wrap,footer a { display:flex; align-items:center }
+.liquid-glass {
+  --edge:light-dark(#ffffffe0,#d9f4ff61);
+  --shine:light-dark(#ffffff70,#cdeeff29);
+  --depth:light-dark(#172c3530,#0008127a);
+  --rim:light-dark(#ffffffcf,#d1eeff9c);
+  --rim-shadow:light-dark(#28466033,#000a18b0);
+  --glass-tint:light-dark(#f5fcff26,#07142649);
+  --glass-flow:light-dark(#ffffffa6,#b6e3ff55);
+  position:relative; isolation:isolate; border:1px solid var(--edge);
   color:var(--text); background:var(--panel);
-  box-shadow:inset 1px 1px 1px var(--edge),inset -1px -1px 2px var(--shine),
-    inset 0 -4px 11px var(--shine),0 1px 1px var(--depth),0 9px 25px var(--depth);
+  box-shadow:0 2px 5px var(--depth),0 12px 30px var(--depth);
 }
+.bar { --glass-blur:3px; pointer-events:auto; gap:14px; height:var(--bar-height); padding:0 14px 0 9px; border-radius:999px }
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
-  .bar {
-    background:radial-gradient(ellipse 35% 120% at var(--glint,26%) 1%,var(--shine),transparent),
-      linear-gradient(122deg,var(--shine),transparent 28%,transparent 75%,var(--shine)),
-      light-dark(#f9fdff91,#112637bc);
-    -webkit-backdrop-filter:blur(19px) saturate(168%);
-    backdrop-filter:blur(19px) saturate(168%);
+  .liquid-glass {
+    background:var(--glass-tint);
+    -webkit-backdrop-filter:blur(var(--glass-blur,4px)) saturate(154%);
+    backdrop-filter:blur(var(--glass-blur,4px)) saturate(154%);
+  }
+  .liquid-glass::before,.liquid-glass::after {
+    content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
+  }
+  .liquid-glass::before {
+    background:linear-gradient(180deg,var(--shine),transparent 22% 78%,var(--shine)),
+      radial-gradient(ellipse 30% 75% at var(--glint,24%) 0%,var(--shine),transparent);
+    box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 1px var(--rim),
+      inset 2px 0 4px var(--shine),inset -2px 0 4px var(--shine),inset 0 -4px 6px var(--rim-shadow);
+  }
+  .liquid-glass::after {
+    background:radial-gradient(ellipse at var(--flow,24%) -12%,var(--glass-flow),transparent 35%),
+      radial-gradient(ellipse at calc(100% - var(--flow,24%)) 125%,var(--glass-flow),transparent 37%);
+    background-size:185% 100%;
+    background-position:var(--flow,24%) 50%;
+    opacity:.75;
+    transition:background-position .26s cubic-bezier(.18,.64,.32,1);
+  }
+  .bar :is(.brand,#nav a,#theme,#menu) {
+    filter:drop-shadow(0 1px 2px light-dark(#ffffffe0,#020914e6));
   }
 }
 @media (prefers-reduced-transparency:reduce) {
-  .bar { background:var(--panel); backdrop-filter:none; -webkit-backdrop-filter:none }
+  .liquid-glass { background:var(--panel); backdrop-filter:none; -webkit-backdrop-filter:none }
+  .liquid-glass::before,.liquid-glass::after { display:none }
 }
 .brand { margin-right:auto; gap:12px; font-size:21px; font-weight:650; letter-spacing:-.6px; white-space:nowrap }
 .avatar { width:calc(var(--bar-height) - 18px); aspect-ratio:1; position:relative; overflow:hidden; border-radius:50%; background:var(--wash) }
 .avatar img { width:100%; height:100%; object-fit:cover }
-nav { gap:4px; font-size:16px; font-weight:500 }
-nav a { padding:8px 14px; white-space:nowrap }
-nav a,#theme,#menu { border-radius:99px }
-.bar :is(a,button):hover,nav a[aria-current] { color:var(--text) }
-nav a:is(:hover,[aria-current]),#theme:hover,#menu:hover { background:var(--shine); box-shadow:inset 0 0 0 1px var(--edge) }
+#nav { gap:5px; font-size:15px; font-weight:550 }
+#nav a { display:flex; align-items:center; gap:8px; padding:8px 13px; white-space:nowrap }
+#nav svg { flex:none; }
+#nav a:is(:hover,[aria-current]) svg { color:var(--accent) }
+#nav a,#theme,#menu { border-radius:99px }
+.bar :is(a,button):hover,#nav a[aria-current] { color:var(--text) }
+#nav a:is(:hover,[aria-current]),#theme:hover,#menu:hover { background:var(--shine); box-shadow:inset 0 0 0 1px var(--edge) }
 .link svg,footer svg { width:16px; height:16px }
 #theme,#menu { align-items:center; justify-content:center; height:44px; width:44px }
 #menu,#menu[aria-expanded=false] .close,#menu[aria-expanded=true] .menu,.moon { display:none }
@@ -125,19 +149,21 @@ footer { margin-top:var(--gap); border-top:1px solid var(--border); color:var(--
 footer .wrap { padding:26px 0; gap:24px }
 footer span { margin-right:auto }
 @media(max-width:900px) {
-  nav a { padding-inline:8px }
+  #nav a { padding-inline:8px }
   .post-list article { gap:15px; grid-template-columns:108px 1fr auto }
 }
-@media(max-width:699px) {
-  :root { --gap:64px; --bar-height:56px; --bar-gap:14px }
+@media(max-width:849px) {
   .bar { gap:0; padding:0 8px }
   .brand { font-size:18px; gap:9px }
   #menu { display:flex; order:3 }
-  nav { display:none; position:absolute; top:calc(100% + 9px); right:0; width:168px;
+  #nav { display:none; position:absolute; top:calc(100% + 9px); right:0; width:190px;
     max-height:calc(100dvh - var(--head) - 24px); overflow:auto;
     background:var(--panel); padding:8px; border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow) }
-  nav a { text-align:center; min-height:44px }
-  #menu[aria-expanded=true]+nav { display:grid; gap:2px }
+  #nav a { min-height:44px; padding-inline:12px }
+  #menu[aria-expanded=true]+#nav { display:grid; gap:2px }
+}
+@media(max-width:699px) {
+  :root { --gap:64px; --bar-height:56px; --bar-gap:14px }
   .actions { margin-top:24px; gap:12px }
   .actions a { font-size:15px; padding:10px 15px; gap:7px; min-height:46px }
   .heading { gap:12px; margin-bottom:24px }

@@ -27,8 +27,8 @@ npm --version
 | 任务 | 先看这些文件 | 关键约束 |
 | --- | --- | --- |
 | 首页文案与数据结构 | [home.yaml](src/data/home.yaml)、[site.ts](src/data/site.ts) | YAML 由 Zod 校验。新增字段要同步更新结构和消费方 |
-| 首页布局与项目卡 | [首页](src/pages/index.astro)、[Projects](src/components/Projects.astro)、[Heading](src/components/Heading.astro) | 区块编号依赖导航顺序。依次展示 [工作经历](src/components/Work.astro)、精选项目、项目经历、关于我。精选项目通过 post 匹配已发布文章，联系方式放在关于我末尾 |
-| 双语经历 | [Experience](src/components/Experience.astro) | 以中文项目顺序生成时间线，英文按 ID 匹配。改 ID 时同步两种语言及所有锚点 |
+| 首页布局与博客卡 | [首页](src/pages/index.astro)、[Projects](src/components/Projects.astro)、[Heading](src/components/Heading.astro) | 首页区块和顶栏独立排序；博客卡引用已发布文章，联系方式放在关于我末尾 |
+| 项目成果 | [Experience](src/components/Experience.astro)、`experience.projects` | 有 `indexLabel` 的项目加入目录；改 ID 时检查外部锚点 |
 | 导航、主题和 SEO | [Layout](src/layouts/Layout.astro)、[站点设置](astro.config.mjs) | 保留浅深色切换、系统偏好、跳到正文、canonical、分享图和结构化数据 |
 | 全局及页面样式 | [base.css](src/styles/base.css)、[home.css](src/styles/home.css)、[article.css](src/styles/article.css) | 保留键盘焦点、对比度、减少动态效果和响应式布局 |
 | 文章加载和日期 | [内容集合](src/content.config.ts)、[查询函数](src/data/posts.ts) | 只加载 `src/content/posts/*/index.md`。按 `draft` 过滤，按日期倒序 |
@@ -38,8 +38,8 @@ npm --version
 
 ## 延续已有设计
 
-- **A · 作品展示**。首屏保留英文问候、双语标语、简介、兴趣标签和主次按钮。个人照在桌面端向左渐隐，手机端在文字下方。悬浮玻璃顶栏使用独立的 [avatar.webp](src/assets/hero/avatar.webp)，首屏使用 [portrait.webp](src/assets/hero/portrait.webp)，按 [换图指南](README.md#更换首页照片) 更新，取景参数在 `hero.photo`。精选项目以首项为主，其他卡片突出各自的结果和详情入口。
-- **B · 项目经历**。桌面保留左侧时间导航和右侧时间线，移动端单列。经历可以切换中英文，实施过程与成果可展开。
+- **A · 作品展示**。首屏突出英文问候和主题色标语。顶栏头像与首屏照片独立维护；首屏照片保持原比例，只对边缘做渐隐。
+- **B · 项目成果与博客**。项目成果标题下方是横排玻璃目录，项目卡片占满内容宽度。精选博客独立展示；认证与奖项在首页和独立页面复用同一组件。
 - **D · 技术阅读**。保留简洁列表、搜索与标签、桌面侧栏目录和手机折叠目录。文章一级章节用 `1.`、`2.`，子章节用 `1.1`、`1.2`。不要重新引入 Hugo 模板或旧版标题属性。
 
 ## 内容与数据留存
@@ -78,7 +78,7 @@ npm run check && npm run build && npm test
 ```
 
 - 测试会读取构建产物，检查站内链接、锚点、唯一 H1、元数据、RSS、站点地图、图片尺寸和本地资源。测试数量随页面数变化。外部链接、浏览器交互和仓库根目录的说明文档需要另行核对。
-- 改动页面时，在 375、768、1440 像素宽度下检查溢出、菜单、按钮和焦点。按任务验证双语经历、主题切换、搜索、文章目录、表格和图片。涉及性能的改动使用构建预览做移动端 Lighthouse 检查，性能、可访问性、SEO 目标均为 90 分以上。
+- 改动页面时，在 375、768、1440 像素宽度下检查溢出、菜单、按钮和焦点。按任务验证项目锚点、主题切换、搜索、文章目录、表格和图片。涉及性能的改动使用构建预览做移动端 Lighthouse 检查，性能、可访问性、SEO 目标均为 90 分以上。
 - 修改文章后检查 `/posts/`、详情页及 `/rss.xml`。检查草稿是否误出现在列表或精选链接中。图像原件即使无人引用也可能随 `public/` 发布。
 
 ## 分支与发布流程

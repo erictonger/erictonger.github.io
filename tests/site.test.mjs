@@ -8,7 +8,7 @@ const pages = readdirSync('dist', {recursive:true}).filter(file => file.endsWith
 const asFile = path => decodeURIComponent(path.slice(1))+(path.endsWith('/') ? 'index.html' : '');
 
 test('Homepage, article archive, feed and sitemap exist', () => {
-  for (const file of ['index.html','posts/index.html','sitemap-index.xml','rss.xml','og.png'])
+  for (const file of ['index.html','posts/index.html','certifications/index.html','awards/index.html','sitemap-index.xml','rss.xml','og.png'])
     assert.ok(existsSync('dist/'+file),file);
   for (const page of pages.filter(p => p.startsWith('posts/') && p !== 'posts/index.html'))
     assert.ok(read('rss.xml').includes(page.replace('index.html','')),page);
@@ -56,19 +56,23 @@ for (const file of pages) {
   });
 }
 
-test('Home navigation follows the four sections, with work, featured posts and bilingual projects', () => {
+test('Home has a project index and keeps featured reading in its own section', () => {
   const home = read('index.html');
-  const order = ['work','projects','experience','about'];
-  assert.deepEqual([...home.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]),order);
-  assert.deepEqual([...home.matchAll(/<a data-id="([^"]+)"/g)].map(m => m[1]),order);
+  assert.deepEqual([...home.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]),['work','projects','blog','certifications','awards','about']);
+  assert.deepEqual([...home.matchAll(/<a data-id="([^"]+)"/g)].map(m => m[1]),['work','projects','certifications','awards','about']);
   assert.ok(home.includes('class="job"'));
-  assert.match(home,/<h3><a href="\/posts\/[^/"]+\/"/);
+  const projectSection = home.split('<section id="projects">')[1]?.split('</section>')[0];
+  const blogSection = home.split('<section id="blog">')[1]?.split('</section>')[0];
+  assert.match(home,/<a class="secondary" href="#blog">/);
+  assert.match(blogSection,/href="\/posts\/monitoring-lifecycle\//);
+  assert.match(blogSection,/href="\/posts\/approval-service\//);
+  assert.doesNotMatch(projectSection,/核心工作与成果|相关技术博客|href="\/posts\//);
+  for (const [id,label] of [['delivery','Network'],['operations','NetDevOps'],['agent','AI']])
+    assert.ok(projectSection.includes(`href="#${id}">${label}</a>`),label);
   assert.ok(!home.includes('**'));
-  const zh = [...home.matchAll(/<a href="#([^"]+)">[^<]*<\/a>/g)].map(m=>m[1]);
   for (const id of ['delivery','operations','agent','dhcp']) {
-    assert.ok(zh.includes(id));
-    const entry = home.split('<article id="'+id+'"')[1]?.split('</article>')[0];
-    assert.ok(entry?.includes('data-timeline="zh"') && entry.includes('data-timeline="en"'),id);
+    const entry = projectSection.split('<article id="'+id+'"')[1]?.split('</article>')[0];
+    assert.ok(entry?.includes('class="highlights"') && !entry.includes('<details'),id);
   }
 });
 

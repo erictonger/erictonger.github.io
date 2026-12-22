@@ -36,18 +36,18 @@ npm run preview
 | 姓名、定位、页面标题和描述 | `name`、`role`、`title`、`description` | 标题和描述也用于分享预览 |
 | 首屏和导航 | `hero`、`navigation` | 修改文案时保留现有锚点 ID |
 | 工作经历 | `work` | 每段经历包含公司、职位、方向、时间和职责。用 `**数字**` 突出关键成果 |
-| 精选项目 | `projects` | `post` 对应文章目录名，第一项主推。标题、简介和标签来自已发布的 Markdown |
-| 关于、能力和认证 | `about`、`certifications` | 认证图片放在 [public/certifications](public/certifications) |
-| 双语项目经历 | `languages.zh.projects`、`languages.en.projects` | 两种语言使用一致的 ID 和顺序 |
+| 精选博客 | `projects` | `post` 对应文章目录名，可为博客配置封面、分类和亮点 |
+| 关于、认证和奖项 | `about`、`certifications`、`awards` | 首页和独立页面共用认证与奖项数据；认证图片放在 [public/certifications](public/certifications) |
+| 项目成果 | `experience.projects` | `stack` 显示为圆角标签；有 `indexLabel` 的项目显示在玻璃索引中 |
 | 联系方式 | `contact.links` | 只填写确认可公开的链接 |
 
-首页按工作经历、精选项目、项目经历、关于我的顺序展示。联系入口放在关于我末尾。文章归档由精选项目旁的「全部文章」进入。项目技术栈只需在中文条目的 `stack` 中维护，中英文共用。
+首页依次展示工作经历、项目成果、精选博客、认证、奖项和关于我。顶栏 `navigation.label` 控制菜单用语，`title` 控制区块或独立页标题。路由由 [site.ts](src/data/site.ts) 按稳定的 `id` 映射，所以改文字不会改变跳转。文章归档由「全部文章」进入。
 
 ## 更换首页照片
 
-首页大图 [portrait.webp](src/assets/hero/portrait.webp) 与顶栏图标 [avatar.webp](src/assets/hero/avatar.webp) 独立维护。渐隐效果由 [首页样式](src/styles/home.css) 控制，换照片时保留清晰原图即可。
+首页大图 [portrait.webp](src/assets/hero/portrait.webp) 与顶栏图标 [avatar.webp](src/assets/hero/avatar.webp) 独立维护。首页大图按原比例显示，边缘渐隐，宽屏在文字右侧，窄屏排在文字下方。
 
-1. 把新照片放进仓库根目录的 `photos/`。这个目录已被 Git 忽略，原片请另行备份。推荐竖图，人物居中，头顶和两侧留出裁切空间。
+1. 把新照片放进仓库根目录的 `photos/`。这个目录已被 Git 忽略，原片请另行备份。推荐使用构图完整的竖图。
 2. 在项目根目录执行以下命令，把文件名换成实际文件名。支持 JPEG、PNG、WebP，macOS 还支持 HEIC。若本机找不到 npm，参见 [本机 Node 环境](AI.md#原开发机的可选资源)。
 
    ```sh
@@ -55,7 +55,7 @@ npm run preview
    npm run dev -- --port 4322
    ```
 
-3. 打开 <http://localhost:4322/>，检查电脑和手机的取景。修改 [home.yaml](src/data/home.yaml) 的 `hero.photo.alt` 描述新照片。按需调整 `desktopY` 和 `mobileY`（0 至 100，越大越靠下）。宽屏请确认人物手部位于底部渐隐区域上方。
+3. 打开 <http://localhost:4322/>，检查宽屏和手机上都能看到原图的完整取景。修改 [home.yaml](src/data/home.yaml) 的 `hero.photo.alt` 描述新照片。
 4. [转换脚本](scripts/hero-photo.mjs) 会覆盖固定路径的 WebP 并去掉原图元数据。整张 WebP 在公开仓库可见，发布前请检查画面内容。按下方流程检查并推送 `src/assets/hero/portrait.webp` 和修改过的配置即可。CI 无需原片。
 
 仅更换顶栏图标时，运行以下命令，检查圆形取景后提交 `src/assets/hero/avatar.webp`。
@@ -107,5 +107,7 @@ git push origin eric-astro-blog
 > 合并后 squash 提交的 SHA 与开发分支不同。下次开发前先 `git fetch origin`，把 `main` 快进到最新，再将 `eric-astro-blog` 对齐到 `origin/main`。本机另有不入库的 `push.md` 记录完整日常闭环，仅供本地查看。
 
 ## 素材来源
+
+顶栏使用 [Lucide](https://lucide.dev/) 图标，见 [ISC 许可](licenses/lucide.txt)。
 
 分享封面中的地球图以 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 公共领域地理数据绘制，连线为示意。
