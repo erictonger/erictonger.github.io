@@ -1,9 +1,12 @@
 ---
 import { site } from '../data/site';
+const sections = {work: '工作经历', projects: '项目成果', blog: '精选博客', certifications: 'Certifications', awards: 'Awards', about: '关于我'};
+interface Props { id: keyof typeof sections }
 const { id } = Astro.props;
-const n = site.navigation.findIndex(link => link.id === id);
+const n = Object.keys(sections).indexOf(id);
+const title = site.navigation.find(link => link.id === id)?.title ?? sections[id];
 ---
 <div class="heading">
-  <h2><span aria-hidden="true">0{n+1}.</span>{site.navigation[n].title}</h2>
+  <h2><span aria-hidden="true">0{n+1}.</span>{title}</h2>
   <slot/>
 </div>

@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Recognition from '../../components/Recognition.astro';
+import { site } from '../../data/site';
+
+const title = site.navigation.find(item => item.id === 'certifications')?.title ?? 'Certifications';
+---
+<Layout title={title+' · '+site.name} description="Eric Tong 的网络与系统专业认证。">
+  <div class="wrap recognition">
+    <h1>{title}</h1>
+    <p class="recognition-intro">网络与系统专业认证</p>
+    <Recognition kind="certifications"/>
+  </div>
+</Layout>

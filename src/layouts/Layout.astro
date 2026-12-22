@@ -1,8 +1,9 @@
 ---
-import { site } from '../data/site';
+import { navigationTargets, site } from '../data/site';
 import { Image } from 'astro:assets';
 import avatar from '../assets/hero/avatar.webp';
 import Icon from '../components/Icon.astro';
+import NavIcon from '../components/NavIcon.astro';
 import '../styles/base.css';
 
 interface Props { title?: string; description?: string; article?: Date }
@@ -49,7 +50,7 @@ const schema = article ? {
   <body id="top">
     <a class="skip" href="#main">跳到正文</a>
     <header>
-      <div class="bar">
+      <div class="bar liquid-glass" data-glass>
         <a class="brand" href={home ? '#top' : '/'} aria-label={site.name+' 首页'}>
           <span class="avatar" aria-hidden="true">
             <Image src={avatar} width={160} format="webp" alt={site.name} loading="eager"/>
@@ -59,7 +60,9 @@ const schema = article ? {
         <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><Icon name="menu"/><Icon name="close"/></button>
         <nav id="nav" aria-label="主导航">
           {site.navigation.map(({id,label}) =>
-            <a data-id={id} href={'/#'+id}>{label}</a>)}
+            <a data-id={id} href={home ? navigationTargets[id].slice(1) : navigationTargets[id]}>
+              <NavIcon name={id}/><span>{label}</span>
+            </a>)}
         </nav>
         <button id="theme" aria-label="切换浅色或深色模式"><Icon name="sun"/><Icon name="moon"/></button>
       </div>
@@ -74,12 +77,28 @@ const schema = article ? {
     </footer>
     <script>
       const bar = document.querySelector<HTMLElement>('.bar')!;
+      const glass = document.querySelectorAll<HTMLElement>('[data-glass]');
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const reduceTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
+      const canAnimateGlass = () => !reduceMotion.matches && !reduceTransparency.matches;
       bar.addEventListener('pointermove', event => {
-        if (reduceMotion.matches || event.pointerType !== 'mouse') return;
+        if (!canAnimateGlass() || event.pointerType !== 'mouse') return;
         const rect = bar.getBoundingClientRect();
         bar.style.setProperty('--glint', (event.clientX - rect.left) / rect.width * 100 + '%');
       });
+      const updateGlass = () => {
+        if (!canAnimateGlass()) {
+          glass.forEach(surface => surface.style.removeProperty('--flow'));
+          bar.style.removeProperty('--glint');
+          return;
+        }
+        // A continuous sweep reverses with the scroll direction, without jumping at the ends.
+        const flow = `${50 - 27 * Math.cos(window.scrollY / 145)}%`;
+        glass.forEach(surface => surface.style.setProperty('--flow',flow));
+      };
+      for (const preference of [reduceMotion, reduceTransparency]) {
+        preference.addEventListener('change',updateGlass);
+      }
       const menu = document.querySelector<HTMLButtonElement>('#menu')!;
       const nav = document.querySelector('#nav')!;
       const closeMenu = () => menu.setAttribute('aria-expanded','false');
@@ -100,17 +119,31 @@ const schema = article ? {
         root.dataset.theme = next;
         try { localStorage.setItem('theme',next); } catch {}
       };
-      const links = [...nav.querySelectorAll('a')];
-      const targets = links.map(a => location.pathname === '/' ? document.getElementById(a.dataset.id!) : null);
-      if (targets.some(Boolean)) {
-        const update = () => {
+      const links = new Map([...nav.querySelectorAll('a')].filter(a => a.hash).map(a => [a.hash.slice(1),a]));
+      const sections = location.pathname === '/'
+        ? [...document.querySelectorAll<HTMLElement>('main section[id]')].filter(section => links.has(section.id))
+        : [];
+      const update = () => {
+        updateGlass();
+        if (sections.length > 0) {
           const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-          const active = bottom ? targets.length - 1 : targets.findLastIndex(el => !!el && el.getBoundingClientRect().top < 150);
-          links.forEach((a,i) => i === active ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
-        };
-        update();
-        window.addEventListener('scroll',update,{passive:true});
-      }
+          const active = bottom ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top < 150);
+          for (const section of sections) {
+            const link = links.get(section.id)!;
+            if (section === active) link.setAttribute('aria-current','location');
+            else link.removeAttribute('aria-current');
+          }
+        }
+      };
+      let frame = 0;
+      update();
+      window.addEventListener('scroll', () => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          update();
+        });
+      }, {passive:true});
     </script>
   </body>
 </html>

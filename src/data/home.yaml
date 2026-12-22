@@ -3,25 +3,23 @@ role: 网络基础架构工程师
 title: Eric Tong · From Packets to Platforms.
 description: 网络基础架构工程师 Eric Tong 的个人作品集与技术博客，分享企业网络架构、自动化平台开发与网络服务化实践。
 navigation:
-  - { id: work, label: 工作经历, title: 工作经历 }
-  - { id: projects, label: 精选项目, title: 精选项目 }
-  - { id: experience, label: 项目经历, title: 项目经历 }
-  - { id: about, label: 关于我, title: 关于我 }
+  - { id: work, label: Career, title: 工作经历 }
+  - { id: projects, label: Projects, title: 项目成果 }
+  - { id: certifications, label: Certifications, title: Certifications }
+  - { id: awards, label: Awards, title: Awards }
+  - { id: about, label: About, title: 关于我 }
 hero:
   greeting: "Hi, I'm Eric 👋"
   headline: From Packets to Platforms.
   tagline: 始于网络，进于代码，成于平台。
-  intro: 一名网络基础架构工程师，专注于企业网络架构、自动化平台开发与网络服务化。热爱技术，也热爱公路骑行。
-  tags: [Networking, NetDevOps, Python, NaaS, Cycling]
+  intro: 一名网络基础架构工程师，专注于企业网络架构、自动化平台开发与网络服务化。热爱技术，也热爱生活。
   primary: 看我的项目
-  secondary: 项目经历
+  secondary: 精选博客
   photo:
     alt: Eric Tong 在滨海湾畔的留影
-    # 照片纵向取景百分比，增大数值可显示原图更下方的内容。
-    desktopY: 90
-    mobileY: 92
 work:
   - company: 字节跳动
+    logo: bytedance
     role: NaaS 网络交付工程师
     focus: 企业网络架构与交付
     period: 2024.10 – 至今
@@ -33,6 +31,7 @@ work:
       - [客户成功管理（CSM）, 负责重点客户 SLA 管理、容量评估及运营复盘，结合监控告警与历史工单识别潜在风险，推动网络专项优化及持续改进计划（CIP）落地。]
       - [技术培训与标准化, '组织 **20+ 场**技术培训，覆盖 **100+ 名客户运维人员**，建立一线服务商双周复盘及技术培训机制。']
   - company: 字节跳动
+    logo: bytedance
     role: 自动化运维网络开发工程师
     focus: NetDevOps
     period: 2021.07 – 2024.10
@@ -64,94 +63,63 @@ about:
     - [高可用设计, DHCP 容灾、故障切换和割接验证]
 certifications:
   - [HCIE, Routing & Switching, hcie-routing-switching.png]
-  - [RHCE, Red Hat Certified Engineer, rhce.png]
-  - [FCSS, Secure Networking, fortinet-fcss-secure-networking.png]
+  - [FCSS, 'NSE7，Secure Networking', fortinet-fcss-secure-networking.png]
+awards:
+  - title: ByteDance Spot Bonus
+    image: spot-bonus
+    entries:
+      - { period: 2021年Q3, category: 效率提升, detail: 为 L1 网络工程师技术赋能，落地网络巡检自动化 }
+      - { period: 2023年Q3, category: 用户满意, detail: 自助申请全流程自动化闭环 }
+      - { period: 2024年Q4, category: 技术攻坚, detail: 商采 RADIUS 与 TACACS 替换，平滑切换与迁移 }
+      - { period: 2025年Q3, category: 风险规避, detail: 海外仓储网络建设、xxx 门店在预定周期内完成建设 }
+      - { period: 2025年Q4, category: 用户满意, detail: 从 0 到 1 搭建 IT-Infra 网络，保障业务平滑使用与稳定连续 }
 contact:
   message: 如果你也在做网络交付、监控或自动化，欢迎交流项目实践。
   links:
     - [GitHub, https://github.com/erictonger]
     - [CSDN, 'https://blog.csdn.net/qq_41959899?type=blog']
-languages:
-  zh:
-    heading: 项目经历
-    description: 从多站点网络交付到平台研发与智能运维。
-    projects:
-      - id: delivery
-        title: 大型零售企业多站点 SD-WAN 网络建设
-        period: 2024.10 – 至今
-        role: 网络架构设计 / 交付负责人
-        summary: 负责全国 **150+ 家零售门店**的广域网架构规划与建设，解决跨区域业务互联、链路可靠性及规模化交付问题。
-        stack: [Fortinet SD-WAN, ADVPN, IPsec, BGP, Hub-Spoke, Shortcut]
-        highlights:
-          - [双中心架构设计, 设计并实施北京、上海双中心 Hub-Spoke 架构，基于 IPsec VPN 与 BGP 动态路由，实现门店、数据中心及公有云之间的安全互联与路由冗余。]
-          - [动态路由与路径优化, 基于 ADVPN Shortcut 实现分支站点间按需建立动态隧道，减少跨站点流量绕行及中心节点转发压力。]
-          - [高可用与智能选路, 基于 SD-WAN Performance SLA 实时探测链路时延、抖动及丢包率，实现多线路动态选路、故障切换与业务流量调度。]
-          - [标准化与自动化交付, '制定统一的门店网络架构、配置模板及自动化部署流程，平均交付周期缩短约 **40%**，相关运维人力投入减少 **60% 以上**。']
-      - id: operations
-        title: 企业网络可观测性与自动化运维平台
-        period: 2023.03 – 2024.10
-        role: 后端模块 Owner / 核心研发
-        summary: 为解决网络资产与监控配置不一致、设备生命周期管理依赖人工操作、站点网络状态分散等问题，建设统一的网络可观测性及自动化运维平台，支持 **50+ 家企业客户**接入。
-        stack: [Python, RESTful API, PostgreSQL, Redis, CMDB, Zabbix, Monitoring]
-        highlights:
-          - [监控生命周期自动化, '设计基于资产变更事件的监控同步机制，自动处理网络设备新增、属性变更、下线等事件，关键状态同步延迟**低于 1 秒**。']
-          - [站点网络画像, 开发站点维度的数据聚合模块，整合网络设备状态、终端接入信息及网络 SLA 指标，实现站点运行状态集中展示。]
-          - [网络健康评估, 基于网络性能指标及设备状态构建站点健康评分机制，为容量评估及网络性能分析提供数据支撑。]
-          - [项目成果, '相关故障诊断效率提升 **30% 以上**。']
-      - id: agent
-        title: AI Agent 驱动的网络运营与配置自动化
-        period: 2026.10 – 至今
-        role: 独立开发
-        summary: 针对传统网络运营依赖人工分析、网络配置变更依赖工程师手工编排与执行等问题，将 AI Agent 与网络管理平台及设备自动化工具结合，开发智能网络运营分析和配置自动化 Skill。
-        stack: [LLM, AI Agent, Skill, Tool Calling, Network Automation, Python]
-        highlights:
-          - [智能配置编排与下发, 基于 AI Agent、Skill 及 Tool Calling 构建网络自动化工作流，实现业务需求解析、配置生成、设备连接及命令下发。]
-          - [智能网络运营分析, 对接网络管理平台，自动分析设备状态、性能指标及告警数据，实现网络健康评估、容量趋势分析及运营月报生成。]
-          - [变更安全与风险控制, 针对网络配置自动化场景，开展高危命令拦截、异常场景验证及配置下发灰度测试，降低自动化变更风险。]
-      - id: dhcp
-        title: 全球 DHCP 服务高可用加固项目
-        period: 2021.09 – 2021.12
-        summary: 原有 DHCP 服务器采用 Failover 架构，A、B 两地网络中断超过 24 小时后，DHCP 服务将中断。为保障业务稳定，组建 xHA 高可用架构，实现服务容灾与本地自治。
-        highlights:
-          - [方案评审与割接, 主导与厂商的方案评审与割接计划，明确风险控制点，制定回退策略与测试步骤，保障项目按期上线。]
-          - [割接验证, '监控租约分配成功率、Failover 同步状态及故障切换时延，确保系统稳定性达到预期目标（**零租约丢失**、业务中断**少于 5 分钟**）。']
-  en:
-    heading: Project Experience
-    description: Multi-site network delivery, platform development and automated operations.
-    projects:
-      - id: delivery
-        title: Multi-site SD-WAN for a national retailer
-        period: Oct 2024 – Present
-        role: Network architect / Delivery lead
-        summary: Planned and built the WAN for **150+ stores** across China, with a focus on regional connectivity, link reliability and repeatable rollouts.
-        highlights:
-          - [Dual hubs, 'Deployed a hub-and-spoke design with hubs in Beijing and Shanghai. IPsec VPNs and BGP provide secure connectivity and redundant routes between stores, data centers and public clouds.']
-          - [Direct paths, 'Used ADVPN shortcuts to establish dynamic tunnels between branches on demand, reducing detours and hub load.']
-          - [Resilience, 'Used SD-WAN Performance SLA probes to track latency, jitter and packet loss for path selection, failover and traffic steering.']
-          - [Automated rollout, 'Standardized store designs, configuration templates and automated deployments. Average delivery time fell by about **40%** and operational effort by **over 60%**.']
-      - id: operations
-        title: Enterprise network observability and automation platform
-        period: Mar 2023 – Oct 2024
-        role: Backend module owner / Core developer
-        summary: Built a platform for **50+ enterprise customers** to reconcile asset and monitoring records, automate device lifecycle tasks and bring scattered site data together.
-        highlights:
-          - [Lifecycle automation, 'Used asset change events to update monitoring when devices were added, modified or retired. Key state changes synced in **under one second**.']
-          - [Site profiles, 'Combined device status, client connectivity and network SLA metrics into a single view for each site.']
-          - [Network health, 'Developed site health scores from network performance metrics and device status to inform capacity planning and performance analysis.']
-          - [Result, 'Improved fault diagnosis efficiency by **over 30%**.']
-      - id: agent
-        title: AI agents for network operations and configuration automation
-        period: Oct 2026 – Present
-        role: Independent developer
-        summary: Connected AI agents to the network management platform and device automation tools. Built skills to automate operational analysis and configuration changes that engineers previously handled manually.
-        highlights:
-          - [Configuration workflows, 'Used agents, skills and tool calling to interpret requirements, generate configurations, connect to devices and issue commands.']
-          - [Operational analysis, 'Analyzed device status, metrics and alerts to assess network health, identify capacity trends and generate monthly reports.']
-          - [Change safety, 'Tested high-risk command blocking, exception handling and staged rollouts to reduce the risk of automated changes.']
-      - id: dhcp
-        title: Global DHCP high availability
-        period: Sep 2021 – Dec 2021
-        summary: The previous failover design would interrupt DHCP service after a network partition between two sites lasted more than 24 hours. Implemented xHA to provide disaster recovery and independent local service.
-        highlights:
-          - [Cutover planning, 'Led design reviews and cutover planning with the vendor. Defined risk controls, rollback procedures and test steps to deliver on schedule.']
-          - [Validation, 'Monitored lease allocation success, failover synchronization and switchover time. Met the targets of **zero lease loss** and **under five minutes** of service interruption.']
+experience:
+  description: 从多站点网络交付到平台研发与智能运维。
+  projects:
+    - id: delivery
+      indexLabel: Network
+      title: 大型零售企业多站点 SD-WAN 网络建设
+      period: 2024.10 - 至今
+      role: 网络架构设计 / 交付负责人
+      summary: 负责全国 **150+ 家零售门店**的广域网架构规划与建设，解决跨区域业务互联、链路可靠性及规模化交付问题。
+      stack: [Fortinet SD-WAN, ADVPN, IPsec, BGP, Hub-Spoke, Shortcut]
+      highlights:
+        - [双中心架构设计, 设计并实施北京、上海双中心 Hub-Spoke 架构，基于 IPsec VPN 与 BGP 动态路由，实现门店、数据中心及公有云之间的安全互联与路由冗余。]
+        - [动态路由与路径优化, 基于 ADVPN Shortcut 实现分支站点间按需建立动态隧道，减少跨站点流量绕行及中心节点转发压力。]
+        - [高可用与智能选路, 基于 SD-WAN Performance SLA 实时探测链路时延、抖动及丢包率，实现多线路动态选路、故障切换与业务流量调度。]
+        - [标准化与自动化交付, '制定统一的门店网络架构、配置模板及自动化部署流程，平均交付周期缩短约 **40%**，相关运维人力投入减少 **60% 以上**。']
+    - id: operations
+      indexLabel: NetDevOps
+      title: 企业网络可观测性与自动化运维平台
+      period: 2023.03 - 2024.10
+      role: 后端模块 Owner / 核心研发
+      summary: 为解决网络资产与监控配置不一致、设备生命周期管理依赖人工操作、站点网络状态分散等问题，建设统一的网络可观测性及自动化运维平台，支持 **50+ 家企业客户**接入。
+      stack: [Python, RESTful API, PostgreSQL, Redis, CMDB, Zabbix, Monitoring]
+      highlights:
+        - [监控生命周期自动化, '设计基于资产变更事件的监控同步机制，自动处理网络设备新增、属性变更、下线等事件，关键状态同步延迟**低于 1 秒**。']
+        - [站点网络画像, 开发站点维度的数据聚合模块，整合网络设备状态、终端接入信息及网络 SLA 指标，实现站点运行状态集中展示。]
+        - [网络健康评估, 基于网络性能指标及设备状态构建站点健康评分机制，为容量评估及网络性能分析提供数据支撑。]
+        - [项目成果, '相关故障诊断效率提升 **30% 以上**。']
+    - id: agent
+      indexLabel: AI
+      title: AI Agent 驱动的网络运营与配置自动化
+      period: 2026.10 - 至今
+      role: 独立开发
+      summary: 针对传统网络运营依赖人工分析、网络配置变更依赖工程师手工编排与执行等问题，将 AI Agent 与网络管理平台及设备自动化工具结合，开发智能网络运营分析和配置自动化 Skill。
+      stack: [LLM, AI Agent, Skill, Tool Calling, Network Automation, Python]
+      highlights:
+        - [智能配置编排与下发, 基于 AI Agent、Skill 及 Tool Calling 构建网络自动化工作流，实现业务需求解析、配置生成、设备连接及命令下发。]
+        - [智能网络运营分析, 对接网络管理平台，自动分析设备状态、性能指标及告警数据，实现网络健康评估、容量趋势分析及运营月报生成。]
+        - [变更安全与风险控制, 针对网络配置自动化场景，开展高危命令拦截、异常场景验证及配置下发灰度测试，降低自动化变更风险。]
+    - id: dhcp
+      title: 全球 DHCP 服务高可用加固项目
+      period: 2021.09 - 2021.12
+      summary: 原有 DHCP 服务器采用 Failover 架构，A、B 两地网络中断超过 24 小时后，DHCP 服务将中断。为保障业务稳定，组建 xHA 高可用架构，实现服务容灾与本地自治。
+      highlights:
+        - [方案评审与割接, 主导与厂商的方案评审与割接计划，明确风险控制点，制定回退策略与测试步骤，保障项目按期上线。]
+        - [割接验证, '监控租约分配成功率、Failover 同步状态及故障切换时延，确保系统稳定性达到预期目标（**零租约丢失**、业务中断**少于 5 分钟**）。']

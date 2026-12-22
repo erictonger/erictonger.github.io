@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import spotBonus from '../assets/awards/spot-bonus.webp';
+import '../styles/recognition.css';
+
+interface Props {
+  kind: 'certifications' | 'awards';
+  onHome?: boolean;
+}
+const { kind, onHome } = Astro.props;
+const ItemHeading = onHome ? 'h3' : 'h2';
+const awardImages = { 'spot-bonus': { src: spotBonus, alt: 'ByteDance Spot Bonus 透明奖杯与入职周年纪念卡' } };
+---
+{kind === 'certifications' ? (
+  <ul class="recognition-list">
+    {site.certifications.map(([name,description,image]) => <li>
+      <img width="72" height="72" loading="lazy" alt={name+' 认证标志'} src={'/certifications/'+image}/>
+      <div><ItemHeading>{name}</ItemHeading><p>{description}</p></div>
+    </li>)}
+  </ul>
+) : site.awards.length > 0 ? (
+  <div class="award-groups">
+    {site.awards.map(({title,entries,image}) => <div class:list={['award-group', {'has-photo': image}]}>
+      <div>
+        <ItemHeading>{title}</ItemHeading>
+        <ul class="award-list">
+          {entries.map(({period,category,detail}) => <li>
+            <span class="award-period">{period}</span>
+            <p><b>{category}</b><span>：{detail}</span></p>
+          </li>)}
+        </ul>
+      </div>
+      {image && <figure class="award-photo">
+        <Image {...awardImages[image]} widths={[240, 440, 650]} sizes="(max-width: 767px) 168px, 208px" format="webp" quality={88}/>
+      </figure>}
+    </div>)}
+  </div>
+) : <p class="recognition-empty">暂无公开奖项。</p>}

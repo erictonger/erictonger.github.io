@@ -3,54 +3,60 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Heading from '../components/Heading.astro';
-import Projects from '../components/Projects.astro';
 import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Recognition from '../components/Recognition.astro';
 import Work from '../components/Work.astro';
 import { site } from '../data/site';
+import { publishedPosts } from '../data/posts';
 import portrait from '../assets/hero/portrait.webp';
 import '../styles/home.css';
 
-const { hero, about, certifications, contact } = site;
+const { hero, about, contact } = site;
+const posts = await publishedPosts();
 ---
 <Layout>
-  <section class="hero" aria-labelledby="greeting" style={{
-    '--desktop-y': hero.photo.desktopY+'%', '--mobile-y': hero.photo.mobileY+'%',
-  }}>
-    <div class="wrap">
+  <section class="hero" aria-labelledby="greeting">
+    <div class="wrap hero-inner">
       <div class="intro">
         <h1 id="greeting" lang="en">{hero.greeting}</h1>
-        <p class="slogan" lang="en"><strong>{hero.headline}</strong></p>
+        <p class="slogan" lang="en">{hero.headline}</p>
         <p class="tagline">{hero.tagline}</p>
         <p class="bio">{hero.intro}</p>
-        <ul class="interests" lang="en">{hero.tags.map(tag => <li><code>{tag}</code></li>)}</ul>
+        {hero.tags.length > 0 && <ul class="interests" lang="en">{hero.tags.map(tag => <li>{tag}</li>)}</ul>}
         <div class="actions">
           <a class="primary" href="#projects">{hero.primary} <Icon name="down"/></a>
-          <a class="secondary" href="#experience">{hero.secondary} <Icon name="right"/></a>
+          <a class="secondary" href="#blog">{hero.secondary} <Icon name="right"/></a>
         </div>
       </div>
-    </div>
-    <div class="portrait">
-      <Image src={portrait} alt={hero.photo.alt} priority
-        widths={[480, 768, 1024, 1280, 1650]} sizes="(max-width: 699px) 100vw, (max-width: 1424px) 59vw, 840px"
-        format="webp" quality={86}/>
+      <figure class="portrait">
+        <Image src={portrait} alt={hero.photo.alt} priority
+          widths={[480, 768, 1024, 1280, 1650]} sizes="(max-width: 566px) 90vw, (max-width: 699px) 510px, (max-width: 1244px) 50vw, 622px"
+          format="webp" quality={86}/>
+      </figure>
     </div>
   </section>
   <div class="wrap">
     <Work/>
-    <Projects/>
     <Experience/>
+    <section id="blog">
+      <Heading id="blog"><a class="link" href="/posts/">全部文章 <Icon name="right"/></a></Heading>
+      <Projects posts={posts} slugs={site.projects.map(project => project.post)}/>
+    </section>
+    <section id="certifications">
+      <Heading id="certifications"><a class="link" href="/certifications/">查看认证页 <Icon name="right"/></a></Heading>
+      <Recognition kind="certifications" onHome/>
+    </section>
+    <section id="awards">
+      <Heading id="awards"><a class="link" href="/awards/">查看奖项页 <Icon name="right"/></a></Heading>
+      <Recognition kind="awards" onHome/>
+    </section>
     <section id="about">
       <Heading id="about"/>
       <div class="about-body">
         <div>{about.paragraphs.map(text => <p>{text}</p>)}</div>
         <dl>{about.skills.map(([name,desc]) => <div><dt>{name}</dt><dd>{desc}</dd></div>)}</dl>
       </div>
-      {certifications.length > 0 && <ul class="badges">
-        {certifications.map(([name,desc,src]) => <li>
-          <img loading="lazy" width="62" height="62" alt={name+' 认证标志'} src={'/certifications/'+src}/>
-          <div><b>{name}</b><small>{desc}</small></div>
-        </li>)}
-      </ul>}
       <div id="contact" class="contact">
         <p>{contact.message}</p>
         <div class="actions">
