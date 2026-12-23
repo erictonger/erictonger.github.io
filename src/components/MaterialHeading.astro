@@ -1,0 +1,16 @@
+---
+import '../styles/material-heading.css';
+import { homeTypeGroups } from '../data/home-typography';
+
+interface Props { text: string }
+const { text } = Astro.props;
+const [, letters, ornament] = text.match(/^(.*?)\s+(\p{Extended_Pictographic}.*)$/u) ?? ['',text,''];
+---
+<div class="title-material" data-material={homeTypeGroups.greeting.finish}>
+  <h1 id="greeting" lang="en"><span class="metal-wordmark"><span class="metal-letters">{letters}<span class="metal-baseline" aria-hidden="true"></span></span><span class="metal-reflection" aria-hidden="true"></span></span>{ornament && <> <span class="metal-ornament">{ornament}</span></>}</h1>
+</div>
+<script>
+  import { setupMaterialHeading } from '../scripts/material-heading';
+  const heading = document.querySelector<HTMLElement>('.title-material');
+  if (heading) setupMaterialHeading(heading);
+</script>

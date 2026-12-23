@@ -4,6 +4,8 @@ import { site } from '../../data/site';
 import { postDate, publishedPosts } from '../../data/posts';
 import Layout from '../../layouts/Layout.astro';
 import ArticleImageViewer from '../../components/ArticleImageViewer.astro';
+import ArticleCodeTools from '../../components/ArticleCodeTools.astro';
+import ArticlePlayground from '../../components/ArticlePlayground.astro';
 import '../../styles/article.css';
 
 export async function getStaticPaths() {
@@ -17,7 +19,7 @@ const { Content, headings } = await render(post);
 const { title, date, description, summary, tags } = post.data;
 ---
 <Layout title={title+' · '+site.name} description={description} article={date}>
-  <div class="wrap reading">
+  <div class="wrap page-start reading">
     <article>
       <a class="link" href="/posts/">← 全部文章</a>
       <h1>{title}</h1>
@@ -28,7 +30,10 @@ const { title, date, description, summary, tags } = post.data;
         <summary>文章目录</summary>
         {headings.map(h => <a class:list={{nested:h.depth > 2}} href={'#'+h.slug}>{h.text}</a>)}
       </details>}
-      <div class="prose"><Content/></div>
+      <div class="prose">
+        <Content/>
+        {post.id === 'network-delivery' && <ArticlePlayground/>}
+      </div>
       {next && <a class="next" href={'/posts/'+next.id+'/'}>继续阅读 · {next.data.title} →</a>}
     </article>
     {headings.length > 0 && <aside class="contents" aria-label="文章目录">
@@ -37,6 +42,7 @@ const { title, date, description, summary, tags } = post.data;
     </aside>}
   </div>
   <ArticleImageViewer/>
+  <ArticleCodeTools/>
 </Layout>
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>('aside.contents a')];

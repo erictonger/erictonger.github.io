@@ -6,7 +6,7 @@ import { site } from '../../data/site';
 const title = site.navigation.find(item => item.id === 'awards')?.title ?? 'Awards';
 ---
 <Layout title={title+' · '+site.name} description="Eric Tong 的奖项与荣誉。">
-  <div class="wrap recognition">
+  <div class="wrap page-start recognition">
     <h1>{title}</h1>
     <p class="recognition-intro">奖项与荣誉</p>
     <Recognition kind="awards"/>

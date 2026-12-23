@@ -13,7 +13,7 @@ const ItemHeading = onHome ? 'h3' : 'h2';
 const awardImages = { 'spot-bonus': { src: spotBonus, alt: 'ByteDance Spot Bonus 透明奖杯与入职周年纪念卡' } };
 ---
 {kind === 'certifications' ? (
-  <ul class="recognition-list">
+  <ul class="recognition-list layout-grid">
     {site.certifications.map(([name,description,image]) => <li>
       <img width="72" height="72" loading="lazy" alt={name+' 认证标志'} src={'/certifications/'+image}/>
       <div><ItemHeading>{name}</ItemHeading><p>{description}</p></div>
@@ -32,7 +32,7 @@ const awardImages = { 'spot-bonus': { src: spotBonus, alt: 'ByteDance Spot Bonus
         </ul>
       </div>
       {image && <figure class="award-photo">
-        <Image {...awardImages[image]} widths={[240, 440, 650]} sizes="(max-width: 767px) 168px, 208px" format="webp" quality={88}/>
+        <Image {...awardImages[image]} widths={[240, 440, 650]} sizes="(min-width: 840px) 208px, 168px" format="webp" quality={88}/>
       </figure>}
     </div>)}
   </div>

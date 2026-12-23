@@ -1,9 +1,11 @@
 ---
 import { navigationTargets, site } from '../data/site';
+import { blogCategories, blogCategoryIds, categoryHref } from '../data/blog';
 import { Image } from 'astro:assets';
 import avatar from '../assets/hero/avatar.webp';
 import Icon from '../components/Icon.astro';
 import NavIcon from '../components/NavIcon.astro';
+import SiteSearch from '../components/SiteSearch.astro';
 import '../styles/base.css';
 
 interface Props { title?: string; description?: string; article?: Date }
@@ -12,9 +14,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
 const home = Astro.url.pathname === '/';
 const onBlog = Astro.url.pathname.startsWith(navigationTargets.blog);
+const currentPage = onBlog ? 'blog' : (['certifications', 'awards'] as const).find(id => Astro.url.pathname === '/' + id + '/');
 const projectIcons = new Map<string, 'network' | 'automation' | 'sparkles'>([
   ['delivery', 'network'], ['operations', 'automation'], ['agent', 'sparkles'],
 ]);
+const dropdowns = {
+  projects: {
+    id: 'project-picker', label: '项目成果目录', lang: 'en',
+    items: site.experience.projects.flatMap(project => project.indexLabel ? [{
+      href: (home ? '#' : '/#')+project.id, label: project.indexLabel, icon: projectIcons.get(project.id), category: undefined,
+    }] : []),
+  },
+  blog: {
+    id: 'blog-picker', label: 'Blog categories', lang: 'en',
+    items: blogCategoryIds.map(category => ({href: categoryHref(category), category, ...blogCategories[category]})),
+  },
+} as const;
 const author = {
   '@type': 'Person', name: site.name, jobTitle: site.role, url: Astro.site,
   sameAs: site.contact.links.map(([,url]) => url),
@@ -53,40 +68,55 @@ const schema = article ? {
   </head>
   <body id="top">
     <a class="skip" href="#main">跳到正文</a>
-    <header>
+    <header class="site-header">
       <div class="bar">
         <div class="bar-surface liquid-glass" data-glass aria-hidden="true"></div>
+        <div class="bar-navigation">
         <a class="brand" href={home ? '#top' : '/'} aria-label={site.name+' 首页'}>
           <span class="avatar" aria-hidden="true">
             <Image src={avatar} width={160} format="webp" alt={site.name} loading="eager"/>
           </span>
-          {site.name}
+          <span class="brand-silver">{site.name}</span>
         </a>
         <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><Icon name="menu"/><Icon name="close"/></button>
         <nav id="nav" aria-label="主导航">
-          {site.navigation.map(({id,label}) => id === 'projects' ?
-            <div class="project-nav">
-              <a data-id={id} href={home ? '#projects' : '/#projects'} aria-controls="project-picker" aria-expanded="false">
-                <NavIcon name={id}/><span>{label}</span>
-                <svg class="project-chevron" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-              <div id="project-picker" inert>
-                <div class="project-picker-inner">
-                  <ul class="project-picker-glass liquid-glass" data-glass aria-label="项目成果目录" lang="en">
-                    {site.experience.projects.filter(project => project.indexLabel).map(({id,indexLabel}) => {
-                      const icon = projectIcons.get(id);
-                      return <li><a href={(home ? '#' : '/#')+id}>{icon && <Icon name={icon}/>}<span>{indexLabel}</span></a></li>;
-                    })}
+          <span class="nav-lens" aria-hidden="true"></span>
+          <svg class="nav-optics" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="nav-refraction" x="0%" y="0%" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+                <feImage id="nav-refraction-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="glass-map" />
+                <feDisplacementMap in="SourceGraphic" in2="glass-map" scale=".075" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+          </svg>
+          {site.navigation.map(({id,label}) => {
+            const href = home && id !== 'blog' ? navigationTargets[id].slice(1) : navigationTargets[id];
+            if (id !== 'projects' && id !== 'blog') return <a data-id={id} href={href} aria-current={id === currentPage ? 'page' : undefined}><NavIcon name={id}/><span>{label}</span></a>;
+            const dropdown = dropdowns[id];
+            return <div class:list={['nav-dropdown', {'nav-dropdown-blog': id === 'blog'}]}>
+              <div class="nav-trigger-row">
+                <a data-id={id} href={href} aria-controls={id === 'projects' ? dropdown.id : undefined}
+                  aria-expanded={id === 'projects' ? 'false' : undefined}
+                  aria-current={id === 'blog' && onBlog ? (Astro.url.pathname === '/posts/' ? 'page' : 'true') : undefined}>
+                  <NavIcon name={id}/><span>{label}</span>{id === 'projects' && <Icon name="nav-chevron"/>}
+                </a>
+                {id === 'blog' && <button type="button" class="nav-dropdown-toggle" aria-label="Blog categories" aria-controls={dropdown.id} aria-expanded="false"><Icon name="nav-chevron"/></button>}
+              </div>
+              <div id={dropdown.id} inert class="nav-picker">
+                <div class="nav-picker-inner">
+                  <ul class="nav-picker-glass liquid-glass" data-glass aria-label={dropdown.label} lang={dropdown.lang}>
+                    {dropdown.items.map(({href,label,icon,category}) =>
+                      <li><a href={href} data-blog-category={category}>{icon && <Icon name={icon}/>}<span>{label}</span></a></li>)}
                   </ul>
                 </div>
               </div>
-            </div> :
-            <a data-id={id} href={home && id !== 'blog' ? navigationTargets[id].slice(1) : navigationTargets[id]}
-              aria-current={id === 'blog' && onBlog ? (Astro.url.pathname === '/posts/' ? 'page' : 'true') : undefined}>
-              <NavIcon name={id}/><span>{label}</span>
-            </a>)}
+            </div>;
+          })}
         </nav>
         <button id="theme" aria-label="切换浅色或深色模式"><Icon name="sun"/><Icon name="moon"/></button>
+        <button type="button" id="search-toggle" class="bar-icon" aria-label="打开站内搜索" aria-controls="site-search" aria-expanded="false" hidden><Icon name="search"/></button>
+        </div>
+        <SiteSearch />
       </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
@@ -98,7 +128,32 @@ const schema = article ? {
       </div>
     </footer>
     <script>
+      import { setupNavLens } from '../scripts/nav-lens';
+      import { setupSiteSearch } from '../scripts/site-search';
+
       const bar = document.querySelector<HTMLElement>('.bar')!;
+      const header = bar.closest<HTMLElement>('.site-header')!;
+      const viewport = window.visualViewport;
+      // Pinch zoom moves the visible area inside the layout viewport.
+      if (viewport) {
+        let viewportFrame = 0;
+        const alignHeader = () => {
+          viewportFrame = 0;
+          const zoomed = viewport.scale > 1.001;
+          if (zoomed) {
+            header.style.setProperty('--viewport-top', viewport.offsetTop + 'px');
+            header.style.setProperty('--viewport-center', (viewport.offsetLeft + viewport.width / 2) + 'px');
+            header.style.setProperty('--viewport-inverse-scale', String(1 / viewport.scale));
+          }
+          header.toggleAttribute('data-viewport-zoom',zoomed);
+        };
+        const scheduleAlignment = () => {
+          if (!viewportFrame) viewportFrame = requestAnimationFrame(alignHeader);
+        };
+        viewport.addEventListener('resize',scheduleAlignment,{passive:true});
+        viewport.addEventListener('scroll',scheduleAlignment,{passive:true});
+        alignHeader();
+      }
       const barSurface = bar.querySelector<HTMLElement>('.bar-surface')!;
       const glass = document.querySelectorAll<HTMLElement>('[data-glass]');
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -123,49 +178,67 @@ const schema = article ? {
         preference.addEventListener('change',updateGlass);
       }
       const menu = document.querySelector<HTMLButtonElement>('#menu')!;
-      const nav = document.querySelector('#nav')!;
-      const projectNav = nav.querySelector<HTMLElement>('.project-nav')!;
-      const projectLink = projectNav.querySelector<HTMLAnchorElement>('[data-id=projects]')!;
-      const picker = projectNav.querySelector<HTMLElement>('#project-picker')!;
-      const mobileNav = matchMedia('(max-width: 849px)');
-      const projectIsOpen = () => projectLink.getAttribute('aria-expanded') === 'true';
-      const showProjects = (open: boolean) => {
-        projectLink.setAttribute('aria-expanded',String(open));
-        picker.inert = !open;
+      const nav = document.querySelector<HTMLElement>('#nav')!;
+      const mobileNav = matchMedia('(max-width: 919px)');
+      const syncLens = setupNavLens(nav, mobileNav, reduceMotion);
+      const dropdowns = [...nav.querySelectorAll<HTMLElement>('.nav-dropdown')].map(row => ({
+        row,
+        link: row.querySelector<HTMLAnchorElement>('a[data-id]')!,
+        control: row.querySelector<HTMLElement>('[aria-controls]')!,
+        panel: row.querySelector<HTMLElement>('.nav-picker')!,
+      }));
+      const setOpen = ({row,control,panel}: (typeof dropdowns)[number], open: boolean) => {
+        row.toggleAttribute('data-open',open);
+        control.setAttribute('aria-expanded',String(open));
+        panel.inert = !open;
+      };
+      const openDropdown = (dropdown: (typeof dropdowns)[number]) => {
+        dropdowns.forEach(item => setOpen(item,item === dropdown));
       };
       const closeMenu = () => {
         menu.setAttribute('aria-expanded','false');
-        showProjects(false);
+        dropdowns.forEach(item => setOpen(item,false));
+        syncLens();
       };
       menu.onclick = () => {
         if (menu.getAttribute('aria-expanded') === 'true') closeMenu();
-        else menu.setAttribute('aria-expanded','true');
+        else {
+          menu.setAttribute('aria-expanded','true');
+          syncLens();
+        }
       };
       mobileNav.addEventListener('change',closeMenu);
-      projectNav.addEventListener('pointerenter', e => {
-        if (!mobileNav.matches && e.pointerType === 'mouse') showProjects(true);
-      });
-      projectNav.addEventListener('pointerleave', e => {
-        if (!mobileNav.matches && e.pointerType === 'mouse' && !picker.contains(document.activeElement)) showProjects(false);
-      });
-      projectLink.addEventListener('click', e => {
-        if (mobileNav.matches || e.pointerType === 'touch' || e.detail === 0) {
+      for (const dropdown of dropdowns) {
+        const {row,link,control,panel} = dropdown;
+        row.addEventListener('pointerenter', e => {
+          if (!mobileNav.matches && e.pointerType === 'mouse') openDropdown(dropdown);
+        });
+        row.addEventListener('pointerleave', e => {
+          if (!mobileNav.matches && e.pointerType === 'mouse' && !panel.contains(document.activeElement)) setOpen(dropdown,false);
+        });
+        control.addEventListener('click', e => {
+          if (control === link && !mobileNav.matches && e.pointerType !== 'touch' && e.detail !== 0) return;
           e.preventDefault();
-          showProjects(!projectIsOpen());
-        }
-      });
-      projectLink.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown') {
+          if (row.hasAttribute('data-open')) setOpen(dropdown,false);
+          else openDropdown(dropdown);
+        });
+        row.addEventListener('keydown', e => {
+          if (e.key !== 'ArrowDown' || (e.target !== link && e.target !== control)) return;
           e.preventDefault();
-          showProjects(true);
-          picker.querySelector('a')?.focus();
-        }
-      });
+          openDropdown(dropdown);
+          panel.querySelector('a')?.focus();
+        });
+        row.addEventListener('focusout', e => {
+          if (!row.contains(e.relatedTarget as Node | null)) setOpen(dropdown,false);
+        });
+      }
+      setupSiteSearch(bar, closeMenu);
       document.addEventListener('keydown', e => {
-        if (e.key !== 'Escape') return;
-        if (projectIsOpen()) {
-          if (picker.contains(document.activeElement)) projectLink.focus();
-          showProjects(false);
+        if (e.defaultPrevented || e.key !== 'Escape') return;
+        const open = dropdowns.find(item => item.row.hasAttribute('data-open'));
+        if (open) {
+          if (open.panel.contains(document.activeElement)) open.control.focus();
+          setOpen(open,false);
         } else if (menu.getAttribute('aria-expanded') === 'true') {
           closeMenu();
           menu.focus();
@@ -178,9 +251,6 @@ const schema = article ? {
       document.addEventListener('focusin', e => {
         if (!nav.contains(e.target as Node) && e.target !== menu) closeMenu();
       });
-      projectNav.addEventListener('focusout', e => {
-        if (!projectNav.contains(e.relatedTarget as Node | null)) showProjects(false);
-      });
       document.querySelector<HTMLButtonElement>('#theme')!.onclick = () => {
         const root = document.documentElement;
         const next = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
@@ -189,7 +259,7 @@ const schema = article ? {
       };
       const links = new Map([...nav.querySelectorAll<HTMLAnchorElement>('a[data-id]')].filter(a => a.hash).map(a => [a.hash.slice(1),a]));
       const markProject = () => {
-        for (const link of picker.querySelectorAll('a')) {
+        for (const link of nav.querySelectorAll<HTMLAnchorElement>('#project-picker a')) {
           if (location.pathname === '/' && link.hash === location.hash) link.setAttribute('aria-current','location');
           else link.removeAttribute('aria-current');
         }
@@ -197,22 +267,53 @@ const schema = article ? {
       markProject();
       window.addEventListener('hashchange',markProject);
       const sections = location.pathname === '/'
-        ? [...document.querySelectorAll<HTMLElement>('main section[id]')]
+        ? [...document.querySelectorAll<HTMLElement>('main section[id]')].filter(section => links.has(section.id) || section.id === 'blog')
         : [];
+      const homeLinks = new Map(links);
+      const blogLink = nav.querySelector<HTMLAnchorElement>('[data-id=blog]')!;
+      if (sections.length) homeLinks.set('blog',blogLink);
+      let activeSection: string | undefined;
+      const markSection = (id?: string) => {
+        if (id === activeSection) return;
+        activeSection = id;
+        for (const [key,link] of homeLinks) {
+          if (key === id) link.setAttribute('aria-current','location');
+          else link.removeAttribute('aria-current');
+        }
+        syncLens();
+      };
+      let pendingSection = 0;
+      const settleSection = () => {
+        window.clearTimeout(pendingSection);
+        pendingSection = 0;
+        update();
+      };
+      nav.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !sections.length) return;
+        const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!link) return;
+        const destination = document.getElementById(link.hash.slice(1));
+        const section = destination?.closest('section[id]');
+        if (!section || !homeLinks.has(section.id)) return;
+        markSection(section.id);
+        window.clearTimeout(pendingSection);
+        pendingSection = window.setTimeout(settleSection,180);
+      });
       const update = () => {
         updateGlass();
-        if (sections.length > 0) {
+        if (sections.length > 0 && !pendingSection) {
           const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
           const active = bottom ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top < 150);
-          for (const [id,link] of links) {
-            if (id === active?.id) link.setAttribute('aria-current','location');
-            else link.removeAttribute('aria-current');
-          }
+          markSection(active?.id);
         }
       };
       let frame = 0;
       update();
       window.addEventListener('scroll', () => {
+        if (pendingSection) {
+          window.clearTimeout(pendingSection);
+          pendingSection = window.setTimeout(settleSection,180);
+        }
         if (frame) return;
         frame = requestAnimationFrame(() => {
           frame = 0;

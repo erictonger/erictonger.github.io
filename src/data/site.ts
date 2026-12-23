@@ -33,9 +33,7 @@ export const site = z.object({
       alt: text,
     }),
   }),
-  projects: z.array(z.object({
-    post: text, category: text, outcome: text, cover: text, alt: text,
-  })).min(1).max(6),
+  featuredPosts: z.array(text).min(1).max(6),
   work: z.array(z.object({
     company: text, logo: z.enum(['bytedance']).optional(), role: text, focus: text, period: text, highlights: z.array(workHighlight).min(1),
   })).min(1),

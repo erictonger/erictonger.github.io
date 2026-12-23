@@ -1,55 +1,102 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import PostList from '../../components/PostList.astro';
+import PostCards from '../../components/PostCards.astro';
 import Icon from '../../components/Icon.astro';
+import { blogCategories, blogCategoryIds, categoryHref } from '../../data/blog';
 import { site } from '../../data/site';
 import { publishedPosts } from '../../data/posts';
 const posts = await publishedPosts();
-const tags = [...new Set(posts.flatMap(post => post.data.tags))];
+const sections = [
+  {id: '' as const,label: 'All Posts',count: posts.length},
+  ...blogCategoryIds.map(id => ({id,label: blogCategories[id].label,count: posts.filter(post => post.data.category === id).length})),
+];
 ---
 <Layout title={'技术文章 · '+site.name}>
-  <div class="wrap archive">
-    <a class="link" href="/#projects">← 返回首页</a>
+  <div class="wrap page-start archive">
+    <a class="link" href="/#blog">← 返回首页</a>
     <h1>技术文章</h1>
-    <label><Icon name="search"/><input type="search" aria-label="搜索文章" placeholder="搜索标题、摘要或标签" /></label>
-    <div class="filters" role="group" aria-label="按标签筛选">
-      {['全部',...tags].map((tag,i) => <button aria-pressed={i===0 ? 'true':'false'}>{tag}</button>)}
+    <nav class="category-nav" lang="en" aria-label="Blog categories">
+      {sections.map(({id,label,count}) =>
+        <a data-category-filter={id} href={categoryHref(id)} aria-current={id === '' ? 'true' : undefined}>
+          {label}<span>{count}</span>
+        </a>)}
+    </nav>
+    <div class="search-tools">
+      <label class="search-field"><Icon name="search"/><input type="search" aria-label="搜索文章" placeholder="搜索标题、摘要或标签" /></label>
+      <select lang="en" aria-label="Filter by tag"><option value="">All Tags</option></select>
     </div>
-    <PostList posts={posts} heading="h2"/>
+    <PostCards posts={posts} heading="h2" archive/>
     <p hidden role="status">没有匹配的文章，请更换关键词或标签。</p>
   </div>
 </Layout>
 <script>
-  const input = document.querySelector('input')!;
-  const filters = document.querySelectorAll<HTMLButtonElement>('.filters button');
-  const articles = document.querySelectorAll<HTMLElement>('[data-tags]');
-  let tag = '';
+  const input = document.querySelector<HTMLInputElement>('.archive input')!;
+  const tagFilter = document.querySelector<HTMLSelectElement>('.archive select')!;
+  const categories = [...document.querySelectorAll<HTMLAnchorElement>('[data-category-filter]')];
+  const shortcuts = document.querySelectorAll<HTMLAnchorElement>('[data-blog-category]');
+  const articles = [...document.querySelectorAll<HTMLElement>('.archive [data-tags]')].map(card => ({
+    card,
+    category: card.dataset.category!,
+    tags: JSON.parse(card.dataset.tags!) as string[],
+    search: card.textContent.toLowerCase().replace(/\s+/g,' '),
+  }));
+  const empty = document.querySelector<HTMLElement>('.archive [role=status]')!;
+  let category = '';
   function filter() {
+    const term = input.value.trim().toLowerCase();
+    const tag = tagFilter.value;
     let count = 0;
-    articles.forEach(post => {
-      post.hidden = !post.textContent.toLowerCase().includes(input.value.trim().toLowerCase())
-        || (!!tag && !post.dataset.tags!.split(' ').includes(tag));
-      if (!post.hidden) count++;
+    articles.forEach(({card,category: articleCategory,tags,search}) => {
+      card.hidden = (!!category && articleCategory !== category) || !search.includes(term) || (!!tag && !tags.includes(tag));
+      if (!card.hidden) count++;
     });
-    document.querySelector<HTMLElement>('[role=status]')!.hidden = count !== 0;
+    empty.hidden = count !== 0;
   }
-  input.oninput = filter;
-  filters.forEach((button,i) => {
-    button.onclick = () => {
-      filters.forEach(b => b.setAttribute('aria-pressed',String(b===button)));
-      tag = i ? button.textContent : '';
-      filter();
-    };
-  });
+  function syncCategory() {
+    const requested = new URLSearchParams(location.search).get('category');
+    category = categories.some(link => link.dataset.categoryFilter === requested) ? requested! : '';
+    for (const link of [...categories,...shortcuts]) {
+      if ((link.dataset.categoryFilter ?? link.dataset.blogCategory) === category) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    }
+    const selected = tagFilter.value;
+    const tags = [...new Set(articles.filter(article => !category || article.category === category).flatMap(article => article.tags))];
+    tags.sort((a,b) => a.localeCompare(b,'en'));
+    tagFilter.replaceChildren(new Option('All Tags',''),...tags.map(tag => new Option(tag,tag)));
+    tagFilter.value = tags.includes(selected) ? selected : '';
+    filter();
+  }
+  input.addEventListener('input',filter);
+  tagFilter.addEventListener('change',filter);
+  for (const link of categories) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.href !== location.href) history.pushState(null,'',link.href);
+      syncCategory();
+    });
+  }
+  window.addEventListener('popstate',syncCategory);
+  syncCategory();
 </script>
 <style>
-  .archive { max-width:860px; margin-top:60px }
-  h1 { margin:30px 0 }
-  label { display:flex; align-items:center; gap:10px; border:1px solid var(--border); background:var(--panel); padding:12px 16px; border-radius:10px }
-  label:focus-within { outline:2px solid var(--accent) }
+  h1 { margin-block:24px var(--layout-heading) }
+  .category-nav { display:flex; flex-wrap:wrap; gap:4px 16px; border-bottom:1px solid var(--border); margin-bottom:var(--layout-heading) }
+  .category-nav a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 4px; border-bottom:2px solid transparent; font-size:15px; font-weight:600 }
+  .category-nav a[aria-current] { border-color:var(--accent) }
+  .category-nav span { background:var(--panel); color:var(--body); border:1px solid var(--border); border-radius:999px; padding:0 7px; font:12px/1.6 var(--mono) }
+  .category-nav a[aria-current] span { background:var(--wash); color:var(--accent); border-color:transparent }
+  .search-tools { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto); gap:12px; margin-bottom:var(--layout-gutter) }
+  .search-field { display:flex; align-items:center; gap:10px; padding:10px 14px }
+  .search-field,select { min-height:44px; border:1px solid var(--border); background:var(--panel); border-radius:10px }
+  .search-field:focus-within { outline:2px solid var(--accent) }
   input { color:var(--text); font:inherit; border:0; background:none; width:100%; min-width:0; outline:0 }
   input::placeholder { color:var(--muted) }
-  .filters { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 }
-  button { font-size:14px; padding:6px 12px; border-radius:6px }
-  [aria-pressed=true] { background:var(--wash); color:var(--accent) }
+  select { color:var(--body); font:inherit; min-width:10.5rem; padding:8px 12px }
+  @media (width < 600px) {
+    .category-nav { gap:4px 12px }
+    .category-nav a { font-size:14px }
+    .search-tools { grid-template-columns:minmax(0,1fr) }
+    select { min-width:0 }
+  }
 </style>

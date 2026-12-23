@@ -1,0 +1,101 @@
+@property --title-metal-light { syntax:"<color>"; inherits:true; initial-value:#f2f7ff }
+@property --title-metal-tone { syntax:"<color>"; inherits:true; initial-value:#b0c2d4 }
+@property --title-metal-depth { syntax:"<color>"; inherits:true; initial-value:#8399b0 }
+
+.title-material {
+  --title-metal-light:light-dark(#72899d,#f2f7ff);
+  --title-metal-tone:light-dark(#455c75,#bfcedc);
+  --title-metal-depth:light-dark(#253d55,#91a9c1);
+  --reflection-opacity:.48;
+  transition:--title-metal-light .65s ease, --title-metal-tone .65s ease, --title-metal-depth .65s ease;
+}
+.title-material[data-material=cobalt],[data-home-metal=cobalt] {
+  --title-metal-light:light-dark(#567fd5,#e1edff);
+  --title-metal-tone:light-dark(#2853ac,#8fb9ff);
+  --title-metal-depth:light-dark(#15346d,#668fe9);
+}
+.title-material[data-material=amber],[data-home-metal=amber] {
+  --title-metal-light:light-dark(#a36f31,#fff0c8);
+  --title-metal-tone:light-dark(#854713,#eabb77);
+  --title-metal-depth:light-dark(#58300e,#b97c39);
+}
+.title-material[data-material=pearl],[data-home-metal=pearl] {
+  --title-metal-light:light-dark(#8185a7,#fff4fc);
+  --title-metal-tone:light-dark(#69628b,#c8bded);
+  --title-metal-depth:light-dark(#455873,#9cc9cc);
+}
+.metal-wordmark { display:inline-block; position:relative; white-space:nowrap }
+.metal-baseline { display:inline-block; width:0; height:0 }
+.metal-ornament { letter-spacing:normal }
+[data-home-metal=silver] {
+  --title-metal-light:light-dark(#61778c,#f2f7ff);
+  --title-metal-tone:light-dark(#455c75,#bfcedc);
+  --title-metal-depth:light-dark(#253d55,#91a9c1);
+}
+.metal-reflection {
+  position:absolute; inset:0 -.045em; pointer-events:none;
+  opacity:0; transition:opacity .25s ease;
+  mask-repeat:no-repeat; mask-size:100% 100%;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  .metal-wordmark {
+    filter:drop-shadow(0 1px 0 light-dark(#fff,#c3d7f05c))
+      drop-shadow(0 .045em .025em light-dark(#39506842,#020810bd));
+  }
+  .metal-letters {
+    display:inline-block;
+    background-image:
+      radial-gradient(ellipse 20% 125% at 50% 0%,light-dark(#adbed74d,#ffffffa0),transparent 68%),
+      linear-gradient(111deg,transparent 35%,light-dark(#20384c32,#03132679) 43%,transparent 48%,light-dark(#bccfe44d,#ffffff75) 52%,transparent 64%),
+      linear-gradient(169deg,var(--title-metal-light) 6%,var(--title-metal-tone) 43%,var(--title-metal-depth) 54%,var(--title-metal-tone) 72%,var(--title-metal-light) 100%);
+    background-size:175% 125%,205% 100%,100% 100%;
+    background-position:74% 0,74% 0,0 0;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .title-material[data-material-ready]:not([data-metal-shader],[data-material=none]) .metal-letters {
+    animation:metal-fallback-sheen 21s ease-in-out infinite alternate;
+  }
+  .title-material[data-metal-shader] .metal-reflection { opacity:var(--reflection-opacity) }
+  .title-material[data-metal-shader] .metal-letters { background-size:0 0,0 0,100% 100% }
+  .title-material[data-material=none] .metal-wordmark { filter:none }
+  .title-material[data-material=none] .metal-letters { color:inherit; background:none }
+  .title-material[data-material=none] .metal-reflection { opacity:0 }
+  [data-home-metal]:not([data-home-metal=none]) {
+    background-image:
+      linear-gradient(111deg,transparent 35%,light-dark(#19365030,#0715226e) 46%,transparent 52%,light-dark(#e7f0fa38,#fcffff65) 57%,transparent 66%),
+      linear-gradient(166deg,var(--title-metal-light) 10%,var(--title-metal-tone) 43%,var(--title-metal-depth) 56%,var(--title-metal-tone) 74%,var(--title-metal-light));
+    background-size:205% 100%,100% 100%;
+    background-position:74% 0,0 0;
+    background-repeat:no-repeat;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:home-metal-sheen 16s ease-in-out infinite alternate;
+  }
+  [data-home-metal]::selection { color:var(--text); background:var(--wash) }
+  [data-home-metal] > svg { color:var(--body) }
+  .hero .primary [data-home-metal] { color:transparent }
+  .hero .primary [data-home-metal] {
+    color-scheme:dark;
+  }
+  :root[data-theme=dark] .hero .primary [data-home-metal] { color-scheme:light }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme]) .hero .primary [data-home-metal] { color-scheme:light }
+  }
+  .metal-letters::selection { color:var(--text); background:var(--wash) }
+}
+:root[data-theme=light] .title-material { --reflection-opacity:.24 }
+@media (prefers-color-scheme:light) {
+  :root:not([data-theme]) .title-material { --reflection-opacity:.24 }
+}
+@keyframes metal-fallback-sheen {
+  from { background-position:109% 0,109% 0,0 0 }
+  to { background-position:-9% 0,-9% 0,0 0 }
+}
+@keyframes home-metal-sheen {
+  from { background-position:109% 0,0 0 }
+  to { background-position:-9% 0,0 0 }
+}
+@media (forced-colors:active) {
+  .metal-letters,[data-home-metal] { color:CanvasText; background:none }
+  .metal-wordmark { filter:none }
+  .metal-reflection { display:none }
+}

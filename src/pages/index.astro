@@ -3,8 +3,10 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import Heading from '../components/Heading.astro';
+import MaterialHeading from '../components/MaterialHeading.astro';
+import HomeTypography from '../components/HomeTypography.astro';
 import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
+import PostCards from '../components/PostCards.astro';
 import Recognition from '../components/Recognition.astro';
 import Work from '../components/Work.astro';
 import { site } from '../data/site';
@@ -13,35 +15,39 @@ import portrait from '../assets/hero/portrait.webp';
 import '../styles/home.css';
 
 const { hero, about, contact } = site;
-const posts = await publishedPosts();
+const posts = new Map((await publishedPosts()).map(post => [post.id,post]));
+const featured = site.featuredPosts.flatMap(slug => {
+  const post = posts.get(slug);
+  return post ? [post] : [];
+});
 ---
 <Layout>
   <section class="hero" aria-labelledby="greeting">
     <div class="wrap hero-inner">
       <div class="intro">
-        <h1 id="greeting" lang="en">{hero.greeting}</h1>
+        <MaterialHeading text={hero.greeting}/>
         <p class="slogan" lang="en">{hero.headline}</p>
         <p class="tagline">{hero.tagline}</p>
         <p class="bio">{hero.intro}</p>
         {hero.tags.length > 0 && <ul class="interests" lang="en">{hero.tags.map(tag => <li>{tag}</li>)}</ul>}
         <div class="actions">
-          <a class="primary" href="#projects">{hero.primary} <Icon name="down"/></a>
-          <a class="secondary" href="#blog">{hero.secondary} <Icon name="right"/></a>
+          <a class="primary" href="#projects"><span>{hero.primary}</span> <Icon name="down"/></a>
+          <a class="secondary" href="#blog"><span>{hero.secondary}</span> <Icon name="right"/></a>
         </div>
       </div>
       <figure class="portrait">
         <Image src={portrait} alt={hero.photo.alt} priority
-          widths={[480, 768, 1024, 1280, 1650]} sizes="(max-width: 566px) 90vw, (max-width: 699px) 510px, (max-width: 1244px) 50vw, 622px"
+          widths={[480, 768, 1024, 1280, 1650]} sizes="(max-width: 542px) calc(100vw - 32px), (min-width: 840px) min(622px, 50vw), 510px"
           format="webp" quality={86}/>
       </figure>
     </div>
   </section>
-  <div class="wrap">
+  <div class="wrap home-sections">
     <Work/>
     <Experience/>
     <section id="blog">
       <Heading id="blog"><a class="link" href="/posts/">全部文章 <Icon name="right"/></a></Heading>
-      <Projects posts={posts} slugs={site.projects.map(project => project.post)}/>
+      <PostCards posts={featured}/>
     </section>
     <section id="certifications">
       <Heading id="certifications"><a class="link" href="/certifications/">查看认证页 <Icon name="right"/></a></Heading>
@@ -68,4 +74,5 @@ const posts = await publishedPosts();
       </div>
     </section>
   </div>
+  <HomeTypography/>
 </Layout>

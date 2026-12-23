@@ -1,0 +1,34 @@
+---
+import source from '../demos/ipam.mjs?raw';
+---
+<section class="code-card playground" id="ipam-playground" aria-labelledby="ipam-title">
+  <div class="playground-heading">
+    <span class="code-language">可运行示例 · JavaScript</span>
+    <h2 id="ipam-title">S017 子网规划</h2>
+    <p>修改峰值后切到「运行效果」，看看子网和剩余地址怎样变化。</p>
+  </div>
+  <div class="code-toolbar" data-playground-controls hidden>
+    <div class="playground-tabs" role="tablist" aria-label="子网规划视图">
+      <button type="button" id="ipam-code-tab" role="tab" aria-controls="ipam-code" aria-selected="true">代码</button>
+      <button type="button" id="ipam-preview-tab" role="tab" aria-controls="ipam-preview" aria-selected="false" tabindex="-1">运行效果</button>
+    </div>
+    <div data-playground-copy></div>
+  </div>
+  <div id="ipam-code" class="playground-code" role="tabpanel" aria-labelledby="ipam-code-tab">
+    <textarea aria-label="编辑子网规划代码" spellcheck="false" autocapitalize="off">{source}</textarea>
+  </div>
+  <div id="ipam-preview" class="playground-preview" role="tabpanel" aria-labelledby="ipam-preview-tab" tabindex="0" hidden>
+    <div class="preview-wait" data-preview-wait>正在启动预览…</div>
+    <iframe title="Sandpack 子网规划结果" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
+    <iframe title="本地子网规划结果" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+  </div>
+  <div class="playground-footer">
+    <span>示例数据 · 不连接任何网络设备</span>
+    <span role="status" data-preview-mode></span>
+  </div>
+</section>
+<script>
+  import { setupPlayground } from '../scripts/ipam-playground';
+  const card = document.querySelector<HTMLElement>('#ipam-playground');
+  if (card) setupPlayground(card);
+</script>

@@ -1,0 +1,11 @@
+:root { color:light-dark(#193046,#edf6ff); background:light-dark(#f7fafc,#0a1826); font:14px/1.5 system-ui,sans-serif }
+body { margin:0; padding:clamp(12px,4vw,28px) }
+h1 { margin:0 0 6px; font-size:clamp(18px,4vw,24px) }
+p { margin:0 0 14px }
+#stats { color:light-dark(#006552,#6fe9cd); font-weight:650 }
+#preview-error { color:light-dark(#a12932,#ffb8b9) }
+#preview-error:empty { display:none }
+.results { overflow-x:auto }
+table { width:100%; border-collapse:collapse; text-align:start }
+td,th { padding:7px clamp(4px,2vw,12px); text-align:start; white-space:nowrap; border-bottom:1px solid light-dark(#d5e2ea,#29425a) }
+td { font-family:ui-monospace,SFMono-Regular,monospace }

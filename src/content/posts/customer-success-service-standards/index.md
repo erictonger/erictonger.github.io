@@ -3,7 +3,11 @@ title: "客户成功执行手册：15 项标准服务"
 date: 2026-12-23T14:00:00+08:00
 description: "按触发条件、执行动作与验收标准整理 15 项客户成功服务，覆盖健康复盘、风险处置、服务质量、续约与智能运维。"
 summary: "什么时候该启动健康复盘、容量评估或续约协作？这份执行手册为 15 项服务分别定义触发条件、执行动作和完成标准。"
-tags: ["客户成功", "服务运营", "执行手册"]
+category: customer-success
+tags: ["CSM", "Service Playbooks", "SLA", "Risk Management"]
+card:
+  takeaway: 15 项服务可按触发条件和验收标准查用
+  cover: { src: /posts/customer-success-platform/images/task-acceptance.svg, alt: 从成功计划到任务验收的执行流程, width: 1200, height: 465, style: diagram }
 ---
 
 [返回平台实现与阶段工作](/posts/customer-success-platform/)。这 15 项服务按「目标与触发、输入与动作、交付与验收」展开。S01–S15 是便于跨文档引用的服务编号。频率、门槛和分工是示例，实际执行以合同、授权和服务范围为准。
