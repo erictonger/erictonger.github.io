@@ -60,7 +60,7 @@ main:focus { outline:none }
 .wrap { width:min(1140px,90%); margin-inline:auto }
 header { position:sticky; top:0; z-index:20; padding-top:var(--bar-gap); width:min(864px,92%); margin:auto; pointer-events:none }
 .bar,.brand,#nav,#theme,.actions,.actions a,.heading,.heading h2,.link,footer .wrap,footer a { display:flex; align-items:center }
-.liquid-glass {
+.bar,.liquid-glass {
   --edge:light-dark(#ffffffe0,#d9f4ff61);
   --shine:light-dark(#ffffff70,#cdeeff29);
   --depth:light-dark(#172c3530,#0008127a);
@@ -68,16 +68,19 @@ header { position:sticky; top:0; z-index:20; padding-top:var(--bar-gap); width:m
   --rim-shadow:light-dark(#28466033,#000a18b0);
   --glass-tint:light-dark(#f5fcff26,#07142649);
   --glass-flow:light-dark(#ffffffa6,#b6e3ff55);
+}
+.liquid-glass {
   position:relative; isolation:isolate; border:1px solid var(--edge);
   color:var(--text); background:var(--panel);
   box-shadow:0 2px 5px var(--depth),0 12px 30px var(--depth);
 }
-.bar { --glass-blur:3px; pointer-events:auto; gap:14px; height:var(--bar-height); padding:0 14px 0 9px; border-radius:999px }
+.bar { position:relative; color:var(--text); pointer-events:auto; gap:14px; height:var(--bar-height); padding:1px 15px 1px 10px; border-radius:999px }
+.bar-surface { position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none }
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
   .liquid-glass {
     background:var(--glass-tint);
-    -webkit-backdrop-filter:blur(var(--glass-blur,4px)) saturate(154%);
-    backdrop-filter:blur(var(--glass-blur,4px)) saturate(154%);
+    -webkit-backdrop-filter:blur(3px) saturate(154%);
+    backdrop-filter:blur(3px) saturate(154%);
   }
   .liquid-glass::before,.liquid-glass::after {
     content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
@@ -114,6 +117,39 @@ header { position:sticky; top:0; z-index:20; padding-top:var(--bar-gap); width:m
 #nav a,#theme,#menu { border-radius:99px }
 .bar :is(a,button):hover,#nav a[aria-current] { color:var(--text) }
 #nav a:is(:hover,[aria-current]),#theme:hover,#menu:hover { background:var(--shine); box-shadow:inset 0 0 0 1px var(--edge) }
+.project-nav { position:relative }
+.project-chevron { opacity:.65; transition:transform .32s cubic-bezier(.2,.8,.2,1) }
+.project-nav > a[aria-expanded=true] { background:var(--shine); box-shadow:inset 0 0 0 1px var(--edge) }
+.project-nav > a[aria-expanded=true] .project-chevron { transform:rotate(180deg) }
+#project-picker {
+  position:absolute; top:100%; inset-inline:0;
+  padding-top:10px; visibility:hidden; pointer-events:none;
+  transition:visibility 0s .23s;
+}
+.project-nav > a[aria-expanded=true] + #project-picker {
+  visibility:visible; pointer-events:auto; transition-delay:0s;
+}
+.project-picker-glass {
+  display:grid; gap:4px; padding:8px 4px; border-radius:23px; list-style:none;
+  opacity:0; transform-origin:50% 0; transform:translateY(-10px) scale(.9,.72);
+  transition:transform .23s cubic-bezier(.4,0,.7,.2),opacity .18s ease-in;
+}
+.project-nav > a[aria-expanded=true] + #project-picker .project-picker-glass {
+  opacity:1; transform:translateY(0) scale(1);
+  transition:transform .45s cubic-bezier(.18,.88,.34,1.24),opacity .17s ease-out;
+}
+.project-picker-glass li {
+  opacity:0; transform:translateY(-6px);
+  transition:opacity .12s ease-out,transform .22s ease-out;
+}
+.project-nav > a[aria-expanded=true] + #project-picker li {
+  opacity:1; transform:translateY(0);
+  transition-delay:calc(35ms + var(--step,0ms));
+}
+.project-picker-glass li:nth-child(2) { --step:28ms }
+.project-picker-glass li:nth-child(3) { --step:56ms }
+#nav .project-picker-glass a { gap:5px; min-height:42px; padding:7px 6px; border-radius:15px; font-size:14px }
+.project-picker-glass a svg { width:17px; height:17px }
 .link svg,footer svg { width:16px; height:16px }
 #theme,#menu { align-items:center; justify-content:center; height:44px; width:44px }
 #menu,#menu[aria-expanded=false] .close,#menu[aria-expanded=true] .menu,.moon { display:none }
@@ -153,7 +189,7 @@ footer span { margin-right:auto }
   .post-list article { gap:15px; grid-template-columns:108px 1fr auto }
 }
 @media(max-width:849px) {
-  .bar { gap:0; padding:0 8px }
+  .bar { gap:0; padding:1px 9px }
   .brand { font-size:18px; gap:9px }
   #menu { display:flex; order:3 }
   #nav { display:none; position:absolute; top:calc(100% + 9px); right:0; width:190px;
@@ -161,6 +197,15 @@ footer span { margin-right:auto }
     background:var(--panel); padding:8px; border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow) }
   #nav a { min-height:44px; padding-inline:12px }
   #menu[aria-expanded=true]+#nav { display:grid; gap:2px }
+  .project-chevron { margin-left:auto }
+  #project-picker {
+    position:relative; top:auto; inset-inline:auto; padding-top:0;
+    display:grid; grid-template-rows:0fr;
+    transition:grid-template-rows .23s ease,visibility 0s .23s;
+  }
+  .project-nav > a[aria-expanded=true] + #project-picker { grid-template-rows:1fr; transition:grid-template-rows .36s cubic-bezier(.2,.8,.3,1) }
+  .project-picker-inner { min-height:0; overflow:hidden }
+  .project-picker-glass { margin:5px 0 4px; transform-origin:50% 0; box-shadow:none }
 }
 @media(max-width:699px) {
   :root { --gap:64px; --bar-height:56px; --bar-gap:14px }

@@ -11,6 +11,10 @@ const { title = site.title, description = site.description, article } = Astro.pr
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
 const home = Astro.url.pathname === '/';
+const onBlog = Astro.url.pathname.startsWith(navigationTargets.blog);
+const projectIcons = new Map<string, 'network' | 'automation' | 'sparkles'>([
+  ['delivery', 'network'], ['operations', 'automation'], ['agent', 'sparkles'],
+]);
 const author = {
   '@type': 'Person', name: site.name, jobTitle: site.role, url: Astro.site,
   sameAs: site.contact.links.map(([,url]) => url),
@@ -50,7 +54,8 @@ const schema = article ? {
   <body id="top">
     <a class="skip" href="#main">跳到正文</a>
     <header>
-      <div class="bar liquid-glass" data-glass>
+      <div class="bar">
+        <div class="bar-surface liquid-glass" data-glass aria-hidden="true"></div>
         <a class="brand" href={home ? '#top' : '/'} aria-label={site.name+' 首页'}>
           <span class="avatar" aria-hidden="true">
             <Image src={avatar} width={160} format="webp" alt={site.name} loading="eager"/>
@@ -59,8 +64,25 @@ const schema = article ? {
         </a>
         <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><Icon name="menu"/><Icon name="close"/></button>
         <nav id="nav" aria-label="主导航">
-          {site.navigation.map(({id,label}) =>
-            <a data-id={id} href={home ? navigationTargets[id].slice(1) : navigationTargets[id]}>
+          {site.navigation.map(({id,label}) => id === 'projects' ?
+            <div class="project-nav">
+              <a data-id={id} href={home ? '#projects' : '/#projects'} aria-controls="project-picker" aria-expanded="false">
+                <NavIcon name={id}/><span>{label}</span>
+                <svg class="project-chevron" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <div id="project-picker" inert>
+                <div class="project-picker-inner">
+                  <ul class="project-picker-glass liquid-glass" data-glass aria-label="项目成果目录" lang="en">
+                    {site.experience.projects.filter(project => project.indexLabel).map(({id,indexLabel}) => {
+                      const icon = projectIcons.get(id);
+                      return <li><a href={(home ? '#' : '/#')+id}>{icon && <Icon name={icon}/>}<span>{indexLabel}</span></a></li>;
+                    })}
+                  </ul>
+                </div>
+              </div>
+            </div> :
+            <a data-id={id} href={home && id !== 'blog' ? navigationTargets[id].slice(1) : navigationTargets[id]}
+              aria-current={id === 'blog' && onBlog ? (Astro.url.pathname === '/posts/' ? 'page' : 'true') : undefined}>
               <NavIcon name={id}/><span>{label}</span>
             </a>)}
         </nav>
@@ -77,6 +99,7 @@ const schema = article ? {
     </footer>
     <script>
       const bar = document.querySelector<HTMLElement>('.bar')!;
+      const barSurface = bar.querySelector<HTMLElement>('.bar-surface')!;
       const glass = document.querySelectorAll<HTMLElement>('[data-glass]');
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
       const reduceTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
@@ -84,12 +107,12 @@ const schema = article ? {
       bar.addEventListener('pointermove', event => {
         if (!canAnimateGlass() || event.pointerType !== 'mouse') return;
         const rect = bar.getBoundingClientRect();
-        bar.style.setProperty('--glint', (event.clientX - rect.left) / rect.width * 100 + '%');
+        barSurface.style.setProperty('--glint', (event.clientX - rect.left) / rect.width * 100 + '%');
       });
       const updateGlass = () => {
         if (!canAnimateGlass()) {
           glass.forEach(surface => surface.style.removeProperty('--flow'));
-          bar.style.removeProperty('--glint');
+          barSurface.style.removeProperty('--glint');
           return;
         }
         // A continuous sweep reverses with the scroll direction, without jumping at the ends.
@@ -101,17 +124,62 @@ const schema = article ? {
       }
       const menu = document.querySelector<HTMLButtonElement>('#menu')!;
       const nav = document.querySelector('#nav')!;
-      const closeMenu = () => menu.setAttribute('aria-expanded','false');
-      menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+      const projectNav = nav.querySelector<HTMLElement>('.project-nav')!;
+      const projectLink = projectNav.querySelector<HTMLAnchorElement>('[data-id=projects]')!;
+      const picker = projectNav.querySelector<HTMLElement>('#project-picker')!;
+      const mobileNav = matchMedia('(max-width: 849px)');
+      const projectIsOpen = () => projectLink.getAttribute('aria-expanded') === 'true';
+      const showProjects = (open: boolean) => {
+        projectLink.setAttribute('aria-expanded',String(open));
+        picker.inert = !open;
+      };
+      const closeMenu = () => {
+        menu.setAttribute('aria-expanded','false');
+        showProjects(false);
+      };
+      menu.onclick = () => {
+        if (menu.getAttribute('aria-expanded') === 'true') closeMenu();
+        else menu.setAttribute('aria-expanded','true');
+      };
+      mobileNav.addEventListener('change',closeMenu);
+      projectNav.addEventListener('pointerenter', e => {
+        if (!mobileNav.matches && e.pointerType === 'mouse') showProjects(true);
+      });
+      projectNav.addEventListener('pointerleave', e => {
+        if (!mobileNav.matches && e.pointerType === 'mouse' && !picker.contains(document.activeElement)) showProjects(false);
+      });
+      projectLink.addEventListener('click', e => {
+        if (mobileNav.matches || e.pointerType === 'touch' || e.detail === 0) {
+          e.preventDefault();
+          showProjects(!projectIsOpen());
+        }
+      });
+      projectLink.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          showProjects(true);
+          picker.querySelector('a')?.focus();
+        }
+      });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        if (e.key !== 'Escape') return;
+        if (projectIsOpen()) {
+          if (picker.contains(document.activeElement)) projectLink.focus();
+          showProjects(false);
+        } else if (menu.getAttribute('aria-expanded') === 'true') {
           closeMenu();
           menu.focus();
         }
       });
-      document.addEventListener('click', e => { if (!menu.contains(e.target as Node)) closeMenu(); });
+      document.addEventListener('click', e => {
+        const target = e.target as Element;
+        if (!e.defaultPrevented && !menu.contains(target)) closeMenu();
+      });
       document.addEventListener('focusin', e => {
         if (!nav.contains(e.target as Node) && e.target !== menu) closeMenu();
+      });
+      projectNav.addEventListener('focusout', e => {
+        if (!projectNav.contains(e.relatedTarget as Node | null)) showProjects(false);
       });
       document.querySelector<HTMLButtonElement>('#theme')!.onclick = () => {
         const root = document.documentElement;
@@ -119,18 +187,25 @@ const schema = article ? {
         root.dataset.theme = next;
         try { localStorage.setItem('theme',next); } catch {}
       };
-      const links = new Map([...nav.querySelectorAll('a')].filter(a => a.hash).map(a => [a.hash.slice(1),a]));
+      const links = new Map([...nav.querySelectorAll<HTMLAnchorElement>('a[data-id]')].filter(a => a.hash).map(a => [a.hash.slice(1),a]));
+      const markProject = () => {
+        for (const link of picker.querySelectorAll('a')) {
+          if (location.pathname === '/' && link.hash === location.hash) link.setAttribute('aria-current','location');
+          else link.removeAttribute('aria-current');
+        }
+      };
+      markProject();
+      window.addEventListener('hashchange',markProject);
       const sections = location.pathname === '/'
-        ? [...document.querySelectorAll<HTMLElement>('main section[id]')].filter(section => links.has(section.id))
+        ? [...document.querySelectorAll<HTMLElement>('main section[id]')]
         : [];
       const update = () => {
         updateGlass();
         if (sections.length > 0) {
           const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
           const active = bottom ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top < 150);
-          for (const section of sections) {
-            const link = links.get(section.id)!;
-            if (section === active) link.setAttribute('aria-current','location');
+          for (const [id,link] of links) {
+            if (id === active?.id) link.setAttribute('aria-current','location');
             else link.removeAttribute('aria-current');
           }
         }

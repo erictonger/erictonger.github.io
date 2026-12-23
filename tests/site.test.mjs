@@ -56,19 +56,36 @@ for (const file of pages) {
   });
 }
 
-test('Home has a project index and keeps featured reading in its own section', () => {
+test('Projects lists the original destinations in the header and keeps featured reading separate', () => {
   const home = read('index.html');
   assert.deepEqual([...home.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]),['work','projects','blog','certifications','awards','about']);
-  assert.deepEqual([...home.matchAll(/<a data-id="([^"]+)"/g)].map(m => m[1]),['work','projects','certifications','awards','about']);
+  assert.deepEqual([...home.matchAll(/<a data-id="([^"]+)"/g)].map(m => m[1]),['work','projects','blog','certifications','awards']);
+  assert.match(home,/<a data-id="blog" href="\/posts\/">/);
   assert.ok(home.includes('class="job"'));
+  const workSection = home.split('<section id="work">')[1]?.split('</section>')[0];
   const projectSection = home.split('<section id="projects">')[1]?.split('</section>')[0];
   const blogSection = home.split('<section id="blog">')[1]?.split('</section>')[0];
   assert.match(home,/<a class="secondary" href="#blog">/);
+  assert.match(blogSection,/href="\/posts\/network-delivery\//);
+  assert.match(read('posts/index.html'),/href="\/posts\/network-delivery\//);
+  const workItems = [...workSection.matchAll(/<li>(.*?)<\/li>/gs)].map(([,item]) => item);
+  for (const [highlight,slug] of [['客户成功管理（CSM）','customer-success-platform'],['网络管理平台研发','monitoring-lifecycle']]) {
+    const item = workItems.find(item => item.includes(`<b>${highlight}</b>`));
+    assert.ok(item?.includes(`href="/posts/${slug}/"`),highlight);
+  }
   assert.match(blogSection,/href="\/posts\/monitoring-lifecycle\//);
   assert.match(blogSection,/href="\/posts\/approval-service\//);
   assert.doesNotMatch(projectSection,/核心工作与成果|相关技术博客|href="\/posts\//);
-  for (const [id,label] of [['delivery','Network'],['operations','NetDevOps'],['agent','AI']])
-    assert.ok(projectSection.includes(`href="#${id}">${label}</a>`),label);
+  assert.doesNotMatch(projectSection,/项目成果目录/);
+  for (const file of ['index.html','posts/index.html']) {
+    const picker = read(file).match(/<div id="project-picker" inert>(.*?)<\/ul>/s)?.[1];
+    assert.ok(picker,file);
+    const projectLinks = [...picker.matchAll(/<a href="([^"]+)"><svg[^>]*aria-hidden="true"[^>]*>[^]*?<\/svg>\s*<span>([^<]+)<\/span><\/a>/g)];
+    const prefix = file === 'index.html' ? '#' : '/#';
+    assert.deepEqual(projectLinks.map(([,href,label]) => [href,label]),[
+      [prefix+'delivery','Network'],[prefix+'operations','NetDevOps'],[prefix+'agent','AI'],
+    ]);
+  }
   assert.ok(!home.includes('**'));
   for (const id of ['delivery','operations','agent','dhcp']) {
     const entry = projectSection.split('<article id="'+id+'"')[1]?.split('</article>')[0];
@@ -82,4 +99,17 @@ test('Every header uses the independent avatar, and the portrait stays on the ho
     assert.match(html,/<header>[^]*?<img src="\/_astro\/avatar\.[^"]+\.webp"/);
     assert.equal(html.includes('/_astro/portrait.'),file === 'index.html');
   }
+});
+
+test('Article image triggers use local originals and open in the article viewer', () => {
+  const articles = pages.filter(file => /^posts\/[^/]+\/index\.html$/.test(file));
+  for (const file of articles) {
+    const html = read(file);
+    assert.match(html,/<dialog id="article-image-viewer"/);
+    assert.doesNotMatch(html,/<a[^>]+href="images\/[^"]+"[^>]+target="_blank"/);
+    for (const [,src] of html.matchAll(/<button[^>]+class="article-image-trigger"[^>]+data-original="([^"]+)"/g)) {
+      assert.ok(existsSync('dist/'+file.replace('index.html',src)),src);
+    }
+  }
+  assert.match(read('posts/network-delivery/index.html'),/class="article-image-trigger"/);
 });

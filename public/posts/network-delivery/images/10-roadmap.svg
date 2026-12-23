@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="565" viewBox="0 0 1240 565"><title>从验证环境到多店并行</title>
+<defs><marker id="arrow102d45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#102d45"/></marker></defs>
+<defs><marker id="arrow1859af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1859af"/></marker></defs>
+<defs><marker id="arrow00776e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00776e"/></marker></defs>
+<defs><marker id="arrowa75312" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a75312"/></marker></defs>
+<defs><marker id="arrow496479" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#496479"/></marker></defs>
+<defs><marker id="arrowd3e0ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d3e0ec"/></marker></defs>
+<rect x="0" y="0" width="1240" height="565" rx="0" fill="#f3f7fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="8" height="85" rx="0" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">从验证环境到多店并行</text>
+<text x="1205" y="50" font-size="16" fill="#00776e" font-weight="700" font-family="Menlo,monospace" text-anchor="end" data-limit="490">10  /  IMPLEMENTATION   /   12 WEEKS</text>
+<line x1="36" x2="1204" y1="84" y2="84" stroke="#d3e0ec" stroke-width="2"  />
+<text x="36" y="126" font-size="18" fill="#496479" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">工作阶段</text>
+<text x="285" y="126" font-size="18" fill="#496479" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">周次</text>
+<text x="632" y="126" font-size="18" fill="#496479" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">阶段产物</text>
+<text x="965" y="126" font-size="18" fill="#496479" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">放行条件</text>
+<line x1="285" x2="285" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="311" x2="311" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="337" x2="337" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="363" x2="363" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="389" x2="389" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="415" x2="415" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="441" x2="441" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="467" x2="467" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="493" x2="493" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="519" x2="519" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="545" x2="545" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="571" x2="571" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<line x1="597" x2="597" y1="144" y2="528" stroke="#d3e0ec" stroke-width="1"  />
+<text x="36" y="192" font-size="21" fill="#102d45" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">流程与数据</text>
+<text x="632" y="192" font-size="18" fill="#102d45" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">核对地址池和接口权限</text>
+<text x="965" y="192" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">同一站点可复算</text>
+<rect x="285" y="167" width="52" height="36" rx="5" fill="#1859af" stroke="none" stroke-width="1.5"/>
+<text x="311" y="191" font-size="15" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">01–02</text>
+<line x1="36" x2="1204" y1="224" y2="224" stroke="#d3e0ec" stroke-width="1"  />
+<text x="36" y="270" font-size="21" fill="#102d45" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">离线规划</text>
+<text x="632" y="270" font-size="18" fill="#102d45" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">生成差异与审批快照</text>
+<text x="965" y="270" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">冲突被拦截</text>
+<rect x="337" y="245" width="52" height="36" rx="5" fill="#1859af" stroke="none" stroke-width="1.5"/>
+<text x="363" y="269" font-size="15" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">03–04</text>
+<line x1="36" x2="1204" y1="302" y2="302" stroke="#d3e0ec" stroke-width="1"  />
+<text x="36" y="348" font-size="21" fill="#102d45" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">厂商联调</text>
+<text x="632" y="348" font-size="18" fill="#102d45" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">验证两条开局路径</text>
+<text x="965" y="348" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">可恢复、可追溯</text>
+<rect x="389" y="323" width="78" height="36" rx="5" fill="#1859af" stroke="none" stroke-width="1.5"/>
+<text x="428" y="347" font-size="15" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">05–07</text>
+<line x1="36" x2="1204" y1="380" y2="380" stroke="#d3e0ec" stroke-width="1"  />
+<text x="36" y="426" font-size="21" fill="#102d45" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">单店试点</text>
+<text x="632" y="426" font-size="18" fill="#102d45" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">验证业务与监控接管</text>
+<text x="965" y="426" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">签署验收记录</text>
+<rect x="467" y="401" width="52" height="36" rx="5" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="493" y="425" font-size="15" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">08–09</text>
+<line x1="36" x2="1204" y1="458" y2="458" stroke="#d3e0ec" stroke-width="1"  />
+<text x="36" y="504" font-size="21" fill="#102d45" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">分批扩展</text>
+<text x="632" y="504" font-size="18" fill="#102d45" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">限流、暂停和复盘</text>
+<text x="965" y="504" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">满足扩批条件</text>
+<rect x="519" y="479" width="78" height="36" rx="5" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="558" y="503" font-size="15" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">10–12</text>
+<line x1="36" x2="1204" y1="536" y2="536" stroke="#d3e0ec" stroke-width="1"  />
+</svg>

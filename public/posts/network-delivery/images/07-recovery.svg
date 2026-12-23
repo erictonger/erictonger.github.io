@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="618" viewBox="0 0 1240 618"><title>写入超时后的状态恢复</title>
+<defs><marker id="arrow102d45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#102d45"/></marker></defs>
+<defs><marker id="arrow1859af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1859af"/></marker></defs>
+<defs><marker id="arrow00776e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00776e"/></marker></defs>
+<defs><marker id="arrowa75312" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a75312"/></marker></defs>
+<defs><marker id="arrow496479" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#496479"/></marker></defs>
+<defs><marker id="arrowd3e0ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d3e0ec"/></marker></defs>
+<rect x="0" y="0" width="1240" height="618" rx="0" fill="#f3f7fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="8" height="85" rx="0" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">写入超时后的状态恢复</text>
+<text x="1205" y="50" font-size="16" fill="#00776e" font-weight="700" font-family="Menlo,monospace" text-anchor="end" data-limit="490">07  /  RECONCILIATION</text>
+<line x1="36" x2="1204" y1="84" y2="84" stroke="#d3e0ec" stroke-width="2"  />
+<rect x="36" y="117" width="316" height="86" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="194.0" y="156.0" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="302">执行步骤</text>
+<text x="194.0" y="183.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="304">记录操作键和目标版本</text>
+<rect x="462" y="117" width="316" height="86" rx="9" fill="#fff2dd" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="620.0" y="156.0" font-size="21" fill="#a75312" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="302">结果未知</text>
+<text x="620.0" y="183.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="304">暂停关联的后续操作</text>
+<rect x="888" y="117" width="316" height="86" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="1046.0" y="156.0" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="302">只读对账</text>
+<text x="1046.0" y="183.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="304">远端任务 + 实际状态</text>
+<line x1="352" x2="459" y1="162" y2="162" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<text x="406" y="149" font-size="17" fill="#1859af" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">超时</text>
+<line x1="778" x2="885" y1="162" y2="162" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<text x="832" y="149" font-size="17" fill="#1859af" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">回读</text>
+<line x1="1046" x2="1046" y1="203" y2="254" stroke="#1859af" stroke-width="2.4"  />
+<line x1="172" x2="1068" y1="254" y2="254" stroke="#1859af" stroke-width="2.4"  />
+<line x1="172" x2="172" y1="254" y2="296" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="36" y="299" width="272" height="83" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="172.0" y="336.5" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="258">目标已生效</text>
+<text x="172.0" y="363.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="260">版本及关键字段匹配</text>
+<line x1="172" x2="172" y1="382" y2="427" stroke="#00776e" stroke-width="2.4"  marker-end="url(#arrow00776e)"/>
+<rect x="36" y="430" width="272" height="79" rx="9" fill="#e0f6f1" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="172.0" y="465.5" font-size="21" fill="#00776e" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="258">记录成功</text>
+<text x="172.0" y="492.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="260">继续依赖步骤</text>
+<line x1="470" x2="470" y1="254" y2="296" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="334" y="299" width="272" height="83" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="470.0" y="336.5" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="258">仍在执行</text>
+<text x="470.0" y="363.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="260">远端任务尚未终止</text>
+<line x1="470" x2="470" y1="382" y2="427" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="334" y="430" width="272" height="79" rx="9" fill="#eaf2ff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="470.0" y="465.5" font-size="21" fill="#1859af" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="258">延后复查</text>
+<text x="470.0" y="492.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="260">限制轮询频率和时长</text>
+<line x1="768" x2="768" y1="254" y2="296" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="632" y="299" width="272" height="83" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="768.0" y="336.5" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="258">确认未执行</text>
+<text x="768.0" y="363.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="260">无写入且幂等安全</text>
+<line x1="768" x2="768" y1="382" y2="427" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="632" y="430" width="272" height="79" rx="9" fill="#eaf2ff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="768.0" y="465.5" font-size="21" fill="#1859af" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="258">有限重试</text>
+<text x="768.0" y="492.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="260">重验审批与变更窗口</text>
+<line x1="1066" x2="1066" y1="254" y2="296" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="930" y="299" width="272" height="83" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="1066.0" y="336.5" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="258">无法确认</text>
+<text x="1066.0" y="363.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="260">失联或证据冲突</text>
+<line x1="1066" x2="1066" y1="382" y2="427" stroke="#a75312" stroke-width="2.4"  marker-end="url(#arrowa75312)"/>
+<rect x="930" y="430" width="272" height="79" rx="9" fill="#fff2dd" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="1066.0" y="465.5" font-size="21" fill="#a75312" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="258">暂停并升级</text>
+<text x="1066.0" y="492.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="260">带外恢复或现场确认</text>
+<rect x="36" y="539" width="1168" height="50" rx="6" fill="#fff2dd" stroke="none" stroke-width="1.5"/>
+<text x="54" y="571" font-size="19" fill="#a75312" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1130">若发现共用模板异常，冻结该版本的新任务。核实已发出任务的实际影响，保留其他批次的独立状态。</text>
+</svg>

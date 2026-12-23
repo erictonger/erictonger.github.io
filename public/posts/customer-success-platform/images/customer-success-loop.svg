@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="title description">
+<title id="title">从客户目标到价值决策</title><desc id="description">经营主线｜每次复盘都应落到证据、责任人与下一步</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#647795"/></marker></defs>
+<rect width="1200" height="470" rx="24" fill="#F5F8FD"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="48" y="50" font-size="16" fill="#355B95" font-weight="700" text-anchor="start">平台设计  /  图 01</text>
+<text x="48" y="95" font-size="34" fill="#142544" font-weight="700" text-anchor="start">从客户目标到价值决策</text>
+<text x="48" y="129" font-size="18" fill="#263A56" font-weight="400" text-anchor="start">经营主线｜每次复盘都应落到证据、责任人与下一步</text>
+<path d="M306 246 L328 246" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M588 246 L610 246" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M870 246 L892 246" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1040 302 V372 H177 V306" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="377" y="398" font-size="15" fill="#3C506D" font-weight="700" text-anchor="start">根据复盘结果调整目标、范围或行动</text>
+<rect x="48" y="190" width="258" height="112" rx="15" fill="#EAF1FF" stroke="#2459AC" stroke-width="1.4"/>
+<text x="177.0" y="226" font-size="22" fill="#172C50" font-weight="700" text-anchor="middle">确认目标</text>
+<text x="177.0" y="255" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">客户上下文与成功计划</text>
+<text x="177.0" y="278" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">定义基线和验收标准</text>
+<rect x="330" y="190" width="258" height="112" rx="15" fill="#E8F5EF" stroke="#187254" stroke-width="1.4"/>
+<text x="459.0" y="226" font-size="22" fill="#223B33" font-weight="700" text-anchor="middle">观察差距</text>
+<text x="459.0" y="255" font-size="16" fill="#223B33" font-weight="400" text-anchor="middle">健康、采纳与服务证据</text>
+<text x="459.0" y="278" font-size="16" fill="#223B33" font-weight="400" text-anchor="middle">识别风险和阻碍</text>
+<rect x="612" y="190" width="258" height="112" rx="15" fill="#FFF2DF" stroke="#95581A" stroke-width="1.4"/>
+<text x="741.0" y="226" font-size="22" fill="#4D321C" font-weight="700" text-anchor="middle">组织行动</text>
+<text x="741.0" y="255" font-size="16" fill="#4D321C" font-weight="400" text-anchor="middle">标准服务与跨团队任务</text>
+<text x="741.0" y="278" font-size="16" fill="#4D321C" font-weight="400" text-anchor="middle">明确责任与验证</text>
+<rect x="894" y="190" width="258" height="112" rx="15" fill="#F3ECFB" stroke="#7542A3" stroke-width="1.4"/>
+<text x="1023.0" y="226" font-size="22" fill="#41295A" font-weight="700" text-anchor="middle">验证成果</text>
+<text x="1023.0" y="255" font-size="16" fill="#41295A" font-weight="400" text-anchor="middle">客户认可与价值记录</text>
+<text x="1023.0" y="278" font-size="16" fill="#41295A" font-weight="400" text-anchor="middle">形成下一周期决策</text>
+<path d="M48 404H1152" stroke="#CFDAEB"/>
+<text x="48" y="438" font-size="16" fill="#415575" font-weight="400" text-anchor="start">报告提供证据；目标验收与商务结果分别确认。</text>
+</g></svg>

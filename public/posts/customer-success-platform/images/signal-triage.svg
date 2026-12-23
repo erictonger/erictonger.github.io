@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 668" width="1200" height="668" role="img" aria-labelledby="title description">
+<title id="title">风险、反馈与服务质量的分流</title><desc id="description">运营示例｜先验证信号，再进入任务</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#647795"/></marker></defs>
+<rect width="1200" height="668" rx="24" fill="#F5F8FD"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="48" y="50" font-size="16" fill="#355B95" font-weight="700" text-anchor="start">平台设计  /  图 02</text>
+<text x="48" y="95" font-size="34" fill="#142544" font-weight="700" text-anchor="start">风险、反馈与服务质量的分流</text>
+<text x="48" y="129" font-size="18" fill="#263A56" font-weight="400" text-anchor="start">运营示例｜先验证信号，再进入任务</text>
+<path d="M191 286 V311 H600 V338" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 286 L600 338" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1009 286 V311 H600" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 440 L600 488" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="55" y="188" width="272" height="98" rx="15" fill="#EAF1FF" stroke="#2459AC" stroke-width="1.4"/>
+<text x="191.0" y="224" font-size="22" fill="#172C50" font-weight="700" text-anchor="middle">健康与采用信号</text>
+<text x="191.0" y="253" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">核对时间窗口与数据缺口</text>
+<rect x="464" y="188" width="272" height="98" rx="15" fill="#E8F5EF" stroke="#187254" stroke-width="1.4"/>
+<text x="600.0" y="224" font-size="22" fill="#223B33" font-weight="700" text-anchor="middle">客户反馈</text>
+<text x="600.0" y="253" font-size="16" fill="#223B33" font-weight="400" text-anchor="middle">记录业务影响与回访线索</text>
+<rect x="873" y="188" width="272" height="98" rx="15" fill="#FFF2DF" stroke="#95581A" stroke-width="1.4"/>
+<text x="1009.0" y="224" font-size="22" fill="#4D321C" font-weight="700" text-anchor="middle">服务质量差距</text>
+<text x="1009.0" y="253" font-size="16" fill="#4D321C" font-weight="400" text-anchor="middle">核对案例、评分与复测</text>
+<rect x="464" y="342" width="272" height="98" rx="15" fill="#F3ECFB" stroke="#7542A3" stroke-width="1.4"/>
+<text x="600.0" y="378" font-size="22" fill="#41295A" font-weight="700" text-anchor="middle">建立或关联主任务</text>
+<text x="600.0" y="407" font-size="16" fill="#41295A" font-weight="400" text-anchor="middle">责任人、行动时限、验收证据</text>
+<rect x="464" y="492" width="272" height="98" rx="15" fill="#E8F5EF" stroke="#187254" stroke-width="1.4"/>
+<text x="600.0" y="528" font-size="22" fill="#223B33" font-weight="700" text-anchor="middle">复测与回写</text>
+<text x="600.0" y="557" font-size="16" fill="#223B33" font-weight="400" text-anchor="middle">反馈、风险或价值记录</text>
+<path d="M48 602H1152" stroke="#CFDAEB"/>
+<text x="48" y="636" font-size="16" fill="#415575" font-weight="400" text-anchor="start">异常不等于根因；多来源指向同一事项时，不重复计数。</text>
+</g></svg>

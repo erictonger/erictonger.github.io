@@ -69,7 +69,9 @@ section + section { margin-top:var(--gap) }
 .company-name { margin-top:10px; font-weight:650; color:var(--text) }
 .highlights { padding-left:20px; line-height:1.8; text-wrap:pretty }
 .highlights strong,.timeline p strong,.highlights li::marker { color:var(--accent) }
+.job .highlights strong { color:light-dark(#203850,#e0eafb) }
 .highlights li+li { margin-top:12px }
+.highlights .job-reading { display:inline-flex; margin-inline-start:.5em; white-space:nowrap; text-decoration:underline; text-underline-offset:.2em }
 
 .cards { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; list-style:none; padding:0 }
 .project {
@@ -93,18 +95,10 @@ section + section { margin-top:var(--gap) }
 #blog .details { align-content:start }
 
 .experience-description { margin:-10px 0 22px; font-size:17px }
-.experience-grid { display:grid; gap:18px }
-.experience-index { display:flex; flex-wrap:wrap; gap:5px; padding:7px; border-radius:20px; width:fit-content }
-.experience-index a {
-  display:flex; align-items:center; min-height:40px; padding:4px 13px; border-radius:13px;
-  font-size:14px; font-weight:600; white-space:nowrap;
-}
-.experience-index a:hover,.experience-index a:focus-visible,
-#projects:has(#delivery:target) .experience-index a[href="#delivery"],
-#projects:has(#operations:target) .experience-index a[href="#operations"],
-#projects:has(#agent:target) .experience-index a[href="#agent"] { background:var(--wash); color:var(--accent) }
 .timeline { display:grid; gap:18px }
-.timeline article { min-width:0; padding:clamp(18px,2.6vw,32px); border:1px solid var(--border); border-radius:16px; background:var(--panel) }
+.timeline article {
+  min-width:0; padding:clamp(18px,2.6vw,32px); border:1px solid var(--border); border-radius:16px; background:var(--panel);
+}
 .timeline article h3 { margin:9px 0; text-wrap:pretty }
 .timeline .highlights { margin-top:16px }
 .meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-size:14px; color:var(--muted) }

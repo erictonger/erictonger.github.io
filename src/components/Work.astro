@@ -2,6 +2,7 @@
 import { site } from '../data/site';
 import Heading from './Heading.astro';
 import Emphasis from './Emphasis.astro';
+import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
 import bytedance from '../assets/work/bytedance.webp';
 
@@ -19,8 +20,11 @@ const logos = { bytedance };
         <p class="job-meta"><span class="period">{job.period}</span><span>{job.focus}</span></p>
       </div>
       <ul class="highlights">
-        {job.highlights.map(([name,text]) =>
-          <li><b>{name}</b>：<Emphasis text={text}/></li>)}
+        {job.highlights.map(([name,text,related]) =>
+          <li>
+            <b>{name}</b>：<Emphasis text={text}/>
+            {related && <a class="link job-reading" href={'/posts/'+related.post+'/'}>{related.label} <Icon name="right"/></a>}
+          </li>)}
       </ul>
     </article>
   )}

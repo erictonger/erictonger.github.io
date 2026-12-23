@@ -25,9 +25,28 @@ aside.contents { position:sticky; align-self:start; top:calc(var(--head) + 28px)
 .prose th,.prose :not(pre)>code { background:var(--panel); color:var(--text) }
 .prose pre { padding:20px; border-radius:12px; background:#0c1c2c; color:#eff5ff; line-height:1.6 }
 .prose :not(pre)>code { font-size:.92em; padding:3px 5px; border-radius:4px }
-.prose figure a { display:block; background:white; padding:10px; border-radius:12px; cursor:zoom-in }
+.article-image-trigger { display:block; max-width:100%; margin-inline:auto; cursor:zoom-in }
+.prose figure .article-image-trigger { width:100%; background:white; padding:10px; border-radius:12px }
 .prose img { margin:auto; max-height:85vh; object-fit:contain }
 .prose figcaption { text-align:center; color:var(--muted); font-size:14px; margin-top:10px }
+html:has(.article-image-viewer) { scrollbar-gutter:stable }
+html:has(.article-image-viewer[open]) { overflow:hidden }
+.article-image-viewer {
+  width:100%; height:100%; max-width:none; max-height:none; margin:0;
+  padding:56px clamp(12px,4vw,56px) 24px; border:0; background:transparent;
+}
+.article-image-viewer[open] { display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr) }
+.article-image-viewer::backdrop { background:#020914d9 }
+.article-image-content { display:grid; place-items:center; min-height:0 }
+.article-image-content img {
+  max-width:100%; max-height:100%; min-height:0; object-fit:contain; background:white; border-radius:8px;
+}
+.article-image-close {
+  position:absolute; inset-block-start:10px; inset-inline-end:12px;
+  display:grid; place-items:center; width:42px; height:42px; border-radius:50%;
+  color:white; background:#304153; border:1px solid #ffffff61;
+}
+.article-image-close:hover { color:white; background:#475b70 }
 .reading details { padding:16px; background:var(--panel); border-radius:12px }
 .reading summary { color:var(--accent) }
 .next { display:block; margin-top:48px; border-top:1px solid var(--border); padding-top:24px }
