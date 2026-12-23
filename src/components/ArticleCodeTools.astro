@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import '../styles/code-card.css';
+---
+<template id="copy-code-control">
+  <button type="button" class="copy-code" data-copy-code>
+    <span class="copy-symbols"><Icon name="copy"/><Icon name="check"/></span>
+    <span data-copy-label>复制代码</span>
+  </button>
+  <span class="code-announcement" data-copy-status role="status"></span>
+</template>
+<script>
+  import { createCopyControl } from '../scripts/copy-code';
+
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre[data-language]')) {
+    const code = pre.querySelector('code');
+    if (!code) continue;
+    const card = document.createElement('div');
+    card.className = 'code-card code-snippet';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'code-toolbar';
+    const language = document.createElement('span');
+    language.className = 'code-language';
+    language.textContent = pre.dataset.language || '代码';
+    toolbar.append(language, createCopyControl(() => {
+      const lines = [...code.querySelectorAll('.line')];
+      return lines.length ? lines.map(line => line.textContent).join('\n') : code.textContent;
+    }));
+    pre.before(card);
+    card.append(toolbar, pre);
+  }
+</script>

@@ -3,7 +3,11 @@ title: "审批服务交互模型与架构"
 date: 2026-12-22T00:00:00+08:00
 description: "运维平台入网审批服务的异步处理架构、重复事件排查与幂等设计。"
 summary: "一次审批通过，为什么会执行两次？从飞书事件订阅到 Celery 消费，拆解运维平台如何在入队前和业务执行前分别去重。"
-tags: ["Redis", "Celery", "RabbitMQ"]
+category: backend-engineering
+tags: ["Feishu", "Celery", "RabbitMQ", "Redis", "Idempotency"]
+card:
+  takeaway: 并发冲突概率降低 90% 以上
+  cover: { src: /approval.svg, alt: 审批事件在入队和执行前分别去重, width: 560, height: 230 }
 ---
 
 ## 1. 背景

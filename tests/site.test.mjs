@@ -78,12 +78,19 @@ test('Projects lists the original destinations in the header and keeps featured 
   assert.doesNotMatch(projectSection,/核心工作与成果|相关技术博客|href="\/posts\//);
   assert.doesNotMatch(projectSection,/项目成果目录/);
   for (const file of ['index.html','posts/index.html']) {
-    const picker = read(file).match(/<div id="project-picker" inert>(.*?)<\/ul>/s)?.[1];
+    const picker = read(file).match(/<div id="project-picker" inert[^>]*>(.*?)<\/ul>/s)?.[1];
     assert.ok(picker,file);
     const projectLinks = [...picker.matchAll(/<a href="([^"]+)"><svg[^>]*aria-hidden="true"[^>]*>[^]*?<\/svg>\s*<span>([^<]+)<\/span><\/a>/g)];
     const prefix = file === 'index.html' ? '#' : '/#';
     assert.deepEqual(projectLinks.map(([,href,label]) => [href,label]),[
       [prefix+'delivery','Network'],[prefix+'operations','NetDevOps'],[prefix+'agent','AI'],
+    ]);
+    const blogPicker = read(file).match(/<div id="blog-picker" inert[^>]*>(.*?)<\/ul>/s)?.[1];
+    assert.ok(blogPicker,file);
+    const blogLinks = [...blogPicker.matchAll(/<a href="([^"]+)" data-blog-category="[^"]+"><svg[^>]*aria-hidden="true"[^>]*>[^]*?<\/svg>\s*<span>([^<]+)<\/span><\/a>/g)];
+    assert.deepEqual(blogLinks.map(([,href,label]) => [href,label]),[
+      ['/posts/?category=network-automation','Network Automation'],['/posts/?category=observability','Observability'],
+      ['/posts/?category=backend-engineering','Backend Engineering'],['/posts/?category=customer-success','Customer Success'],
     ]);
   }
   assert.ok(!home.includes('**'));
@@ -96,8 +103,20 @@ test('Projects lists the original destinations in the header and keeps featured 
 test('Every header uses the independent avatar, and the portrait stays on the home page', () => {
   for (const file of pages) {
     const html = read(file);
-    assert.match(html,/<header>[^]*?<img src="\/_astro\/avatar\.[^"]+\.webp"/);
+    assert.match(html,/<header class="site-header">[^]*?<img src="\/_astro\/avatar\.[^"]+\.webp"/);
     assert.equal(html.includes('/_astro/portrait.'),file === 'index.html');
+  }
+});
+
+test('Award wording is shared by the homepage and awards page', () => {
+  for (const file of ['index.html','awards/index.html']) {
+    const html = read(file);
+    for (const detail of [
+      '3A认证与Dot1X技术建设 提升服务稳定性加强',
+      '网络服务申请产品化，全流程、全生命周期闭环',
+      '海外xx业务网络建设，xx个站点在预定周期内完成建设，达成里程碑',
+      '从0到1 搭建企业网络，保障业务平滑使用与稳定连续',
+    ]) assert.ok(html.includes(detail),file+': '+detail);
   }
 });
 
@@ -112,4 +131,23 @@ test('Article image triggers use local originals and open in the article viewer'
     }
   }
   assert.match(read('posts/network-delivery/index.html'),/class="article-image-trigger"/);
+});
+
+test('Every published article has an archive card with an illustration, overview and tags', () => {
+  const archive = read('posts/index.html');
+  const cards = [...archive.matchAll(/<article class="post-card"[^>]*>(.*?)<\/article>/gs)].map(([,card]) => card);
+  const articlePages = pages.filter(file => /^posts\/[^/]+\/index\.html$/.test(file));
+  assert.equal(cards.length,articlePages.length);
+  const topicIds = [...archive.matchAll(/data-category-filter="([^"]+)"/g)].map(([,id]) => id);
+  const cardTopics = [...archive.matchAll(/<article class="post-card" data-category="([^"]+)"/g)].map(([,id]) => id);
+  assert.equal(cardTopics.length,cards.length);
+  assert.ok(cardTopics.every(id => topicIds.includes(id)));
+  for (const file of articlePages) {
+    const card = cards.find(card => card.includes(`href="/${file.replace('index.html','')}"`));
+    assert.ok(card,file);
+    assert.match(card,/<img src="\//);
+    assert.match(card,/class="post-category"/);
+    assert.match(card,/class="post-takeaway"[^>]*><strong[^>]*>[^<]+/);
+    assert.match(card,/class="tags" aria-label="技术标签"/);
+  }
 });

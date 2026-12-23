@@ -3,7 +3,11 @@ title: "客户成功平台：从成功计划到价值复盘"
 date: 2026-12-23T14:00:00+08:00
 description: "一套分五个阶段的客户成功平台设计，覆盖目标管理、风险识别、跨团队执行、服务报告和价值验证。"
 summary: "客户成功如何从一张计划表走到可验证的业务结果？本文沿五个阶段拆解数据、任务与验收，并用自助排障的虚构案例展示如何记录改善和待办。"
-tags: ["客户成功", "平台设计", "服务运营"]
+category: customer-success
+tags: ["CSM", "Success Plans", "Health Scoring", "Value Reviews"]
+card:
+  takeaway: 用五个阶段串起客户目标、交付证据与价值复盘
+  cover: { src: /posts/customer-success-platform/images/customer-success-loop.svg, alt: 从客户目标到价值决策的客户成功闭环, width: 1200, height: 470, style: diagram }
 ---
 
 ## 1. 背景：客户成功如何验收

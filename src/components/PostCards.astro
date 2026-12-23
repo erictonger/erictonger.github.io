@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { postDate } from '../data/posts';
+import { blogCategories } from '../data/blog';
+import Icon from './Icon.astro';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  heading?: 'h2' | 'h3';
+  archive?: boolean;
+}
+const { posts, heading: Heading = 'h3', archive = false } = Astro.props;
+---
+<div class="post-cards layout-grid">
+  {posts.map(({id, data: {title, summary, date, category, tags, card: {takeaway, cover}}}) =>
+    <article class="post-card" data-category={archive ? category : undefined} data-tags={archive ? JSON.stringify(tags) : undefined}>
+      <div class:list={['post-cover', {'post-cover-diagram': cover.style === 'diagram'}]}>
+        <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" decoding="async"/>
+      </div>
+      <div class="post-details">
+        <div class="post-meta">
+          <span class="post-category" lang="en">{blogCategories[category].label}</span>
+          {archive && <time datetime={date.toISOString()}>{postDate(date)}</time>}
+        </div>
+        <Heading class="post-title"><a href={'/posts/'+id+'/'}>{title}</a></Heading>
+        <p>{summary}</p>
+        <p class="post-takeaway"><strong>{takeaway}</strong></p>
+        {archive && <ul class="tags" aria-label="技术标签">{tags.map(tag => <li>{tag}</li>)}</ul>}
+        <span class="link post-read" aria-hidden="true">阅读全文 <Icon name="right"/></span>
+      </div>
+    </article>)}
+</div>
+<style>
+  .post-card {
+    position:relative; display:grid; grid-template-rows:auto 1fr; min-width:0; overflow:hidden;
+    box-shadow:var(--shadow); border-radius:14px; background:var(--panel); border:1px solid var(--border);
+  }
+  .post-card:is(:hover,:focus-within) { border-color:var(--accent) }
+  .post-cover { overflow:hidden; aspect-ratio:2/1; background:radial-gradient(ellipse at center,#113053,#091a30) }
+  .post-cover-diagram { background:#f5f8fd }
+  .post-cover img { width:100%; height:100%; object-fit:contain }
+  .post-details { padding:17px 19px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0 }
+  .post-meta { display:flex; flex-wrap:wrap; gap:2px 12px; align-items:baseline; font:12px/1.5 var(--mono); color:var(--muted) }
+  .post-category { color:var(--accent); text-transform:uppercase; letter-spacing:.06em }
+  .post-title { font-size:18px; line-height:1.35; font-weight:700; text-wrap:pretty }
+  .post-title a::after { content:""; position:absolute; inset:0 }
+  .post-card:is(:hover,:focus-within) .post-title a,.post-takeaway strong { color:var(--accent) }
+  .post-details p { font-size:14px }
+  .post-read { margin-top:auto; padding-top:3px }
+</style>

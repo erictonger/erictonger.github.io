@@ -14,7 +14,7 @@ hero:
   tagline: 始于网络，进于代码，成于平台。
   intro: 一名网络基础架构工程师，专注于企业网络架构、自动化平台开发与网络服务化。热爱技术，也热爱生活。
   primary: 看我的项目
-  secondary: 精选博客
+  secondary: 精选博客✨
   photo:
     alt: Eric Tong 在滨海湾畔的留影
 work:
@@ -41,22 +41,7 @@ work:
       - [网络管理平台研发, '独立设计并开发网络资产监控生命周期管理及站点画像模块，实现 CMDB、Zabbix 与告警平台间的数据联动，相关平台日活用户达 **600+**。', { post: monitoring-lifecycle, label: 监控生命周期管理 }]
       - [网络自助服务研发, '基于 Python、FastAPI 及 RESTful API 完成 **13+ 项**网络自助服务开发，覆盖终端准入、固定 IP 申请、网络权限管理及职场退租等业务流程。']
       - [后端服务重构与迁移, '主导 **15+ 个**网络应用的迁移与重构，完成跨系统接口集成、异步任务调度及状态同步机制建设。']
-projects:
-  - post: network-delivery
-    category: Network Automation
-    outcome: 从开店工单到多厂商自动开局与验收
-    cover: /network.svg
-    alt: 蓝色光线勾勒出的网络设备
-  - post: monitoring-lifecycle
-    category: Network Observability
-    outcome: 设备变更后保留原有采集历史
-    cover: /monitoring.svg
-    alt: CMDB 经 Hooks 同步 Zabbix 的监控链路示意
-  - post: approval-service
-    category: Backend Engineering
-    outcome: 并发冲突概率降低 90% 以上
-    cover: /approval.svg
-    alt: 审批事件在入队和执行前分别去重
+featuredPosts: [network-delivery, monitoring-lifecycle, approval-service]
 about:
   paragraphs:
     - 我是 Eric Tong，工作横跨企业网络交付和后端研发。我喜欢从值班和交付现场找问题，比如一次 IP 变更为什么会触发错误告警。
@@ -74,10 +59,10 @@ awards:
     image: spot-bonus
     entries:
       - { period: 2021年Q3, category: 效率提升, detail: 为 L1 网络工程师技术赋能，落地网络巡检自动化 }
-      - { period: 2023年Q3, category: 用户满意, detail: 自助申请全流程自动化闭环 }
-      - { period: 2024年Q4, category: 技术攻坚, detail: 商采 RADIUS 与 TACACS 替换，平滑切换与迁移 }
-      - { period: 2025年Q3, category: 风险规避, detail: 海外仓储网络建设、xxx 门店在预定周期内完成建设 }
-      - { period: 2025年Q4, category: 用户满意, detail: 从 0 到 1 搭建 IT-Infra 网络，保障业务平滑使用与稳定连续 }
+      - { period: 2023年Q3, category: 用户满意, detail: 网络服务申请产品化，全流程、全生命周期闭环 }
+      - { period: 2024年Q4, category: 技术攻坚, detail: 3A认证与Dot1X技术建设 提升服务稳定性加强 }
+      - { period: 2025年Q3, category: 风险规避, detail: 海外xx业务网络建设，xx个站点在预定周期内完成建设，达成里程碑 }
+      - { period: 2025年Q4, category: 用户满意, detail: 从0到1 搭建企业网络，保障业务平滑使用与稳定连续 }
 contact:
   message: 如果你也在做网络交付、监控或自动化，欢迎交流项目实践。
   links:

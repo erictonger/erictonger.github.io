@@ -3,7 +3,11 @@ title: "监控生命周期管理与 Hooks 任务"
 date: 2026-12-22T10:00:00+08:00
 description: "从设备上线到退网，介绍运维平台如何通过 CMDB 变更触发 Zabbix 更新，并处理站点、凭据与线路之间的依赖。"
 summary: "交换机换了管理 IP，怎样让 Zabbix 继续采集并保留历史？从一次地址变更讲起，拆解 Hooks 任务、监控对象映射、线路补建与退网回收。"
-tags: ["CMDB", "Hooks", "Zabbix"]
+category: observability
+tags: ["CMDB", "Hooks", "Zabbix", "Lifecycle Automation"]
+card:
+  takeaway: 设备变更后保留原有采集历史
+  cover: { src: /monitoring.svg, alt: CMDB 经 Hooks 同步 Zabbix 的监控链路示意, width: 720, height: 450 }
 ---
 
 ## 1. 背景

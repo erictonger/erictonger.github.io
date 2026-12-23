@@ -1,0 +1,108 @@
+---
+import { homeFonts, homeMetalFinishes, homeTypeGroupIds, homeTypeGroups } from '../data/home-typography';
+---
+<div id="home-typography" class="wrap type-settings" hidden>
+  <button type="button" data-open-type class="type-open" aria-haspopup="dialog" aria-controls="home-type-dialog">Aa <span>字体与材质</span></button>
+</div>
+<dialog id="home-type-dialog" class="type-dialog" aria-labelledby="home-type-title">
+  <div class="type-header">
+    <h2 id="home-type-title">首页字体与材质</h2>
+    <form method="dialog"><button type="submit" class="type-button" aria-label="关闭字体设置">关闭</button></form>
+  </div>
+  <p class="type-hint">选择要修改的文字、字体和金属效果。设置即时生效，仅保存在当前浏览器。</p>
+  <div class="type-fields">
+    <label>文字位置<select data-type-group>{homeTypeGroupIds.map(id => <option value={id}>{homeTypeGroups[id].label}</option>)}</select></label>
+    <label>字体<select data-type-font>{Object.entries(homeFonts).map(([id,font]) => <option value={id}>{font.label}</option>)}</select></label>
+    <label>液态金属<select data-type-finish>{Object.entries(homeMetalFinishes).map(([id,label]) => <option value={id}>{label}</option>)}</select></label>
+  </div>
+  <div class="type-preview"><p data-type-preview lang="en">From Packets to Platforms.</p><p data-type-preview>始于网络，进于代码，成于平台。</p></div>
+  <button type="button" data-reset-type class="type-button">恢复首页默认设置</button>
+</dialog>
+<script>
+  import { homeFonts, homeMetalFinishes, homeTypeGroupIds, homeTypeGroups, type FontId, type FinishId, type TypeGroupId, type TypeSetting } from '../data/home-typography';
+
+  const opener = document.querySelector<HTMLButtonElement>('[data-open-type]')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#home-type-dialog')!;
+  const groupSelect = dialog.querySelector<HTMLSelectElement>('[data-type-group]')!;
+  const fontSelect = dialog.querySelector<HTMLSelectElement>('[data-type-font]')!;
+  const finishSelect = dialog.querySelector<HTMLSelectElement>('[data-type-finish]')!;
+  const preview = [...dialog.querySelectorAll<HTMLElement>('[data-type-preview]')];
+  const storageKey = 'home-typography-v1';
+  const overrides: Partial<Record<TypeGroupId, TypeSetting>> = {};
+  const targets = new Map(homeTypeGroupIds.map(id => [id, document.querySelectorAll<HTMLElement>(homeTypeGroups[id].targets)]));
+
+  function applyStyle(nodes: Iterable<HTMLElement>, {font,finish}: TypeSetting) {
+    for (const node of nodes) {
+      const family = homeFonts[font].family;
+      if (family) node.style.setProperty('font-family',family);
+      else node.style.removeProperty('font-family');
+      const brand = node.classList.contains('brand-silver');
+      if (node.id !== 'greeting' && (brand ? finish !== 'silver' : finish !== 'none')) node.dataset.homeMetal = finish;
+      else delete node.dataset.homeMetal;
+    }
+  }
+  function apply(id: TypeGroupId) {
+    const setting = overrides[id] ?? homeTypeGroups[id];
+    applyStyle(targets.get(id)!,setting);
+    if (id === 'greeting') {
+      const wordmark = document.querySelector<HTMLElement>('.title-material');
+      if (wordmark) wordmark.dataset.material = setting.finish;
+    }
+  }
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
+    for (const id of homeTypeGroupIds) {
+      const entry = stored?.[id];
+      if (entry && Object.hasOwn(homeFonts,entry.font) && Object.hasOwn(homeMetalFinishes,entry.finish)) overrides[id] = entry;
+    }
+  } catch {}
+  homeTypeGroupIds.forEach(apply);
+  function syncFields() {
+    const id = groupSelect.value as TypeGroupId;
+    const setting = overrides[id] ?? homeTypeGroups[id];
+    fontSelect.value = setting.font;
+    finishSelect.value = setting.finish;
+    preview[0].textContent = id === 'brand' ? targets.get(id)?.[0]?.textContent ?? 'Eric Tong' : 'From Packets to Platforms.';
+    preview[1].hidden = id === 'brand';
+    applyStyle(preview,setting);
+  }
+  function save() {
+    try { localStorage.setItem(storageKey,JSON.stringify(overrides)); } catch {}
+  }
+  const change = () => {
+    const id = groupSelect.value as TypeGroupId;
+    overrides[id] = {font:fontSelect.value as FontId,finish:finishSelect.value as FinishId};
+    apply(id);
+    syncFields();
+    save();
+  };
+  groupSelect.addEventListener('change',syncFields);
+  fontSelect.addEventListener('change',change);
+  finishSelect.addEventListener('change',change);
+  dialog.querySelector('[data-reset-type]')?.addEventListener('click',() => {
+    for (const id of homeTypeGroupIds) { delete overrides[id]; apply(id); }
+    syncFields();
+    save();
+  });
+  opener.addEventListener('click',() => { syncFields(); dialog.showModal(); });
+  dialog.addEventListener('click',event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  opener.closest<HTMLElement>('.type-settings')!.hidden = false;
+</script>
+<style>
+  .type-settings { margin-block-start:24px; display:flex; justify-content:flex-end }
+  .type-open,.type-button { padding:7px 12px; border:1px solid var(--border); color:var(--body); background:var(--panel); border-radius:10px; font-size:14px }
+  .type-open span { margin-inline-start:4px }
+  .type-dialog { width:min(440px,calc(100% - 28px)); max-height:calc(100dvh - 28px); padding:20px; border:1px solid var(--border); border-radius:18px; background:var(--panel); color:var(--body) }
+  .type-dialog::backdrop { background:#0814229c }
+  .type-header { display:flex; justify-content:space-between; gap:12px; align-items:center }
+  .type-header h2 { font-size:21px }
+  .type-hint { margin:10px 0 14px; font-size:14px }
+  .type-fields { display:grid; gap:10px }
+  .type-fields label { display:grid; gap:4px; font-size:14px; font-weight:600 }
+  .type-fields select { width:100%; min-height:40px; padding:5px 8px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font:inherit }
+  .type-preview { margin:14px 0; padding:10px 12px; border-radius:10px; background:var(--bg); color:var(--text); font-size:clamp(16px,4vw,22px); font-weight:700 }
+</style>

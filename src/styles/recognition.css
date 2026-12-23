@@ -1,19 +1,17 @@
-.recognition { padding-block:clamp(42px,6vw,88px); min-height:55vh }
+.recognition { min-height:55vh }
 .recognition-intro { margin-top:10px; font-size:18px; color:var(--muted) }
-.recognition-list,.award-groups {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
-  gap:16px; list-style:none; padding:0;
-}
-.recognition :is(.recognition-list,.award-groups) { margin-top:30px }
+.recognition-list { --layout-grid-repeat:auto-fit; list-style:none; padding:0 }
+.award-groups { display:grid; gap:var(--layout-gutter) }
+.recognition :is(.recognition-list,.award-groups) { margin-block-start:var(--layout-heading) }
 .recognition-list li,.award-group,.recognition-empty { border:1px solid var(--border); border-radius:16px; background:var(--panel); padding:clamp(16px,2.5vw,24px) }
-.recognition-list li { display:flex; align-items:center; gap:16px }
-.recognition-list img { flex:none; width:72px; height:72px; padding:4px; object-fit:contain; background:#fff; border-radius:50% }
+.recognition-list li { display:flex; align-items:center; gap:12px }
+.recognition-list img { flex:none; width:56px; height:56px; padding:4px; object-fit:contain; background:#fff; border-radius:50% }
 .recognition-list :is(h2,h3),.award-group :is(h2,h3) { font-size:20px; margin-bottom:4px }
-.award-group.has-photo { display:grid; gap:12px }
+.award-group.has-photo { display:grid; gap:var(--layout-gutter) }
 .award-photo { width:min(100%,168px); margin:0 auto }
 .award-photo img { width:100%; height:auto }
-@media(min-width:768px) {
-  .award-group.has-photo { grid-template-columns:minmax(0,1fr) minmax(160px,208px); gap:clamp(16px,3vw,44px); align-items:center }
+@media (min-width:840px) {
+  .award-group.has-photo { grid-template-columns:minmax(0,1fr) minmax(160px,208px); align-items:center }
   .award-photo { width:100% }
 }
 .award-list { display:grid; list-style:none; padding:0; margin-top:8px }
@@ -21,6 +19,6 @@
 .award-list li + li { border-top:1px solid var(--border) }
 .award-period { justify-self:start; padding:2px 8px; border-radius:5px; background:var(--wash); color:var(--accent); font:14px/1.5 var(--mono); white-space:nowrap }
 .recognition-empty { margin-top:26px; max-width:48ch }
-@media(max-width:520px) {
+@media (width < 600px) {
   .award-list li { grid-template-columns:1fr; gap:5px }
 }

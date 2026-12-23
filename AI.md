@@ -27,12 +27,12 @@ npm --version
 | 任务 | 先看这些文件 | 关键约束 |
 | --- | --- | --- |
 | 首页文案与数据结构 | [home.yaml](src/data/home.yaml)、[site.ts](src/data/site.ts) | YAML 由 Zod 校验。新增字段要同步更新结构和消费方 |
-| 首页布局与博客卡 | [首页](src/pages/index.astro)、[Projects](src/components/Projects.astro)、[Heading](src/components/Heading.astro) | 首页区块和顶栏独立排序；博客卡引用已发布文章，联系方式放在关于我末尾 |
+| 首页布局与博客卡 | [首页](src/pages/index.astro)、[文章卡片](src/components/PostCards.astro)、[Heading](src/components/Heading.astro) | 首页用 `featuredPosts` 选择已发布文章，与归档共用 Markdown 中的卡片信息；联系方式放在关于我末尾 |
 | 项目成果 | [Experience](src/components/Experience.astro)、`experience.projects` | 有 `indexLabel` 的项目加入目录；改 ID 时检查外部锚点 |
 | 导航、主题和 SEO | [Layout](src/layouts/Layout.astro)、[站点设置](astro.config.mjs) | 保留浅深色切换、系统偏好、跳到正文、canonical、分享图和结构化数据 |
 | 全局及页面样式 | [base.css](src/styles/base.css)、[home.css](src/styles/home.css)、[article.css](src/styles/article.css) | 保留键盘焦点、对比度、减少动态效果和响应式布局 |
 | 文章加载和日期 | [内容集合](src/content.config.ts)、[查询函数](src/data/posts.ts) | 只加载 `src/content/posts/*/index.md`。按 `draft` 过滤，按日期倒序 |
-| 博客、目录和订阅 | [列表](src/pages/posts/index.astro)、[文章页](src/pages/posts/%5Bslug%5D.astro)、[文章卡片](src/components/PostList.astro)、[RSS](src/pages/rss.xml.ts) | 搜索匹配列表中的标题、摘要和标签。文章目录由 Markdown 标题生成 |
+| 博客、目录和订阅 | [分类表](src/data/blog.ts)、[列表](src/pages/posts/index.astro)、[文章页](src/pages/posts/%5Bslug%5D.astro)、[文章卡片](src/components/PostCards.astro)、[RSS](src/pages/rss.xml.ts) | 顶栏和归档共用分类，新增文章必须选一个已有主题并打标签。搜索匹配卡片信息，技术标签可单独筛选。文章目录由 Markdown 标题生成 |
 | 文章图片 | [本地原图](public/posts)、[WebP 预览路由](src/pages/posts/%5Bslug%5D/images/%5Bname%5D.webp.ts) | 保留原图及比例。Sharp 只为正文中明确引用的预览生成文件 |
 | 部署与回归 | [工作流](.github/workflows/deploy-site.yaml)、[测试](tests/site.test.mjs) | 运行顺序为安装、类型检查、构建、测试、上传、部署 |
 

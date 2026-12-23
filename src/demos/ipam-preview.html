@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>S017 子网规划结果</title>
+  __STYLES__
+</head>
+<body>
+  <h1>S017 子网规划结果</h1>
+  <p id="stats"></p>
+  <p id="preview-error" role="alert"></p>
+  <div class="results">
+    <table aria-label="子网分配">
+      <thead><tr><th scope="col">VLAN</th><th scope="col">规划子网</th><th scope="col">所需</th><th scope="col">可用</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <script>
+    addEventListener('error', event => {
+      document.querySelector('#preview-error').textContent = event.message || '代码无法运行，请检查语法。';
+    }, true);
+    addEventListener('load', () => parent.postMessage({ type:'ipam-preview-ready', run:'__RUN__' }, '*'));
+  </script>
+  <script type="module" src="__ENTRY__"></script>
+</body>
+</html>

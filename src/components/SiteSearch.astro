@@ -1,0 +1,36 @@
+---
+import { navigationTargets, site } from '../data/site';
+import { publishedPosts } from '../data/posts';
+import { blogCategories } from '../data/blog';
+import Icon from './Icon.astro';
+
+const items = [
+  ...site.navigation.map(({id, label, title}) => ({
+    href: navigationTargets[id], label, kind: '页面', keywords: [title], shortcut: true,
+  })),
+  ...site.experience.projects.map(({id, title, indexLabel, summary, stack}) => ({
+    href: '/#' + id, label: title, kind: '项目', keywords: [indexLabel ?? '', summary.replaceAll('**',''), ...(stack ?? [])], shortcut: false,
+  })),
+  ...(await publishedPosts()).map(({id, data}) => ({
+    href: '/posts/' + id + '/', label: data.title, kind: '文章',
+    keywords: [data.description, data.summary, blogCategories[data.category].label, ...data.tags], shortcut: false,
+  })),
+];
+---
+<div id="site-search" inert>
+  <form class="site-search-field" role="search" aria-label="站内搜索">
+    <Icon name="search"/>
+    <input id="search-query" type="search" aria-label="搜索文章、项目或页面" placeholder="搜索文章、项目或页面" autocomplete="off" enterkeyhint="search"/>
+    <button type="button" class="bar-icon" id="search-close" aria-label="关闭搜索"><Icon name="close"/></button>
+  </form>
+  <div class="site-search-panel liquid-glass">
+    <p class="site-search-caption" role="status" aria-live="polite" aria-atomic="true">快速访问</p>
+    <ul class="site-search-results" aria-label="搜索结果">
+      {items.map(({href, label, kind, keywords, shortcut}) =>
+        <li data-search-terms={[label, ...keywords].join(' ')} data-shortcut={shortcut ? '' : undefined} hidden={!shortcut}>
+          <a href={href}><span>{label}</span><small>{kind}</small><Icon name="arrow"/></a>
+        </li>
+      )}
+    </ul>
+  </div>
+</div>
