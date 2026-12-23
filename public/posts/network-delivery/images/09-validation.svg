@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="603" viewBox="0 0 1240 603"><title>从门店终端验证业务与隔离</title>
+<defs><marker id="arrow102d45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#102d45"/></marker></defs>
+<defs><marker id="arrow1859af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1859af"/></marker></defs>
+<defs><marker id="arrow00776e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00776e"/></marker></defs>
+<defs><marker id="arrowa75312" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a75312"/></marker></defs>
+<defs><marker id="arrow496479" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#496479"/></marker></defs>
+<defs><marker id="arrowd3e0ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d3e0ec"/></marker></defs>
+<rect x="0" y="0" width="1240" height="603" rx="0" fill="#f3f7fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="8" height="85" rx="0" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">从门店终端验证业务与隔离</text>
+<text x="1205" y="50" font-size="16" fill="#00776e" font-weight="700" font-family="Menlo,monospace" text-anchor="end" data-limit="490">09  /  ACCEPTANCE   /   S017</text>
+<line x1="36" x2="1204" y1="84" y2="84" stroke="#d3e0ec" stroke-width="2"  />
+<text x="38" y="133" font-size="19" fill="#496479" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">测试源</text>
+<text x="456" y="133" font-size="19" fill="#496479" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">检查路径</text>
+<text x="872" y="133" font-size="19" fill="#496479" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">判定证据</text>
+<rect x="36" y="157" width="330" height="82" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="201.0" y="194.0" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="316">POS 测试终端</text>
+<text x="201.0" y="221.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">VLAN 20</text>
+<line x1="366" x2="451" y1="198" y2="198" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="454" y="157" width="330" height="82" rx="9" fill="#eaf2ff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="619.0" y="194.0" font-size="21" fill="#1859af" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="316">解析业务域名</text>
+<text x="619.0" y="221.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">DNS → TLS → 测试服务</text>
+<line x1="784" x2="869" y1="198" y2="198" stroke="#00776e" stroke-width="2.4"  marker-end="url(#arrow00776e)"/>
+<rect x="872" y="157" width="332" height="82" rx="9" fill="#e0f6f1" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="1038.0" y="194.0" font-size="21" fill="#00776e" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">允许 · 沙箱交易通过</text>
+<text x="1038.0" y="221.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="320">返回预期业务码与请求 ID</text>
+<rect x="36" y="257" width="330" height="82" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="201.0" y="294.0" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="316">访客测试终端</text>
+<text x="201.0" y="321.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">VLAN 40</text>
+<line x1="366" x2="451" y1="298" y2="298" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="454" y="257" width="330" height="82" rx="9" fill="#eaf2ff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="619.0" y="294.0" font-size="21" fill="#1859af" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="316">内部测试目标</text>
+<text x="619.0" y="321.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">核对策略命中和拒绝日志</text>
+<line x1="784" x2="869" y1="298" y2="298" stroke="#a75312" stroke-width="2.4"  marker-end="url(#arrowa75312)"/>
+<rect x="872" y="257" width="332" height="82" rx="9" fill="#fff2dd" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="1038.0" y="294.0" font-size="21" fill="#a75312" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">拒绝 · 确认隔离</text>
+<text x="1038.0" y="321.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="320">同一目标在授权源可用</text>
+<rect x="36" y="357" width="330" height="82" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="201.0" y="394.0" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="316">授权测试终端</text>
+<text x="201.0" y="421.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">指定业务网段</text>
+<line x1="366" x2="451" y1="398" y2="398" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="454" y="357" width="330" height="82" rx="9" fill="#eaf2ff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="619.0" y="394.0" font-size="21" fill="#1859af" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="316">主链路切换演练</text>
+<text x="619.0" y="421.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">验证备链去回程和新会话</text>
+<line x1="784" x2="869" y1="398" y2="398" stroke="#00776e" stroke-width="2.4"  marker-end="url(#arrow00776e)"/>
+<rect x="872" y="357" width="332" height="82" rx="9" fill="#e0f6f1" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="1038.0" y="394.0" font-size="21" fill="#00776e" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">恢复 · 比对业务目标</text>
+<text x="1038.0" y="421.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="320">切换耗时、实际路径和回切</text>
+<rect x="36" y="457" width="330" height="82" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="201.0" y="494.0" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="316">监控采集端</text>
+<text x="201.0" y="521.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">Zabbix Proxy</text>
+<line x1="366" x2="451" y1="498" y2="498" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="454" y="457" width="330" height="82" rx="9" fill="#eaf2ff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="619.0" y="494.0" font-size="21" fill="#1859af" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="316">读取关键监控项</text>
+<text x="619.0" y="521.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">核对主机映射和有效时间戳</text>
+<line x1="784" x2="869" y1="498" y2="498" stroke="#00776e" stroke-width="2.4"  marker-end="url(#arrow00776e)"/>
+<rect x="872" y="457" width="332" height="82" rx="9" fill="#e0f6f1" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="1038.0" y="494.0" font-size="21" fill="#00776e" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="318">持续采集 · 数据新鲜</text>
+<text x="1038.0" y="521.0" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="320">关键指标的值和采集时间</text>
+</svg>

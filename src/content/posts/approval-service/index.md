@@ -37,9 +37,9 @@ tags: ["Redis", "Celery", "RabbitMQ"]
 用户在运维平台提交申请，飞书负责审批流转。监听服务收到状态变更后，筛选需要执行的事件，再通过 Celery 将任务交给 RabbitMQ。Worker 消费任务、调用网络系统、保存结果，最后由机器人向申请人反馈进度。
 
 <figure>
-  <a href="images/overview.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/overview.svg">
     <img src="images/overview.svg" alt="从飞书审批事件到网络操作执行的完整链路" width="1280" height="560" loading="lazy">
-  </a>
+  </button>
   <figcaption>从飞书审批事件到网络操作执行的完整链路</figcaption>
 </figure>
 
@@ -60,18 +60,18 @@ tags: ["Redis", "Celery", "RabbitMQ"]
 以“或签”节点为例。只要一名审批人通过，其他人的待办就会结束。监听服务可能先后收到一条 `APPROVED` 和多条 `DONE`。对这个节点而言，只有通过事件应触发后续操作。把每条状态变更都转换成任务，就会重复执行。
 
 <figure>
-  <a href="images/approval-states.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/approval-states.svg">
     <img src="images/approval-states.svg" alt="或签节点中一名审批人通过后，该任务变为 APPROVED，其余任务变为 DONE，下一节点任务变为 PENDING" width="1200" height="780" loading="lazy">
-  </a>
+  </button>
   <figcaption>或签节点通过后，其他审批任务转为 DONE</figcaption>
 </figure>
 
 同一条事件也可能被重复推送。项目当时参考的飞书文档给出了约 **7.5 小时**的重试窗口。即便两次回调相隔数小时，服务仍要识别它们是否对应同一次操作。
 
 <figure>
-  <a href="images/event-retries.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/event-retries.svg">
     <img src="images/event-retries.svg" alt="审批事件推送要求 3 秒内返回 200，并按 15 秒、5 分钟、1 小时、6 小时间隔最多重试 4 次，窗口约 7.5 小时" width="1200" height="640" loading="lazy">
-  </a>
+  </button>
   <figcaption>事件推送周期与重试规则（依据飞书开放平台公开文档重绘）</figcaption>
 </figure>
 
@@ -80,34 +80,34 @@ tags: ["Redis", "Celery", "RabbitMQ"]
 Celery 负责创建任务，RabbitMQ 暂存并分发消息，多个 Celery Worker 按各自的处理能力取出任务。队列可以吸收突发流量，避免所有请求同时打到网络系统。
 
 <figure>
-  <a href="images/async-request.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/async-request.png">
     <picture>
       <source type="image/webp" srcset="images/async-request.png.720.webp 720w, images/async-request.png.1440.webp 1440w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/async-request.png" alt="服务端先投递消息，消费者再异步处理" width="1992" height="368" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>服务端先投递消息，消费者再异步处理</figcaption>
 </figure>
 
 <figure>
-  <a href="images/peak-traffic.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/peak-traffic.png">
     <picture>
       <source type="image/webp" srcset="images/peak-traffic.png.720.webp 720w, images/peak-traffic.png.1440.webp 1440w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/peak-traffic.png" alt="消息队列缓冲请求高峰前后的业务负载对比" width="4340" height="2392" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>消息队列缓冲请求高峰前后的业务负载对比</figcaption>
 </figure>
 
 RabbitMQ 根据路由键和绑定关系把消息送到相应队列。排查时需要区分**队列积压**和**重复投递**。积压会拉长等待时间。如果消费者已执行操作，但在确认消息之前中断，消息就可能再次交给消费者。
 
 <figure>
-  <a href="images/rabbitmq-routing.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/rabbitmq-routing.png">
     <picture>
       <source type="image/webp" srcset="images/rabbitmq-routing.png.720.webp 720w, images/rabbitmq-routing.png.1440.webp 759w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/rabbitmq-routing.png" alt="RabbitMQ 交换机、绑定关系、队列与消费者" width="759" height="522" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>RabbitMQ 交换机、绑定关系、队列与消费者</figcaption>
 </figure>
 
@@ -122,9 +122,9 @@ RabbitMQ 根据路由键和绑定关系把消息送到相应队列。排查时�
 Worker 在调用网络系统前，还要检查这项操作是否已经完成。这里关注的是**审批实例和业务动作**。同一实例可能包含多项合法操作，只按实例编号去重会误伤后续任务。
 
 <figure>
-  <a href="images/approval-architecture.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/approval-architecture.svg">
     <img src="images/approval-architecture.svg" alt="重构后的审批服务在监听端用短期键过滤重复事件，在消费端用业务完成记录检查重复执行" width="1200" height="600" loading="lazy">
-  </a>
+  </button>
   <figcaption>重构后的审批服务在监听端和消费端分别检查重复事件与业务执行记录</figcaption>
 </figure>
 
@@ -156,34 +156,34 @@ Worker 在调用网络系统前，还要检查这项操作是否已经完成。�
 <summary>查看幂等的数学表达与请求示意图</summary>
 
 <figure>
-  <a href="images/idempotence.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/idempotence.png">
     <picture>
       <source type="image/webp" srcset="images/idempotence.png.720.webp 430w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/idempotence.png" alt="对同一个结果再次应用函数，结果保持不变" width="430" height="295" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>对同一个结果再次应用函数，结果保持不变</figcaption>
 </figure>
 
 <figure>
-  <a href="images/repeated-requests.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/repeated-requests.png">
     <picture>
       <source type="image/webp" srcset="images/repeated-requests.png.720.webp 720w, images/repeated-requests.png.1440.webp 1050w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/repeated-requests.png" alt="客户端重复发起请求，服务端保持资源的最终状态一致" width="1050" height="571" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>客户端重复发起请求，服务端保持资源的最终状态一致</figcaption>
 </figure>
 
 </details>
 
 <figure>
-  <a href="images/deduplication-layers.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/deduplication-layers.png">
     <picture>
       <source type="image/webp" srcset="images/deduplication-layers.png.720.webp 720w, images/deduplication-layers.png.1440.webp 1048w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/deduplication-layers.png" alt="从客户端、服务端到数据写入层逐步控制重复操作" width="1048" height="205" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>从客户端、服务端到数据写入层逐步控制重复操作</figcaption>
 </figure>
 
@@ -192,12 +192,12 @@ Worker 在调用网络系统前，还要检查这项操作是否已经完成。�
 提交后立即禁用按钮，成功后跳转到结果页，可以减少连点以及刷新页面造成的重复提交。网络重试和服务间回调仍需由服务端处理。
 
 <figure>
-  <a href="images/submit-once.gif" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/submit-once.gif">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="images/submit-once.gif.720.webp">
       <img src="images/submit-once.gif" alt="提交按钮点击后置灰，避免连续触发" width="364" height="338" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>提交按钮点击后置灰，避免连续触发</figcaption>
 </figure>
 
@@ -206,24 +206,24 @@ Worker 在调用网络系统前，还要检查这项操作是否已经完成。�
 **服务端签发令牌。** 客户端先申请令牌，再携带令牌提交业务请求。服务端需要原子地校验并消费令牌，避免两个请求同时通过检查。
 
 <figure>
-  <a href="images/server-token.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/server-token.png">
     <picture>
       <source type="image/webp" srcset="images/server-token.png.720.webp 720w, images/server-token.png.1440.webp 1052w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/server-token.png" alt="两次请求完成令牌申请与业务提交" width="1052" height="716" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>两次请求完成令牌申请与业务提交</figcaption>
 </figure>
 
 **客户端生成标识。** 客户端在首次提交之前生成唯一标识，重试时沿用同一个值。服务端尝试将它写入 Redis，以写入结果判断是否首次收到请求。
 
 <figure>
-  <a href="images/client-token.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/client-token.png">
     <picture>
       <source type="image/webp" srcset="images/client-token.png.720.webp 720w, images/client-token.png.1440.webp 983w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/client-token.png" alt="客户端携带请求标识，服务端用一次条件写入判断是否重复" width="983" height="631" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>客户端携带请求标识，服务端用一次条件写入判断是否重复</figcaption>
 </figure>
 
@@ -232,9 +232,9 @@ Worker 在调用网络系统前，还要检查这项操作是否已经完成。�
 可以按消息 ID 查询消费记录，也可以按业务键查询执行结果。前者适合识别同一消息的重投，后者还能识别不同消息对应同一业务操作的情况。
 
 <figure>
-  <a href="images/message-check.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/message-check.svg">
     <img src="images/message-check.svg" alt="消费者收到消息后检查 Redis 中是否存在该 message id，再决定是否消费" width="960" height="540" loading="lazy">
-  </a>
+  </button>
   <figcaption>消费者根据消息标识查询 Redis 中的处理记录</figcaption>
 </figure>
 
@@ -246,12 +246,12 @@ def has_completed(redis_client, request_key):
 ```
 
 <figure>
-  <a href="images/key-existence.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/key-existence.png">
     <picture>
       <source type="image/webp" srcset="images/key-existence.png.720.webp 680w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/key-existence.png" alt="Redis 中存在键与不存在键时的判断分支" width="680" height="590" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>Redis 中存在键与不存在键时的判断分支</figcaption>
 </figure>
 
@@ -262,12 +262,12 @@ def has_completed(redis_client, request_key):
 **悲观锁**先锁定需要更新的记录。下面用只剩一件商品的库存说明两个并发事务如何协调。事务 A 锁定库存行后，事务 B 对同一行的加锁读取需要等待。A 提交后，B 读到库存为零，不能继续扣减。
 
 <figure>
-  <a href="images/row-lock.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/row-lock.png">
     <picture>
       <source type="image/webp" srcset="images/row-lock.png.720.webp 720w, images/row-lock.png.1440.webp 742w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/row-lock.png" alt="两个事务竞争同一条库存记录的行锁" width="742" height="590" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>两个事务竞争同一条库存记录的行锁</figcaption>
 </figure>
 
@@ -282,22 +282,22 @@ COMMIT;
 <summary>查看锁的获取、等待与释放过程</summary>
 
 <figure>
-  <a href="images/lock-sequence.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/lock-sequence.png">
     <picture>
       <source type="image/webp" srcset="images/lock-sequence.png.720.webp 720w, images/lock-sequence.png.1440.webp 1073w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/lock-sequence.png" alt="持锁事务修改共享资源，释放后等待者继续执行" width="1073" height="322" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>持锁事务修改共享资源，释放后等待者继续执行</figcaption>
 </figure>
 
 <figure>
-  <a href="images/lock-contention.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/lock-contention.png">
     <picture>
       <source type="image/webp" srcset="images/lock-contention.png.720.webp 423w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/lock-contention.png" alt="多个事务竞争同一资源时的访问顺序" width="423" height="338" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>多个事务竞争同一资源时的访问顺序</figcaption>
 </figure>
 
@@ -306,12 +306,12 @@ COMMIT;
 **乐观锁**在写入时核对版本号。两个事务都读取到库存为 1、版本为 0，先更新的事务将版本改为 1。后续事务仍使用旧版本作为条件，更新行数为 0，需要重新读取并判断。
 
 <figure>
-  <a href="images/version-check.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/version-check.png">
     <picture>
       <source type="image/webp" srcset="images/version-check.png.720.webp 720w, images/version-check.png.1440.webp 1306w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/version-check.png" alt="版本检查识别两个并发写入之间的冲突" width="1306" height="561" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>版本检查识别两个并发写入之间的冲突</figcaption>
 </figure>
 
@@ -322,12 +322,12 @@ WHERE id = 2 AND version = 0 AND num > 0;
 ```
 
 <figure>
-  <a href="images/stock-version.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/stock-version.png">
     <picture>
       <source type="image/webp" srcset="images/stock-version.png.720.webp 720w, images/stock-version.png.1440.webp 1440w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/stock-version.png" alt="第一次更新改变版本号，第二次更新不再匹配原条件" width="1600" height="651" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>第一次更新改变版本号，第二次更新不再匹配原条件</figcaption>
 </figure>
 
@@ -353,12 +353,12 @@ WHERE id = 2 AND version = 0 AND num > 0;
 ```
 
 <figure>
-  <a href="images/client-token.png" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/client-token.png">
     <picture>
       <source type="image/webp" srcset="images/client-token.png.720.webp 720w, images/client-token.png.1440.webp 983w" sizes="(max-width: 960px) 90vw, 740px">
       <img src="images/client-token.png" alt="多个请求使用同一标识时，只有首次条件写入成功" width="983" height="631" loading="lazy">
     </picture>
-  </a>
+  </button>
   <figcaption>多个请求使用同一标识时，只有首次条件写入成功</figcaption>
 </figure>
 

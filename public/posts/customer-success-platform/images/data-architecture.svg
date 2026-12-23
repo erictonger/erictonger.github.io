@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 549" width="1200" height="549" role="img" aria-labelledby="title description">
+<title id="title">应用与数据的连接方式</title><desc id="description">设计示例｜交互、应用接口、同步和持久化分工</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#647795"/></marker></defs>
+<rect width="1200" height="549" rx="24" fill="#F5F8FD"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="48" y="50" font-size="16" fill="#355B95" font-weight="700" text-anchor="start">平台设计  /  图 07</text>
+<text x="48" y="95" font-size="34" fill="#142544" font-weight="700" text-anchor="start">应用与数据的连接方式</text>
+<text x="48" y="129" font-size="18" fill="#263A56" font-weight="400" text-anchor="start">设计示例｜交互、应用接口、同步和持久化分工</text>
+<path d="M332 237 L455 237" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M740 237 L863 237" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M332 407 L455 407" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M740 407 H1008 V294" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 355 L600 294" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="52" y="184" width="280" height="106" rx="15" fill="#EAF1FF" stroke="#2459AC" stroke-width="1.4"/>
+<text x="192.0" y="220" font-size="22" fill="#172C50" font-weight="700" text-anchor="middle">业务人员</text>
+<text x="192.0" y="249" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">记录目标与任务</text>
+<text x="192.0" y="272" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">查看与下载报告</text>
+<rect x="460" y="184" width="280" height="106" rx="15" fill="#E8F5EF" stroke="#187254" stroke-width="1.4"/>
+<text x="600.0" y="220" font-size="22" fill="#223B33" font-weight="700" text-anchor="middle">应用服务</text>
+<text x="600.0" y="249" font-size="16" fill="#223B33" font-weight="400" text-anchor="middle">校验业务规则</text>
+<text x="600.0" y="272" font-size="16" fill="#223B33" font-weight="400" text-anchor="middle">服务报告任务调度</text>
+<rect x="868" y="184" width="280" height="106" rx="15" fill="#FFF2DF" stroke="#95581A" stroke-width="1.4"/>
+<text x="1008.0" y="220" font-size="22" fill="#4D321C" font-weight="700" text-anchor="middle">关系数据库</text>
+<text x="1008.0" y="249" font-size="16" fill="#4D321C" font-weight="400" text-anchor="middle">业务记录与证据</text>
+<text x="1008.0" y="272" font-size="16" fill="#4D321C" font-weight="400" text-anchor="middle">报告任务与版本</text>
+<rect x="52" y="355" width="280" height="106" rx="15" fill="#F3ECFB" stroke="#7542A3" stroke-width="1.4"/>
+<text x="192.0" y="391" font-size="22" fill="#41295A" font-weight="700" text-anchor="middle">外部数据源</text>
+<text x="192.0" y="420" font-size="16" fill="#41295A" font-weight="400" text-anchor="middle">客户、项目、问卷资料</text>
+<text x="192.0" y="443" font-size="16" fill="#41295A" font-weight="400" text-anchor="middle">服务记录与沟通证据</text>
+<rect x="460" y="355" width="280" height="106" rx="15" fill="#EAF1FF" stroke="#2459AC" stroke-width="1.4"/>
+<text x="600.0" y="391" font-size="22" fill="#172C50" font-weight="700" text-anchor="middle">独立同步与报告取数</text>
+<text x="600.0" y="420" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">核对范围与来源</text>
+<text x="600.0" y="443" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">按客户及周期留存快照</text>
+<path d="M48 483H1152" stroke="#CFDAEB"/>
+<text x="48" y="517" font-size="16" fill="#415575" font-weight="400" text-anchor="start">按业务用途区分同步、留存与使用范围。</text>
+</g></svg>

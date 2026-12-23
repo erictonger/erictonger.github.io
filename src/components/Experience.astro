@@ -2,18 +2,11 @@
 import { site } from '../data/site';
 import Emphasis from './Emphasis.astro';
 import Heading from './Heading.astro';
-
 const { description, projects } = site.experience;
 ---
 <section id="projects">
   <Heading id="projects"/>
   <p class="experience-description" id="experience">{description}</p>
-  <div class="experience-grid">
-    <nav class="experience-index liquid-glass" data-glass aria-label="项目成果目录" lang="en">
-      {projects.filter(project => project.indexLabel).map(({id,indexLabel}) =>
-        <a href={'#'+id}>{indexLabel}</a>
-      )}
-    </nav>
     <div class="timeline">
       {projects.map(({id,period,role,title,summary,stack,highlights}) =>
       <article id={id} tabindex="-1">
@@ -31,5 +24,4 @@ const { description, projects } = site.experience;
       </article>
       )}
     </div>
-  </div>
 </section>

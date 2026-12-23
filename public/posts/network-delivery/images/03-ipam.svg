@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="617" viewBox="0 0 1240 617"><title>从容量预测到可分配子网</title>
+<defs><marker id="arrow102d45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#102d45"/></marker></defs>
+<defs><marker id="arrow1859af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1859af"/></marker></defs>
+<defs><marker id="arrow00776e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00776e"/></marker></defs>
+<defs><marker id="arrowa75312" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a75312"/></marker></defs>
+<defs><marker id="arrow496479" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#496479"/></marker></defs>
+<defs><marker id="arrowd3e0ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d3e0ec"/></marker></defs>
+<rect x="0" y="0" width="1240" height="617" rx="0" fill="#f3f7fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="8" height="85" rx="0" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">从容量预测到可分配子网</text>
+<text x="1205" y="50" font-size="16" fill="#00776e" font-weight="700" font-family="Menlo,monospace" text-anchor="end" data-limit="490">03  /  IPAM   /   10.64.32.0/21</text>
+<line x1="36" x2="1204" y1="84" y2="84" stroke="#d3e0ec" stroke-width="2"  />
+<rect x="36" y="114" width="268" height="85" rx="9" fill="#e0f6f1" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="170.0" y="152.5" font-size="21" fill="#00776e" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="254">估算峰值</text>
+<text x="170.0" y="179.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="256">清单 + 历史租约</text>
+<line x1="305" x2="333" y1="157" y2="157" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="336" y="114" width="268" height="85" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="470.0" y="152.5" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="254">计算容量</text>
+<text x="470.0" y="179.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="256">增长余量 + 网关</text>
+<line x1="605" x2="633" y1="157" y2="157" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="636" y="114" width="268" height="85" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="770.0" y="152.5" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="254">VLSM 划分</text>
+<text x="770.0" y="179.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="256">按块大小降序</text>
+<line x1="905" x2="933" y1="157" y2="157" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<rect x="936" y="114" width="268" height="85" rx="9" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="1070.0" y="152.5" font-size="21" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="254">事务预留</text>
+<text x="1070.0" y="179.5" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="256">防重叠 + 重读</text>
+<text x="36" y="254" font-size="22" fill="#102d45" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">S017 站点地址块</text>
+<text x="1204" y="254" font-size="18" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="end" data-limit="1200">按地址数量等比例绘制   ·   每小格 128 个地址</text>
+<rect x="36" y="279" width="289" height="66" rx="5" fill="#1859af" stroke="none" stroke-width="1.5"/>
+<text x="181.0" y="319" font-size="18" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="287">访客 /23</text>
+<rect x="328" y="279" width="143" height="66" rx="5" fill="#3173c5" stroke="none" stroke-width="1.5"/>
+<text x="400.0" y="319" font-size="18" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="141">办公 /24</text>
+<rect x="474" y="279" width="143" height="66" rx="5" fill="#5184b7" stroke="none" stroke-width="1.5"/>
+<text x="546.0" y="319" font-size="18" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="141">视频 /24</text>
+<rect x="620" y="279" width="70" height="66" rx="5" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="655.5" y="319" font-size="18" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="68">管理</text>
+<rect x="693" y="279" width="70" height="66" rx="5" fill="#098c82" stroke="none" stroke-width="1.5"/>
+<text x="728.5" y="319" font-size="18" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="68">收银</text>
+<rect x="766" y="279" width="70" height="66" rx="5" fill="#277a6b" stroke="none" stroke-width="1.5"/>
+<text x="801.5" y="319" font-size="18" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="68">IoT</text>
+<rect x="839" y="279" width="362" height="66" rx="5" fill="#dae4ef" stroke="none" stroke-width="1.5"/>
+<text x="1020.5" y="319" font-size="18" fill="#496479" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="360">未划分 · 640</text>
+<line x1="109" x2="109" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="182" x2="182" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="255" x2="255" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="328" x2="328" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="401" x2="401" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="474" x2="474" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="547" x2="547" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="620" x2="620" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="693" x2="693" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="766" x2="766" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="839" x2="839" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="912" x2="912" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="985" x2="985" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="1058" x2="1058" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="1131" x2="1131" y1="279" y2="345" stroke="#ffffff55" stroke-width="1"  />
+<line x1="36" x2="36" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<line x1="109" x2="109" y1="351" y2="359" stroke="#496479" stroke-width="1.5"  />
+<line x1="182" x2="182" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<line x1="255" x2="255" y1="351" y2="359" stroke="#496479" stroke-width="1.5"  />
+<line x1="328" x2="328" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<line x1="401" x2="401" y1="351" y2="359" stroke="#496479" stroke-width="1.5"  />
+<line x1="474" x2="474" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<line x1="547" x2="547" y1="351" y2="359" stroke="#496479" stroke-width="1.5"  />
+<line x1="620" x2="620" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<line x1="693" x2="693" y1="351" y2="359" stroke="#496479" stroke-width="1.5"  />
+<line x1="766" x2="766" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<line x1="839" x2="839" y1="351" y2="359" stroke="#496479" stroke-width="1.5"  />
+<line x1="912" x2="912" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<line x1="985" x2="985" y1="351" y2="359" stroke="#496479" stroke-width="1.5"  />
+<line x1="1058" x2="1058" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<line x1="1131" x2="1131" y1="351" y2="359" stroke="#496479" stroke-width="1.5"  />
+<line x1="1204" x2="1204" y1="351" y2="365" stroke="#496479" stroke-width="1.5"  />
+<text x="36" y="389" font-size="17" fill="#496479" font-weight="500" font-family="Menlo,monospace" text-anchor="start" data-limit="1200">.32.0</text>
+<text x="182" y="389" font-size="17" fill="#496479" font-weight="500" font-family="Menlo,monospace" text-anchor="start" data-limit="1200">.33.0</text>
+<text x="328" y="389" font-size="17" fill="#496479" font-weight="500" font-family="Menlo,monospace" text-anchor="start" data-limit="1200">.34.0</text>
+<text x="474" y="389" font-size="17" fill="#496479" font-weight="500" font-family="Menlo,monospace" text-anchor="start" data-limit="1200">.35.0</text>
+<text x="620" y="389" font-size="17" fill="#496479" font-weight="500" font-family="Menlo,monospace" text-anchor="start" data-limit="1200">.36.0</text>
+<text x="766" y="389" font-size="17" fill="#496479" font-weight="500" font-family="Menlo,monospace" text-anchor="start" data-limit="1200">.37.0</text>
+<text x="912" y="389" font-size="17" fill="#496479" font-weight="500" font-family="Menlo,monospace" text-anchor="start" data-limit="1200">.38.0</text>
+<text x="1058" y="389" font-size="17" fill="#496479" font-weight="500" font-family="Menlo,monospace" text-anchor="start" data-limit="1200">.39.0</text>
+<rect x="36" y="416" width="280" height="94" rx="10" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="54" y="457" font-size="28" fill="#1859af" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">2,048</text>
+<text x="54" y="489" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">站点总地址数</text>
+<rect x="332" y="416" width="280" height="94" rx="10" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="350" y="457" font-size="28" fill="#1859af" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">1,408</text>
+<text x="350" y="489" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">已划分地址数</text>
+<rect x="628" y="416" width="280" height="94" rx="10" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="646" y="457" font-size="28" fill="#1859af" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">640</text>
+<text x="646" y="489" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">未划分地址数</text>
+<rect x="924" y="416" width="280" height="94" rx="10" fill="#fff" stroke="#d3e0ec" stroke-width="1.5"/>
+<text x="942" y="457" font-size="28" fill="#1859af" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">31.25%</text>
+<text x="942" y="489" font-size="17" fill="#496479" font-weight="500" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">未划分比例</text>
+<rect x="36" y="536" width="1168" height="50" rx="6" fill="#e0f6f1" stroke="none" stroke-width="1.5"/>
+<text x="54" y="568" font-size="19" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1130">模型只建议峰值。分配器按规则计算前缀，IPAM 核验权属、冲突和剩余空间后提交。</text>
+</svg>

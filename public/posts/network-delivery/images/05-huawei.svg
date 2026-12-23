@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="858" viewBox="0 0 1240 858"><title>华为  /  AR 开局与下游设备注册</title>
+<defs><marker id="arrow102d45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#102d45"/></marker></defs>
+<defs><marker id="arrow1859af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1859af"/></marker></defs>
+<defs><marker id="arrow00776e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00776e"/></marker></defs>
+<defs><marker id="arrowa75312" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a75312"/></marker></defs>
+<defs><marker id="arrow496479" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#496479"/></marker></defs>
+<defs><marker id="arrowd3e0ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d3e0ec"/></marker></defs>
+<rect x="0" y="0" width="1240" height="858" rx="0" fill="#f3f7fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="8" height="85" rx="0" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">华为  /  AR 开局与下游设备注册</text>
+<text x="1205" y="50" font-size="16" fill="#00776e" font-weight="700" font-family="Menlo,monospace" text-anchor="end" data-limit="490">05  /  iMASTER NCE-CAMPUS   /   DHCP</text>
+<line x1="36" x2="1204" y1="84" y2="84" stroke="#d3e0ec" stroke-width="2"  />
+<rect x="36" y="108" width="236" height="57" rx="9" fill="#102d45" stroke="#102d45" stroke-width="1.5"/>
+<text x="154.0" y="143.5" font-size="19" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="222">NCE-Campus</text>
+<line x1="154" x2="154" y1="165" y2="755" stroke="#a1b7cd" stroke-width="2" stroke-dasharray="6 6" />
+<rect x="346" y="108" width="236" height="57" rx="9" fill="#102d45" stroke="#102d45" stroke-width="1.5"/>
+<text x="464.0" y="143.5" font-size="19" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="222">可控 DHCP 服务</text>
+<line x1="464" x2="464" y1="165" y2="755" stroke="#a1b7cd" stroke-width="2" stroke-dasharray="6 6" />
+<rect x="658" y="108" width="236" height="57" rx="9" fill="#102d45" stroke="#102d45" stroke-width="1.5"/>
+<text x="776.0" y="143.5" font-size="19" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="222">分支 AR</text>
+<line x1="776" x2="776" y1="165" y2="755" stroke="#a1b7cd" stroke-width="2" stroke-dasharray="6 6" />
+<rect x="968" y="108" width="236" height="57" rx="9" fill="#102d45" stroke="#102d45" stroke-width="1.5"/>
+<text x="1086.0" y="143.5" font-size="19" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="222">交换机 / AP</text>
+<line x1="1086" x2="1086" y1="165" y2="755" stroke="#a1b7cd" stroke-width="2" stroke-dasharray="6 6" />
+<rect x="36" y="188" width="1168" height="44" rx="5" fill="#fff2dd" stroke="none" stroke-width="1.5"/>
+<text x="620" y="217" font-size="19" fill="#a75312" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">准备站点、设备清单与模板，预置上游 DHCP 选项，确认控制器南向地址可达</text>
+<line x1="776" x2="464" y1="287" y2="287" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="776" cy="287" r="4.5" fill="#1859af"/>
+<text x="620.0" y="275" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="307">请求 WAN 地址与引导参数</text>
+<line x1="464" x2="776" y1="352" y2="352" stroke="#00776e" stroke-width="2.4" stroke-dasharray="6 6" marker-end="url(#arrow00776e)"/>
+<circle cx="464" cy="352" r="4.5" fill="#00776e"/>
+<text x="620.0" y="340" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="307">地址及控制器发现信息</text>
+<line x1="776" x2="154" y1="417" y2="417" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="776" cy="417" r="4.5" fill="#1859af"/>
+<text x="465.0" y="405" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="617">连接控制器并完成注册认证</text>
+<line x1="154" x2="776" y1="482" y2="482" stroke="#00776e" stroke-width="2.4" stroke-dasharray="6 6" marker-end="url(#arrow00776e)"/>
+<circle cx="154" cy="482" r="4.5" fill="#00776e"/>
+<text x="465.0" y="470" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="617">下发出口配置和 LAN 侧 DHCP 参数</text>
+<line x1="1086" x2="776" y1="547" y2="547" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="1086" cy="547" r="4.5" fill="#1859af"/>
+<text x="931.0" y="535" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="305">从引导网络发起 DHCP 请求</text>
+<line x1="776" x2="1086" y1="612" y2="612" stroke="#00776e" stroke-width="2.4" stroke-dasharray="6 6" marker-end="url(#arrow00776e)"/>
+<circle cx="776" cy="612" r="4.5" fill="#00776e"/>
+<text x="931.0" y="600" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="305">管理地址及控制器发现信息</text>
+<line x1="1086" x2="154" y1="677" y2="677" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="1086" cy="677" r="4.5" fill="#1859af"/>
+<text x="620.0" y="665" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="927">各设备向控制器注册，核验站点及设备身份</text>
+<line x1="154" x2="1086" y1="742" y2="742" stroke="#00776e" stroke-width="2.4" stroke-dasharray="6 6" marker-end="url(#arrow00776e)"/>
+<circle cx="154" cy="742" r="4.5" fill="#00776e"/>
+<text x="620.0" y="730" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="927">按角色下发配置并核对上线结果</text>
+<rect x="36" y="783" width="1168" height="50" rx="6" fill="#e0f6f1" stroke="none" stroke-width="1.5"/>
+<text x="54" y="815" font-size="19" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1130">示例选用可控 DHCP。交换机 Option 148 的字段及 AP 的接入方式需分别核对。</text>
+</svg>

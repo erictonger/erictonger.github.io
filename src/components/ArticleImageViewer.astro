@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="article-image-viewer" class="article-image-viewer" aria-label="图片预览">
+  <button type="button" class="article-image-close" aria-label="关闭图片预览" autofocus><Icon name="close"/></button>
+  <div class="article-image-content"></div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#article-image-viewer');
+  const prose = document.querySelector<HTMLElement>('.reading .prose');
+  const content = viewer?.querySelector<HTMLElement>('.article-image-content');
+  if (viewer && prose && content) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let trigger: HTMLButtonElement | undefined;
+    for (const image of prose.querySelectorAll('img')) {
+      if (image.closest('button,a')) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'article-image-trigger';
+      button.setAttribute('aria-haspopup','dialog');
+      const preview = image.closest('picture') ?? image;
+      preview.before(button);
+      button.append(preview);
+    }
+    prose.addEventListener('click', event => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button.article-image-trigger');
+      const image = button?.querySelector('img');
+      if (!button || !image || viewer.open) return;
+      const still = reduceMotion.matches
+        ? button.querySelector<HTMLSourceElement>('source[media="(prefers-reduced-motion: reduce)"]')
+        : null;
+      const preview = new Image();
+      preview.alt = image.alt;
+      preview.src = still?.srcset || button.dataset.original || image.currentSrc || image.src;
+      content.replaceChildren(preview);
+      trigger = button;
+      viewer.showModal();
+    });
+    viewer.querySelector('button')?.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer || event.target === content) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      content.replaceChildren();
+      trigger?.focus({preventScroll:true});
+      trigger = undefined;
+    });
+  }
+</script>

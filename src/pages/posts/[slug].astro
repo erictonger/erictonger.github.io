@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { site } from '../../data/site';
 import { postDate, publishedPosts } from '../../data/posts';
 import Layout from '../../layouts/Layout.astro';
+import ArticleImageViewer from '../../components/ArticleImageViewer.astro';
 import '../../styles/article.css';
 
 export async function getStaticPaths() {
@@ -35,6 +36,7 @@ const { title, date, description, summary, tags } = post.data;
       {headings.map(h => <a class:list={{nested:h.depth > 2}} href={'#'+h.slug}>{h.text}</a>)}
     </aside>}
   </div>
+  <ArticleImageViewer/>
 </Layout>
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>('aside.contents a')];

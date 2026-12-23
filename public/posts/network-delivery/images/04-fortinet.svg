@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="858" viewBox="0 0 1240 858"><title>飞塔  /  云端发现与自动关联</title>
+<defs><marker id="arrow102d45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#102d45"/></marker></defs>
+<defs><marker id="arrow1859af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1859af"/></marker></defs>
+<defs><marker id="arrow00776e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00776e"/></marker></defs>
+<defs><marker id="arrowa75312" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a75312"/></marker></defs>
+<defs><marker id="arrow496479" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#496479"/></marker></defs>
+<defs><marker id="arrowd3e0ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d3e0ec"/></marker></defs>
+<rect x="0" y="0" width="1240" height="858" rx="0" fill="#f3f7fb" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="8" height="85" rx="0" fill="#00776e" stroke="none" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1200">飞塔  /  云端发现与自动关联</text>
+<text x="1205" y="50" font-size="16" fill="#00776e" font-weight="700" font-family="Menlo,monospace" text-anchor="end" data-limit="490">04  /  FORTICLOUD  +  FORTIMANAGER</text>
+<line x1="36" x2="1204" y1="84" y2="84" stroke="#d3e0ec" stroke-width="2"  />
+<rect x="36" y="108" width="236" height="57" rx="9" fill="#102d45" stroke="#102d45" stroke-width="1.5"/>
+<text x="154.0" y="143.5" font-size="19" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="222">交付平台</text>
+<line x1="154" x2="154" y1="165" y2="755" stroke="#a1b7cd" stroke-width="2" stroke-dasharray="6 6" />
+<rect x="346" y="108" width="236" height="57" rx="9" fill="#102d45" stroke="#102d45" stroke-width="1.5"/>
+<text x="464.0" y="143.5" font-size="19" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="222">FortiManager</text>
+<line x1="464" x2="464" y1="165" y2="755" stroke="#a1b7cd" stroke-width="2" stroke-dasharray="6 6" />
+<rect x="658" y="108" width="236" height="57" rx="9" fill="#102d45" stroke="#102d45" stroke-width="1.5"/>
+<text x="776.0" y="143.5" font-size="19" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="222">FortiCloud</text>
+<line x1="776" x2="776" y1="165" y2="755" stroke="#a1b7cd" stroke-width="2" stroke-dasharray="6 6" />
+<rect x="968" y="108" width="236" height="57" rx="9" fill="#102d45" stroke="#102d45" stroke-width="1.5"/>
+<text x="1086.0" y="143.5" font-size="19" fill="#fff" font-weight="650" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="222">FortiGate</text>
+<line x1="1086" x2="1086" y1="165" y2="755" stroke="#a1b7cd" stroke-width="2" stroke-dasharray="6 6" />
+<line x1="154" x2="464" y1="222" y2="222" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="154" cy="222" r="4.5" fill="#1859af"/>
+<text x="309.0" y="210" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="305">预建 Model Device，关联策略</text>
+<line x1="154" x2="776" y1="287" y2="287" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="154" cy="287" r="4.5" fill="#1859af"/>
+<text x="465.0" y="275" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="617">按批准清单登记设备并关联管理器</text>
+<rect x="36" y="318" width="1168" height="44" rx="5" fill="#fff2dd" stroke="none" stroke-width="1.5"/>
+<text x="620" y="347" font-size="19" fill="#a75312" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="1200">现场上电  ·  出厂 WAN 口通过 DHCP 联网，DNS 与管理路径可用</text>
+<line x1="1086" x2="776" y1="417" y2="417" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="1086" cy="417" r="4.5" fill="#1859af"/>
+<text x="931.0" y="405" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="305">按出厂引导流程联系云端</text>
+<line x1="776" x2="1086" y1="482" y2="482" stroke="#00776e" stroke-width="2.4" stroke-dasharray="6 6" marker-end="url(#arrow00776e)"/>
+<circle cx="776" cy="482" r="4.5" fill="#00776e"/>
+<text x="931.0" y="470" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="305">返回 FortiManager 地址</text>
+<line x1="1086" x2="464" y1="547" y2="547" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="1086" cy="547" r="4.5" fill="#1859af"/>
+<text x="775.0" y="535" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="617">建立安全管理连接，验证设备身份</text>
+<line x1="464" x2="1086" y1="612" y2="612" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="464" cy="612" r="4.5" fill="#1859af"/>
+<text x="775.0" y="600" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="617">Auto-Link 匹配成功，安装配置和策略</text>
+<line x1="154" x2="464" y1="677" y2="677" stroke="#1859af" stroke-width="2.4"  marker-end="url(#arrow1859af)"/>
+<circle cx="154" cy="677" r="4.5" fill="#1859af"/>
+<text x="309.0" y="665" font-size="18" fill="#1859af" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="305">查询设备与安装任务</text>
+<line x1="464" x2="154" y1="742" y2="742" stroke="#00776e" stroke-width="2.4" stroke-dasharray="6 6" marker-end="url(#arrow00776e)"/>
+<circle cx="464" cy="742" r="4.5" fill="#00776e"/>
+<text x="309.0" y="730" font-size="18" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" data-limit="305">返回状态与配置版本</text>
+<rect x="36" y="783" width="1168" height="50" rx="6" fill="#e0f6f1" stroke="none" stroke-width="1.5"/>
+<text x="54" y="815" font-size="19" fill="#00776e" font-weight="600" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="start" data-limit="1130">自动关联前完成审批和站点核验。设备在线、配置同步、业务可用分别留证。</text>
+</svg>

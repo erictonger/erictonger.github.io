@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 469" width="1200" height="469" role="img" aria-labelledby="title description">
+<title id="title">先验证，再扩大覆盖</title><desc id="description">设计建议｜按试点启动后的自然日分阶段推进</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#647795"/></marker></defs>
+<rect width="1200" height="469" rx="24" fill="#F5F8FD"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="48" y="50" font-size="16" fill="#355B95" font-weight="700" text-anchor="start">平台设计  /  图 05</text>
+<text x="48" y="95" font-size="34" fill="#142544" font-weight="700" text-anchor="start">先验证，再扩大覆盖</text>
+<text x="48" y="129" font-size="18" fill="#263A56" font-weight="400" text-anchor="start">设计建议｜按试点启动后的自然日分阶段推进</text>
+<path d="M306 246 L328 246" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M588 246 L610 246" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M870 246 L892 246" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1023 302 V366 H178 V307" fill="none" stroke="#647795" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="386" y="395" font-size="15" fill="#3C506D" font-weight="700" text-anchor="start">未通过阶段门槛：记录缺口、补救措施和调整日期</text>
+<rect x="48" y="190" width="258" height="112" rx="15" fill="#EAF1FF" stroke="#2459AC" stroke-width="1.4"/>
+<text x="177.0" y="226" font-size="22" fill="#172C50" font-weight="700" text-anchor="middle">第 1–15 天</text>
+<text x="177.0" y="255" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">固定范围和责任</text>
+<text x="177.0" y="278" font-size="16" fill="#172C50" font-weight="400" text-anchor="middle">确定指标与取数缺口</text>
+<rect x="330" y="190" width="258" height="112" rx="15" fill="#E8F5EF" stroke="#187254" stroke-width="1.4"/>
+<text x="459.0" y="226" font-size="22" fill="#223B33" font-weight="700" text-anchor="middle">第 16–30 天</text>
+<text x="459.0" y="255" font-size="16" fill="#223B33" font-weight="400" text-anchor="middle">确认客户计划</text>
+<text x="459.0" y="278" font-size="16" fill="#223B33" font-weight="400" text-anchor="middle">建立首期运营基线</text>
+<rect x="612" y="190" width="258" height="112" rx="15" fill="#FFF2DF" stroke="#95581A" stroke-width="1.4"/>
+<text x="741.0" y="226" font-size="22" fill="#4D321C" font-weight="700" text-anchor="middle">第 31–60 天</text>
+<text x="741.0" y="255" font-size="16" fill="#4D321C" font-weight="400" text-anchor="middle">执行改进与复测</text>
+<text x="741.0" y="278" font-size="16" fill="#4D321C" font-weight="400" text-anchor="middle">留存同口径前后证据</text>
+<rect x="894" y="190" width="258" height="112" rx="15" fill="#F3ECFB" stroke="#7542A3" stroke-width="1.4"/>
+<text x="1023.0" y="226" font-size="22" fill="#41295A" font-weight="700" text-anchor="middle">第 61–90 天</text>
+<text x="1023.0" y="255" font-size="16" fill="#41295A" font-weight="400" text-anchor="middle">回顾价值与风险</text>
+<text x="1023.0" y="278" font-size="16" fill="#41295A" font-weight="400" text-anchor="middle">决定扩大、补齐或暂缓</text>
+<path d="M48 403H1152" stroke="#CFDAEB"/>
+<text x="48" y="437" font-size="16" fill="#415575" font-weight="400" text-anchor="start">上述天数是试点建议，不是实施进度或已达到的绩效。</text>
+</g></svg>

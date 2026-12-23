@@ -39,9 +39,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 定时任务从统一入口脚本开始。资产同步任务先把站点、设备、线路和虚拟机同步到本地库；监控同步任务再调用主机组同步，并按模板、主机、线路的顺序处理监控配置。
 
 <figure>
-  <a href="images/sync-paths.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/sync-paths.svg">
     <img src="images/sync-paths.svg" alt="定时任务先同步 CMDB 资产，再同步 Zabbix 配置。Hooks 由 CMDB 写入触发，直接处理受影响的对象。" width="760" height="630" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 1　定时任务的调用关系与 Hooks 入口</figcaption>
 </figure>
 
@@ -79,9 +79,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 定时任务跳过已退役的站点，在其余站点内按主机名去重，逐台检查设备。退网设备进入[禁用与回收流程](#63-退网禁用与回收)。其余设备先根据资产状态确定监控是否启用，再查主机映射。
 
 <figure>
-  <a href="images/host-lifecycle.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/host-lifecycle.svg">
     <img src="images/host-lifecycle.svg" alt="跳过已退役站点。退网设备转入回收流程，其他设备按状态设置启停目标，再根据主机映射和更新时间创建或更新。" width="760" height="810" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 2　主机同步时的状态判断与增量更新</figcaption>
 </figure>
 
@@ -100,9 +100,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 没有主机 ID 时，任务先按业务归属、平台和设备角色查找[监控模板](#72-模板匹配与补建)。普通设备要关联主机组、模板和采集接口，设置标签、宏和[采集代理](#76-采集代理选择)。部分业务还需要单独建立主机组。
 
 <figure>
-  <a href="images/host-create.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/host-create.svg">
     <img src="images/host-create.svg" alt="没有匹配模板时创建模板并通知管理员。网关检查 VIP，普通设备绑定采集配置。创建后回写主机 ID。" width="760" height="710" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 3　新主机的模板匹配、网关 VIP 检查与 ID 回写</figcaption>
 </figure>
 
@@ -113,9 +113,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 只有资产明确标记为 `Offline` 才进入这条分支。找不到主机 ID 时直接跳过。主机仍在采集时，普通设备只禁用自身，网关还要禁用关联的 VIP 监控对象。
 
 <figure>
-  <a href="images/host-retire.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/host-retire.svg">
     <img src="images/host-retire.svg" alt="无映射的设备跳过。主机尚未禁用时区分网关和普通设备，已禁用才检查上次更新时间是否距今超过 90 天。" width="760" height="571" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 4　退网设备的禁用与回收</figcaption>
 </figure>
 
@@ -138,9 +138,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 站点对应 Zabbix 主机组。未退役的站点缺少组 ID 时，任务创建主机组并保存返回的主机组 ID。已有映射时只比较组名，名称一致就跳过。
 
 <figure>
-  <a href="images/hostgroup.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/hostgroup.svg">
     <img src="images/hostgroup.svg" alt="在用站点缺少映射时创建主机组并写回 ID，有映射时比较组名。退役站点有映射且距上次更新超过 90 天时，按依赖顺序清理。" width="760" height="728" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 5　站点主机组的创建、改名与退役清理</figcaption>
 </figure>
 
@@ -151,9 +151,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 同一类设备可以共用模板。定时任务按业务归属、平台和设备角色查找已有模板。缺少匹配项时，任务创建模板、更新映射，并通知管理员补齐采集项。
 
 <figure>
-  <a href="images/template.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/template.svg">
     <img src="images/template.svg" alt="按业务归属、平台和设备角色查找模板，命中后复用。未命中时创建模板，通知管理员并更新映射。" width="760" height="414" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 6　模板查找与缺失补建</figcaption>
 </figure>
 
@@ -164,9 +164,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 线路同步先排除已退役站点，再逐条检查线路。线路的 A 端和 Z 端分别记录监控对象 ID。任务按端点校验地址，规划中的线路预建后保持禁用，投入使用后启用。
 
 <figure>
-  <a href="images/circuit-lifecycle.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/circuit-lifecycle.svg">
     <img src="images/circuit-lifecycle.svg" alt="跳过已退役站点，逐条检查线路。正常线路按状态设置启停并校验端点地址，退网线路依据端点映射、禁用状态和更新时间处理。" width="760" height="910" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 7　线路两端的地址校验、监控启停与回收</figcaption>
 </figure>
 
@@ -177,9 +177,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 公网线路以接口上的公网 IP 作为探测目标。线路录入时如果地址尚未分配，先保存资产，暂缓创建探测对象。等 IP 绑定到接口后，IP 的新增 Hook 会沿接口反查线路，检查对应端点的监控映射。
 
 <figure>
-  <a href="images/circuit.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/circuit.svg">
     <img src="images/circuit.svg" alt="线路创建时缺少公网 IP 就暂缓。地址绑定后，IP Hook 仅对有效公网地址反查线路。找到关联端点并确认映射为空后补建。" width="760" height="573" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 8　公网地址后到时的线路补建</figcaption>
 </figure>
 
@@ -192,9 +192,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 区域 SNMP 凭据变更后，任务遍历直属站点和子区域下的站点。站点有本地凭据记录时，还要检查 SNMP 字段是否填写。如果只配置了其他字段，SNMP 仍继承上级配置。
 
 <figure>
-  <a href="images/inheritance.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/inheritance.svg">
     <img src="images/inheritance.svg" alt="查找直属及子区域站点，逐级检查站点和设备的独立 SNMP 配置，仅同步继承了变更值的设备。" width="760" height="532" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 9　区域 SNMP 变更的生效范围</figcaption>
 </figure>
 
@@ -203,9 +203,9 @@ tags: ["CMDB", "Hooks", "Zabbix"]
 设备按类型、业务归属和区域选择 Proxy。命中专用规则时，可以指定固定代理，或在一组代理间轮询。普通站点的线路按区域选择代理，数据中心和接入节点使用对应区域的专用采集节点。
 
 <figure>
-  <a href="images/proxy.svg" target="_blank" rel="noopener" title="在新标签页查看原图">
+  <button type="button" class="article-image-trigger" aria-haspopup="dialog" data-original="images/proxy.svg">
     <img src="images/proxy.svg" alt="设备按类型、业务归属和区域匹配采集代理。线路按站点类型区分普通站点和数据中心或接入节点，再按区域选取代理。" width="760" height="518" loading="lazy">
-  </a>
+  </button>
   <figcaption>图 10　设备与线路的采集代理选择</figcaption>
 </figure>
 
