@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+  <title id="title">四节点 IPv4 路由实验</title>
+  <rect width="960" height="480" fill="#f5f8fd"/>
+  <rect x="40" y="38" width="880" height="404" rx="26" fill="#fff" stroke="#ccd9e9" stroke-width="2"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#112c4d">
+    <text x="76" y="99" font-size="23" font-weight="700" fill="#2d65af">ROUTING &amp; SWITCHING</text>
+    <text x="76" y="153" font-size="38" font-weight="700">四节点 IPv4 路由实验</text>
+    <path d="M180 288H780" stroke="#7295c3" stroke-width="5"/>
+    <g fill="#eaf2ff" stroke="#447abe" stroke-width="2">
+      <rect x="85" y="247" width="110" height="82" rx="14"/>
+      <rect x="310" y="247" width="110" height="82" rx="14"/>
+      <rect x="540" y="247" width="110" height="82" rx="14"/>
+      <rect x="765" y="247" width="110" height="82" rx="14"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-family="ui-monospace, monospace" font-size="21">
+        <text x="252" y="223">192.0.2.0/24</text>
+        <text x="480" y="223">198.51.100.0/24</text>
+        <text x="708" y="223">203.0.113.0/24</text>
+        <text x="211" y="321">.1</text><text x="294" y="321">.2</text>
+        <text x="436" y="321">.2</text><text x="524" y="321">.3</text>
+        <text x="666" y="321">.3</text><text x="749" y="321">.4</text>
+      </g>
+      <g font-size="34" font-weight="700">
+        <text x="140" y="300">R1</text><text x="365" y="300">R2</text>
+        <text x="595" y="300">R3</text><text x="820" y="300">R4</text>
+      </g>
+    </g>
+    <text x="76" y="395" font-size="24" fill="#375574">从 R1 查表，到 R4 目的地址，逐跳看清转发过程。</text>
+  </g>
+</svg>

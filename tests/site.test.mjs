@@ -66,16 +66,22 @@ test('Projects lists the original destinations in the header and keeps featured 
   const projectSection = home.split('<section id="projects">')[1]?.split('</section>')[0];
   const blogSection = home.split('<section id="blog">')[1]?.split('</section>')[0];
   assert.match(home,/<a class="secondary" href="#blog">/);
-  assert.match(blogSection,/href="\/posts\/network-delivery\//);
+  assert.deepEqual([...blogSection.matchAll(/class="post-title"[^>]*><a href="\/posts\/([^/]+)\/"/g)].map(([,slug]) => slug),[
+    'network-delivery','monitoring-lifecycle','router-forwarding','network-acceptance-framework',
+  ]);
   assert.match(read('posts/index.html'),/href="\/posts\/network-delivery\//);
   const workItems = [...workSection.matchAll(/<li>(.*?)<\/li>/gs)].map(([,item]) => item);
-  for (const [highlight,slug] of [['客户成功管理（CSM）','customer-success-platform'],['网络管理平台研发','monitoring-lifecycle']]) {
+  for (const [highlight,slug] of [
+    ['客户成功管理（CSM）','customer-success-platform'],['网络管理平台研发','monitoring-lifecycle'],
+    ['网络上线验收标准化','network-acceptance-framework'],['后端服务重构与迁移','approval-service'],
+  ]) {
     const item = workItems.find(item => item.includes(`<b>${highlight}</b>`));
     assert.ok(item?.includes(`href="/posts/${slug}/"`),highlight);
   }
-  assert.match(blogSection,/href="\/posts\/monitoring-lifecycle\//);
-  assert.match(blogSection,/href="\/posts\/approval-service\//);
-  assert.doesNotMatch(projectSection,/核心工作与成果|相关技术博客|href="\/posts\//);
+  const troubleshootingIndex = workItems.findIndex(item => item.includes('<b>复杂网络故障攻坚</b>'));
+  assert.ok(troubleshootingIndex >= 0 && workItems[troubleshootingIndex+1]?.includes('href="/posts/network-acceptance-framework/"'));
+  assert.match(projectSection,/开发智能网络运营分析和配置自动化 Skill。\s*<a[^>]*href="\/posts\/network-operations-ai-skills\/">AI 网络运维的五项技能/);
+  assert.doesNotMatch(projectSection,/核心工作与成果|相关技术博客/);
   assert.doesNotMatch(projectSection,/项目成果目录/);
   for (const file of ['index.html','posts/index.html']) {
     const picker = read(file).match(/<div id="project-picker" inert[^>]*>(.*?)<\/ul>/s)?.[1];
@@ -88,7 +94,8 @@ test('Projects lists the original destinations in the header and keeps featured 
     const blogPicker = read(file).match(/<div id="blog-picker" inert[^>]*>(.*?)<\/ul>/s)?.[1];
     assert.ok(blogPicker,file);
     const blogLinks = [...blogPicker.matchAll(/<a href="([^"]+)" data-blog-category="[^"]+"><svg[^>]*aria-hidden="true"[^>]*>[^]*?<\/svg>\s*<span>([^<]+)<\/span><\/a>/g)];
-    assert.deepEqual(blogLinks.map(([,href,label]) => [href,label]),[
+    assert.deepEqual(blogLinks.map(([,href,label]) => [href,label.replaceAll('&amp;','&')]),[
+      ['/posts/?category=routing-switching','Routing & Switching'],
       ['/posts/?category=network-automation','Network Automation'],['/posts/?category=observability','Observability'],
       ['/posts/?category=backend-engineering','Backend Engineering'],['/posts/?category=customer-success','Customer Success'],
     ]);
@@ -131,6 +138,11 @@ test('Article image triggers use local originals and open in the article viewer'
     }
   }
   assert.match(read('posts/network-delivery/index.html'),/class="article-image-trigger"/);
+  const routing = read('posts/router-forwarding/index.html');
+  assert.match(routing,/ip route-static 203\.0\.113\.0 24 198\.51\.100\.3/);
+  assert.match(routing,/data-original="images\/recursive-lookup\.svg"/);
+  const acceptance = read('posts/network-acceptance-framework/index.html');
+  assert.equal(acceptance.match(/data-original="images\/fig-/g)?.length,8);
 });
 
 test('Every published article has an archive card with an illustration, overview and tags', () => {
@@ -142,6 +154,8 @@ test('Every published article has an archive card with an illustration, overview
   const cardTopics = [...archive.matchAll(/<article class="post-card" data-category="([^"]+)"/g)].map(([,id]) => id);
   assert.equal(cardTopics.length,cards.length);
   assert.ok(cardTopics.every(id => topicIds.includes(id)));
+  const routingCard = cards.findIndex(card => card.includes('href="/posts/router-forwarding/"'));
+  assert.equal(cardTopics[routingCard],'routing-switching');
   for (const file of articlePages) {
     const card = cards.find(card => card.includes(`href="/${file.replace('index.html','')}"`));
     assert.ok(card,file);

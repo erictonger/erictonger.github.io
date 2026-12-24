@@ -27,7 +27,7 @@ export interface TypeSetting { font: FontId; finish: FinishId }
 // finish 取 homeMetalFinishes 里的键；浏览器保存的个人设置可覆盖默认值。
 export const homeTypeGroups = {
   // 首屏大字 “Hi, I'm Eric 👋”；与顶栏头像旁的 “Eric Tong” 独立。
-  greeting: { label: '首屏主标题', targets: '#greeting', font: 'default', finish: 'pearl' },
+  greeting: { label: '首屏主标题', targets: '#greeting', font: 'default', finish: 'silver' },
   slogan: { label: '英文标语', targets: '.hero .slogan', font: 'default', finish: 'none' },
   tagline: { label: '中文标语', targets: '.hero .tagline', font: 'default', finish: 'none' },
   intro: { label: '个人简介', targets: '.hero .bio', font: 'default', finish: 'none' },

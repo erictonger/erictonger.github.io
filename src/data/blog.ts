@@ -1,4 +1,5 @@
 export const blogCategories = {
+  'routing-switching': { label: 'Routing & Switching', icon: 'network' },
   'network-automation': { label: 'Network Automation', icon: 'network' },
   'observability': { label: 'Observability', icon: 'automation' },
   'backend-engineering': { label: 'Backend Engineering', icon: 'terminal' },
