@@ -2,17 +2,21 @@
 import { site } from '../data/site';
 import Emphasis from './Emphasis.astro';
 import Heading from './Heading.astro';
+import Icon from './Icon.astro';
 const { description, projects } = site.experience;
 ---
 <section id="projects">
   <Heading id="projects"/>
   <p class="experience-description" id="experience">{description}</p>
     <div class="timeline">
-      {projects.map(({id,period,role,title,summary,stack,highlights}) =>
+      {projects.map(({id,period,role,title,summary,stack,highlights,relatedPost}) =>
       <article id={id} tabindex="-1">
         <div class="meta"><span class="period">{period}</span>{role && <span>{role}</span>}</div>
         <h3>{title}</h3>
-        <p><Emphasis text={summary}/></p>
+        <p>
+          <Emphasis text={summary}/>
+          {relatedPost && <a class="link related-reading" href={'/posts/'+relatedPost.post+'/'}>{relatedPost.label} <Icon name="right"/></a>}
+        </p>
         {stack && <ul class="stack" aria-label="技术栈">
           {stack.map(tech => <li lang="en">{tech}</li>)}
         </ul>}

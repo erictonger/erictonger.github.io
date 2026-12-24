@@ -4,6 +4,10 @@
 
 按时间倒序保留重要决定和验证证据。提交历史保存逐行差异，本文记录变更原因、影响范围及 Git 之外的设置。
 
+## 2026-12-24 · 路由转发与网络上线验收
+
+新增 Routing & Switching 分类和[路由器转发实验](src/content/posts/router-forwarding/index.md)，用本地矢量图展示拓扑和递归路径，命令与路由表保留为文本。新增[网络上线验收](src/content/posts/network-acceptance-framework/index.md)，保留八张示意原图并生成响应式预览。两篇进入首页精选；验收和审批文章分别挂到对应工作经历，AI 网络运维文章缩短标题并放到对应项目简介后。
+
 ## 2026-12-23 · AI 网络运维助手
 
 在 Network Automation 分栏新增[五项 AI 网络运维技能](src/content/posts/network-operations-ai-skills/index.md)，保留匿名场景图和证据判断规则。

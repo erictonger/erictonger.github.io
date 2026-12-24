@@ -28,6 +28,7 @@ work:
       - [园区网络与无线建设, 基于 Huawei、Cisco、Ruijie 交换机、FortiGate 防火墙及 Aruba WLAN 完成园区网络建设，负责网络冗余设计、安全区域划分、无线覆盖及射频优化。]
       - [广域网与跨区域互联, '设计并实施 **15+ 套园区至云互联方案**，基于 SD-WAN、IPsec VPN 及动态路由实现跨区域互联、业务流量调度与多线路容灾。']
       - [复杂网络故障攻坚, '结合告警指标、流量分析及设备日志解决 **200+ 起**网络故障与性能问题，涉及路由异常、链路抖动、VPN 隧道及无线漫游等场景。']
+      - [网络上线验收标准化, 将设备自检和站点验收分开，用检查项字典、站点画像和生成规则统一验收清单与证据要求。, { post: network-acceptance-framework, label: 网络上线验收与自动健康检查 }]
       - [客户成功管理（CSM）, 负责重点客户 SLA 管理、容量评估及运营复盘，结合监控告警与历史工单识别潜在风险，推动网络专项优化及持续改进计划（CIP）落地。, { post: customer-success-platform, label: 客户成功平台设计 }]
       - [技术培训与标准化, '组织 **20+ 场**技术培训，覆盖 **100+ 名客户运维人员**，建立一线服务商双周复盘及技术培训机制。']
   - company: 字节跳动
@@ -40,8 +41,8 @@ work:
       - [网络基础设施管理, 负责全球办公网络 IP 地址、DHCP 及集中身份认证系统管理，维护基于 Cisco ISE、802.1X、RADIUS 的企业网络准入体系，参与 BlueCat xHA 高可用架构改造及生产割接。]
       - [网络管理平台研发, '独立设计并开发网络资产监控生命周期管理及站点画像模块，实现 CMDB、Zabbix 与告警平台间的数据联动，相关平台日活用户达 **600+**。', { post: monitoring-lifecycle, label: 监控生命周期管理 }]
       - [网络自助服务研发, '基于 Python、FastAPI 及 RESTful API 完成 **13+ 项**网络自助服务开发，覆盖终端准入、固定 IP 申请、网络权限管理及职场退租等业务流程。']
-      - [后端服务重构与迁移, '主导 **15+ 个**网络应用的迁移与重构，完成跨系统接口集成、异步任务调度及状态同步机制建设。']
-featuredPosts: [network-delivery, monitoring-lifecycle, approval-service]
+      - [后端服务重构与迁移, '主导 **15+ 个**网络应用的迁移与重构，完成跨系统接口集成、异步任务调度及状态同步机制建设。', { post: approval-service, label: 审批服务交互模型与架构 }]
+featuredPosts: [network-delivery, monitoring-lifecycle, router-forwarding, network-acceptance-framework]
 about:
   paragraphs:
     - 我是 Eric Tong，工作横跨企业网络交付和后端研发。我喜欢从值班和交付现场找问题，比如一次 IP 变更为什么会触发错误告警。
@@ -101,6 +102,7 @@ experience:
       period: 2026.10 - 至今
       role: 独立开发
       summary: 针对传统网络运营依赖人工分析、网络配置变更依赖工程师手工编排与执行等问题，将 AI Agent 与网络管理平台及设备自动化工具结合，开发智能网络运营分析和配置自动化 Skill。
+      relatedPost: { post: network-operations-ai-skills, label: AI 网络运维的五项技能 }
       stack: [LLM, AI Agent, Skill, Tool Calling, Network Automation, Python]
       highlights:
         - [智能配置编排与下发, 基于 AI Agent、Skill 及 Tool Calling 构建网络自动化工作流，实现业务需求解析、配置生成、设备连接及命令下发。]

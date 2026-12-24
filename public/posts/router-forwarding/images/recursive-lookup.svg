@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title">
+  <title id="title">R1 的下一跳递归解析链</title>
+  <rect width="960" height="560" rx="20" fill="#f5f8fd"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#112c4d">
+    <text x="56" y="64" font-size="36" font-weight="700">R1 的下一跳递归解析链</text>
+    <text x="56" y="111" font-size="22" fill="#375574">查找用的地址</text>
+    <text x="346" y="111" font-size="22" fill="#375574">命中的前缀</text>
+    <text x="622" y="111" font-size="22" fill="#375574">下一步</text>
+    <g fill="#fff" stroke="#ccd9e9" stroke-width="2">
+      <rect x="52" y="130" width="856" height="87" rx="12"/>
+      <rect x="52" y="226" width="856" height="87" rx="12"/>
+      <rect x="52" y="322" width="856" height="87" rx="12"/>
+    </g>
+    <g font-family="ui-monospace, monospace" font-size="24">
+      <text x="76" y="183">203.0.113.4</text><text x="346" y="183">203.0.113.0/24</text>
+      <text x="76" y="279">198.51.100.3</text><text x="346" y="279">198.51.100.0/24</text>
+      <text x="76" y="375">192.0.2.2</text><text x="346" y="375">192.0.2.0/24</text>
+    </g>
+    <g font-size="24">
+      <text x="622" y="183">查 198.51.100.3</text>
+      <text x="622" y="279">查 192.0.2.2</text>
+      <text x="622" y="375">直连，结束递归</text>
+    </g>
+    <rect x="52" y="439" width="856" height="76" rx="12" fill="#dcecff"/>
+    <text x="76" y="487" font-size="25" font-weight="700">转发结果：从 G0/0/0 发给直连邻居 192.0.2.2</text>
+  </g>
+</svg>

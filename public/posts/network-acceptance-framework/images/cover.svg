@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+  <title id="title">从站点画像到验收报告</title>
+  <rect width="960" height="480" fill="#f5f8fd"/>
+  <rect x="40" y="38" width="880" height="404" rx="26" fill="#fff" stroke="#ccd9e9" stroke-width="2"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#112c4d">
+    <text x="76" y="99" font-size="23" font-weight="700" fill="#2d65af">NETWORK AUTOMATION</text>
+    <text x="76" y="153" font-size="38" font-weight="700">从站点画像到验收报告</text>
+    <g fill="#eaf2ff" stroke="#447abe" stroke-width="2">
+      <rect x="76" y="217" width="230" height="116" rx="14"/>
+      <rect x="365" y="217" width="230" height="116" rx="14"/>
+      <rect x="654" y="217" width="230" height="116" rx="14"/>
+    </g>
+    <path d="M321 275h28m-8-8 8 8-8 8m269-8h28m-8-8 8 8-8 8" fill="none" stroke="#447abe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g text-anchor="middle">
+      <g font-size="28" font-weight="700">
+        <text x="191" y="267">站点画像</text><text x="480" y="267">验收清单</text><text x="769" y="267">健康报告</text>
+      </g>
+      <g font-size="20" fill="#375574">
+        <text x="191" y="301">拓扑 · 能力 · 业务流</text>
+        <text x="480" y="301">字典与规则匹配</text>
+        <text x="769" y="301">判定与证据</text>
+      </g>
+    </g>
+    <text x="76" y="395" font-size="24" fill="#375574">ZTP 验证设备开局，站点验收验证设计和业务。</text>
+  </g>
+</svg>

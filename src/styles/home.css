@@ -73,7 +73,17 @@
 .highlights strong,.timeline p strong,.highlights li::marker { color:var(--accent) }
 .job .highlights strong { color:light-dark(#203850,#e0eafb) }
 .highlights li+li { margin-top:12px }
-.highlights .job-reading { display:inline-flex; margin-inline-start:.5em; white-space:nowrap; text-decoration:underline; text-underline-offset:.2em }
+.related-reading { display:inline; margin-inline-start:.5em; text-decoration:underline; text-underline-offset:.2em }
+.related-reading svg { display:inline-block; vertical-align:middle }
+#work .related-reading { color:var(--accent); font-weight:550 }
+#work .related-reading svg { width:16px; height:16px }
+
+@media (min-width:600px) {
+  #blog .post-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (min-width:1120px) {
+  #blog .post-cards { grid-template-columns:repeat(auto-fill,minmax(240px,1fr)) }
+}
 
 .period { color:var(--accent); font:14px/1.5 var(--mono) }
 

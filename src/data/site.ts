@@ -4,9 +4,11 @@ import content from './home.yaml?raw';
 
 const text = z.string().trim().min(1);
 const pair = z.tuple([text, text]);
+const postSlug = text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const relatedPost = z.object({ label: text, post: postSlug });
 const workHighlight = z.union([
   pair,
-  z.tuple([text, text, z.object({ label: text, post: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/) })]),
+  z.tuple([text, text, relatedPost]),
 ]);
 export const navigationTargets = {
   work: '/#work',
@@ -20,6 +22,7 @@ const experience = z.object({
   projects: z.array(z.object({
     id: text, title: text, period: text, role: text.optional(), summary: text,
     stack: z.array(text).optional(), indexLabel: text.optional(), highlights: z.array(pair).min(1),
+    relatedPost: relatedPost.optional(),
   })),
 });
 
@@ -33,7 +36,7 @@ export const site = z.object({
       alt: text,
     }),
   }),
-  featuredPosts: z.array(text).min(1).max(6),
+  featuredPosts: z.array(postSlug).min(1),
   work: z.array(z.object({
     company: text, logo: z.enum(['bytedance']).optional(), role: text, focus: text, period: text, highlights: z.array(workHighlight).min(1),
   })).min(1),
